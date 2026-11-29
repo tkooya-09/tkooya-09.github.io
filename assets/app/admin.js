@@ -1,4 +1,4 @@
-import {initPrivate} from './private.js?v=20261129';
+import {initPrivate} from './private.js?v=mobile-20261129';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
@@ -20,7 +20,7 @@ async function api(path,body,authenticated=false){
 }
 const rpc=(name,body={})=>api('/rest/v1/rpc/studio_password_admin',{session_token:accessToken,action:({studio_admin_dashboard:'read',studio_admin_moderate:'moderate',studio_admin_edit_post:'edit'})[name],...body},true);
 async function logout(message='로그아웃했습니다.'){
- const token=accessToken;accessToken='';generation++;privateSpace.clear();$('edit-form').reset();clearTimeout(idleTimer);clearTimeout(absoluteTimer);posts=[];
+ const token=accessToken;accessToken='';generation++;document.body.classList.remove('signed-in');privateSpace.clear();$('edit-form').reset();clearTimeout(idleTimer);clearTimeout(absoluteTimer);posts=[];
  ['session-panel','dashboard','edit-panel'].forEach(id=>$(id).hidden=true);
  $('auth-panel').hidden=false;$('notes').replaceChildren();$('posts').replaceChildren();
  document.querySelectorAll('input[type=password]').forEach(el=>el.value='');status(message);
@@ -29,7 +29,7 @@ async function logout(message='로그아웃했습니다.'){
 function touch(){if(!accessToken)return;clearTimeout(idleTimer);idleTimer=setTimeout(()=>logout('10분 동안 사용하지 않아 로그아웃했습니다.'),600000);}
 for(const type of ['pointerdown','keydown'])document.addEventListener(type,touch,{passive:true});
 function startSession(data){
- accessToken=data.access_token;generation++;touch();clearTimeout(absoluteTimer);
+ accessToken=data.access_token;generation++;document.body.classList.add('signed-in');touch();clearTimeout(absoluteTimer);
  absoluteTimer=setTimeout(()=>logout('로그인 후 30분이 지나 로그아웃했습니다.'),1800000);
  $('auth-panel').hidden=true;$('session-panel').hidden=false;
 }

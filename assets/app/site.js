@@ -392,7 +392,7 @@ $('catalog-content').hidden=isGuestbook;
 $('catalog-inputs').hidden=isGuestbook;
 $('guest-intro').hidden=!isGuestbook;
 $('collection-title').textContent=isGuestbook?'방명록':'작품 모아보기';
-document.querySelectorAll('.nav a[href="#collection"],.nav a[href="#guestbook"]').forEach(link=>{
+document.querySelectorAll('.nav a[href="#collection"],.nav a[href="#guestbook"],.mobile-dock a[href="#collection"],.mobile-dock a[href="#guestbook"]').forEach(link=>{
 if((link.hash==='#guestbook')===isGuestbook)link.setAttribute('aria-current','page');
 else link.removeAttribute('aria-current');
 });

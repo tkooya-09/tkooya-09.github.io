@@ -1,3 +1,48 @@
 :root{font:16px/1.65 system-ui,'Malgun Gothic',sans-serif;color:#202136;background:#f7f8fc}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:880px;margin:auto;padding:28px 20px 70px}header,.actions,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;font-size:14px}a{color:#5948c4}h1{margin-bottom:0}h2{font-size:21px}small,.muted,footer{font-size:14px;color:#666b80}section,details{background:white;border:1px solid #e5e7f0;border-radius:14px;padding:22px;margin:20px 0}details{padding:16px}summary{cursor:pointer}label{display:block;margin:14px 0;font-weight:600}input,textarea{display:block;font:inherit;width:100%;padding:10px;border:1px solid #b9bdce;border-radius:7px;margin-top:5px}button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:#5b4ce2;color:white}button.secondary{background:#eeebff;color:#493b9c}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #897af1;outline-offset:3px}#status{padding:12px 16px;background:#eeebff;border-radius:10px;overflow-wrap:anywhere}.entry{border-top:1px solid #e5e7f0;padding:18px 0}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.entry h3{overflow-wrap:anywhere;margin:0}.badge{font-size:12px;background:#eeebff;padding:3px 8px;border-radius:5px}.entry time{font-size:13px;color:#666b80}.entry .actions{margin-top:12px}footer{border-top:1px solid #e5e7f0;padding-top:20px}nav p{width:100%}@media(max-width:540px){section{padding:16px}main{padding:20px 14px}header span{font-size:12px}}
 
 .private-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.private-badge{background:#eeebff;color:#493b9c;border-radius:20px;padding:6px 12px;font-weight:700;font-size:14px}.private-tabs{margin:22px 0;border-bottom:1px solid #dedbee;padding-bottom:12px}.private-tabs button[aria-pressed=false]{background:#f0f1f7;color:#4a4d64}.private-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.private-filters label:first-child{flex:1;min-width:180px}.private-filters label{margin:8px 0}.private-filters button{margin-bottom:8px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}#private-editor{background:#f7f7fd;border:1px solid #ddd8f6;border-radius:12px;padding:20px;margin:20px 0}#private-count{font-weight:700;color:#5948c4}#private-workspace .entry time{font-size:14px}@media(max-width:540px){.field-grid{grid-template-columns:1fr;gap:0}#private-editor{padding:14px}.private-tabs button{flex:1}.private-top h2{margin:8px 0}}
+
+.session-help{border:0;padding:0;margin:0;font-size:14px;background:transparent}.session-help p{margin:6px 0}.session-help summary{padding:8px 0;color:#5948c4}
+.moderation-details{border:0;padding:0;margin:0}.moderation-details>summary{font-weight:700;font-size:16px;min-height:44px;align-content:center}
+.record-details{margin:10px 0;padding:0;border:0;border-radius:0;background:transparent}.record-details summary{min-height:44px;align-content:center;color:#5948c4;font-size:14px;font-weight:600}.record-details p{margin:8px 0}
+button.delete-record{background:white;color:#9d3448;border:1px solid #e4bac3}
+@media(max-width:680px){
+ html{scroll-padding-top:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ main{width:100%;padding:16px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+ header{gap:8px}header a{display:inline-flex;align-items:center;min-height:44px}header span{font-size:14px}
+ h1{font-size:25px;line-height:1.35;letter-spacing:-.7px;margin:14px 0 6px}
+ h1+.muted{margin:0 0 12px;font-size:14px}
+ #status{font-size:14px;margin:10px 0;padding:10px 12px}
+ section{padding:16px;margin:14px 0;border-radius:14px}
+ #auth-panel h2{margin-top:0}#login-form button{width:100%;min-height:48px}
+ input,textarea{font-size:16px;min-width:0;max-width:100%;min-height:46px}
+ button{min-height:46px;font-size:15px;padding:10px 12px;touch-action:manipulation}
+ #session-panel{gap:8px;margin:12px 0}#session-panel>button{flex:1}.session-help{flex-basis:100%}
+ #private-workspace{padding:14px;scroll-margin-top:16px}
+ #private-workspace>.private-top:first-child>.muted{display:none}
+ .private-badge{font-size:14px;padding:4px 10px}
+ .private-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px -2px 12px;padding:8px 2px 12px;position:sticky;top:0;z-index:5;background:white}
+ .private-tabs button{width:100%;padding:10px 4px;font-size:15px;border-radius:10px}
+ .private-top{gap:10px}.private-top h2{font-size:19px;margin:0}#private-add{font-size:14px;padding:8px 10px}
+ .private-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
+ .private-filters label:first-child{grid-column:1/-1;min-width:0}.private-filters label{font-size:14px;margin:0}
+ .private-filters button{margin:0;min-width:84px}.private-filters input{margin-top:4px}
+ #private-count{font-size:14px;margin:12px 0 8px}#private-limit:empty{display:none}
+ #private-list .entry{border:1px solid #dedfec;border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+ #private-list .entry h3{font-size:17px;line-height:1.45}#private-list .entry>p{font-size:14px;color:#666b80;line-height:1.55;margin:7px 0}
+ #private-list .actions{display:flex;flex-wrap:wrap;gap:6px}#private-list .actions button{flex:1;font-size:14px;padding-inline:8px}
+ .field-grid{grid-template-columns:1fr;gap:0}
+ #private-editor{padding:12px;margin:14px 0}#private-editor h3{font-size:17px;margin:0 0 12px}#private-editor label{font-size:14px}
+ #private-form>.actions{position:sticky;bottom:0;z-index:6;background:#f7f7fd;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto;gap:8px}
+ #private-form>.actions button{min-height:48px}#file-label small{display:block;margin-top:8px;line-height:1.5}
+ footer{font-size:14px;margin-top:20px}
+}
+@media(max-width:680px){
+ .signed-in h1{font-size:22px;margin:8px 0}.signed-in h1+.muted{display:none}
+ .signed-in #session-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+ .signed-in #session-panel>button{font-size:14px;padding:8px 4px}
+ .signed-in .session-help{min-width:0;flex-basis:auto}.signed-in .session-help summary{font-size:14px;min-height:46px;align-content:center;white-space:nowrap}
+ .signed-in .session-help[open]{grid-column:1/-1;order:1}
+ .signed-in #private-workspace>.private-top:first-child{display:none}
+ .signed-in .private-tabs{margin-top:0;padding-top:0}
+}
