@@ -33,3 +33,9 @@ The homepage defaults to `조회수순`. Work views count service-link opens and
 `studio_visitors.work_totals` holds registered work IDs and aggregates. To add a new tracked work, register its ID in that table as well as in `ITEMS`. `work_daily_views` stores temporary daily deduplication tokens; browser roles cannot access these tables or call the counting RPC directly. Existing daily visitor totals remain intact. The Edge Function accepts only bounded work IDs and obtains its rate-limit subject server-side.
 
 Verification: `node --test tests/security/*.test.mjs`; run `tests/security/work-views.sql` as an administrator for transactional, rolled-back counting checks.
+
+## 비공개 강의자료와 업무 활동기록
+
+홈페이지의 잠금 표시 탭에서 기존 관리자 비밀번호로 로그인합니다. 강의자료는 PPT/PPTX/PDF(25 MB 이하) 업로드와 다운로드, 메타데이터 수정·삭제를 지원합니다. 활동기록은 날짜·분류·기관·내용·성과·다음 할 일을 저장하고 검색·월별 조회할 수 있습니다. 최근 1,000건을 표시합니다.
+
+데이터는 비노출 `studio_private` 스키마에, 파일은 공개 접근 정책이 없는 `studio-private` 비공개 버킷에 저장합니다. Edge Function이 기존 관리자 세션을 매 요청 검증하고 서비스 전용 RPC로 소유자 범위를 적용합니다. 다운로드는 세션 검증 후 프록시하며 공개 URL이나 서명 URL을 발급하지 않습니다. 파일과 실제 기록은 저장소에 커밋하지 않습니다.

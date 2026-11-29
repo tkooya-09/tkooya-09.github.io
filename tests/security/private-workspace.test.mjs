@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+let handler;
+let calls=[],deny=false,failSave=false;
+const db={rpc:async(name,p)=>{calls.push(p);if(deny)return {data:{error:'forbidden'}};if(failSave&&p.action==='save')return {data:{error:'invalid_request'}};return {data:p.action==='get'?{id:'id',file_path:'stored.pptx',file_name:'강의.pptx'}:{ok:true,records:[]}};},storage:{from:bucket=>({upload:async(path,file)=>{calls.push({upload:path,bucket});return {};},remove:async(paths)=>{calls.push({remove:paths});return {};},download:async(path)=>{calls.push({download:path});return {data:new Blob(['private file'])};}})}};
+globalThis.__privateClient=()=>db;
+globalThis.Deno={env:{get:()=>''},serve:fn=>{handler=fn;}};
+const source=(await readFile(new URL('../../supabase/functions/studio-private/index.ts',import.meta.url),'utf8')).replace(/import .*?;\n/, 'const createClient=globalThis.__privateClient;\n');
+await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+function req(action,payload={},token='a'.repeat(64)){return new Request('https://example.test',{method:'POST',headers:{Origin:'https://tkooya-09.github.io','Content-Type':'application/json','x-studio-session':token},body:JSON.stringify({action,payload})});}
+test('missing and expired tokens cannot read records or files',async()=>{calls=[];assert.equal((await handler(req('list',{},''))).status,401);assert.equal(calls.length,0);deny=true;assert.equal((await handler(req('download',{id:'id'}))).status,401);assert.ok(!calls.some(c=>c.download));deny=false;});
+test('payload cannot inject file paths or ownership',async()=>{calls=[];assert.equal((await handler(req('save',{id:'id',kind:'activity',file_path:'victim',owner_id:'victim',title:'ok'}))).status,200);const p=calls.find(c=>c.action==='save').payload;assert.ok(!('file_path' in p));assert.ok(!('owner_id' in p));});
+test('download rechecks session and prevents caching',async()=>{calls=[];const r=await handler(req('download',{id:'id'}));assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.equal(r.headers.get('content-type'),'application/octet-stream');assert.equal(calls.filter(c=>c.action==='authorize').length,2);assert.equal(await r.text(),'private file');});
+test('valid file uploads and cleanup on metadata failure',async()=>{for(const fail of [false,true]){failSave=fail;calls=[];const form=new FormData();form.set('payload',JSON.stringify({kind:'lecture',title:'test',event_date:'2026-11-29'}));form.set('file',new File([new Uint8Array([80,75,3,4,0,0,0,0])],'test.pptx'));const r=await handler(new Request('https://example.test',{method:'POST',headers:{'x-studio-session':'a'.repeat(64)},body:form}));assert.equal(r.status,fail?400:200);assert.ok(calls.some(c=>c.upload));assert.equal(calls.some(c=>c.remove),fail);}failSave=false;});
+test('invalid extension is rejected before storage',async()=>{calls=[];const form=new FormData();form.set('payload','{"kind":"lecture"}');form.set('file',new File(['<script>'],'file.html'));assert.equal((await handler(new Request('https://example.test',{method:'POST',headers:{'x-studio-session':'a'.repeat(64)},body:form}))).status,400);assert.ok(!calls.some(c=>c.upload));});

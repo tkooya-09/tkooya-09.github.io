@@ -1,0 +1,34 @@
+BEGIN;
+DO $test$
+DECLARE t text:=encode(extensions.gen_random_bytes(32),'hex'); h text; principal_id uuid; r jsonb; rid uuid;
+BEGIN
+ SELECT principal INTO principal_id FROM challenge_security.admin_credentials WHERE name='primary';
+ h:=encode(extensions.digest(t,'sha256'),'hex');
+ INSERT INTO challenge_security.password_sessions(token_hash,principal) VALUES(h,principal_id);
+ ASSERT NOT has_function_privilege('anon','public.studio_private_gateway(text,text,jsonb)','EXECUTE');
+ ASSERT NOT has_function_privilege('authenticated','public.studio_private_gateway(text,text,jsonb)','EXECUTE');
+ ASSERT NOT has_schema_privilege('anon','studio_private','USAGE');
+ ASSERT NOT has_table_privilege('authenticated','studio_private.records','SELECT');
+ ASSERT NOT (SELECT public FROM storage.buckets WHERE id='studio-private');
+ ASSERT public.studio_private_gateway(repeat('0',64),'list')->>'error'='forbidden';
+ r:=public.studio_private_gateway(t,'save','{"kind":"activity","title":"rollback test","event_date":"2026-11-29","content":"private"}');
+ ASSERT (r->>'ok')::boolean; rid:=(r->>'id')::uuid;
+ ASSERT EXISTS(SELECT 1 FROM jsonb_array_elements(public.studio_private_gateway(t,'list')->'records') e WHERE e->>'id'=rid::text);
+ ASSERT public.studio_private_gateway(t,'save',jsonb_build_object('id',rid,'kind','activity','title','updated','event_date','2026-11-29'))->>'ok'='true';
+ ASSERT public.studio_private_gateway(t,'get',jsonb_build_object('id',rid))->>'title'='updated';
+ UPDATE studio_private.records SET owner_id=gen_random_uuid() WHERE id=rid;
+ ASSERT public.studio_private_gateway(t,'get',jsonb_build_object('id',rid))->>'error'='not_found';
+ ASSERT public.studio_private_gateway(t,'delete',jsonb_build_object('id',rid))->>'error'='not_found';
+ UPDATE studio_private.records SET owner_id=principal_id WHERE id=rid;
+ ASSERT public.studio_private_gateway(t,'delete',jsonb_build_object('id',rid))->>'id'=rid::text;
+ ASSERT public.studio_private_gateway(t,'get',jsonb_build_object('id',rid))->>'error'='not_found';
+ UPDATE challenge_security.password_sessions SET last_seen_at=now()-interval '11 minutes' WHERE token_hash=h;
+ ASSERT public.studio_private_gateway(t,'list')->>'error'='forbidden';
+ UPDATE challenge_security.password_sessions SET last_seen_at=now(),created_at=now()-interval '31 minutes' WHERE token_hash=h;
+ ASSERT public.studio_private_gateway(t,'list')->>'error'='forbidden';
+ UPDATE challenge_security.password_sessions SET created_at=now() WHERE token_hash=h;
+ PERFORM public.studio_password_admin(t,'logout');
+ ASSERT public.studio_private_gateway(t,'list')->>'error'='forbidden';
+END;
+$test$;
+ROLLBACK;

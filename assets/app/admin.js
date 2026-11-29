@@ -1,3 +1,4 @@
+import {initPrivate} from './private.js?v=20261129';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
@@ -14,12 +15,12 @@ async function api(path,body,authenticated=false){
   if(response.status===429)throw Error(messages.rate_limited);
   throw Error('요청을 완료하지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
  }
- if(data.error)throw Error(messages[data.error]||'요청을 처리하지 못했습니다.');
+ if(data.error){if(data.error==='forbidden')await logout(messages.forbidden);throw Error(messages[data.error]||'요청을 처리하지 못했습니다.');}
  return data;
 }
 const rpc=(name,body={})=>api('/rest/v1/rpc/studio_password_admin',{session_token:accessToken,action:({studio_admin_dashboard:'read',studio_admin_moderate:'moderate',studio_admin_edit_post:'edit'})[name],...body},true);
 async function logout(message='로그아웃했습니다.'){
- const token=accessToken;accessToken='';generation++;clearTimeout(idleTimer);clearTimeout(absoluteTimer);posts=[];
+ const token=accessToken;accessToken='';generation++;privateSpace.clear();$('edit-form').reset();clearTimeout(idleTimer);clearTimeout(absoluteTimer);posts=[];
  ['session-panel','dashboard','edit-panel'].forEach(id=>$(id).hidden=true);
  $('auth-panel').hidden=false;$('notes').replaceChildren();$('posts').replaceChildren();
  document.querySelectorAll('input[type=password]').forEach(el=>el.value='');status(message);
@@ -32,7 +33,7 @@ function startSession(data){
  absoluteTimer=setTimeout(()=>logout('로그인 후 30분이 지나 로그아웃했습니다.'),1800000);
  $('auth-panel').hidden=true;$('session-panel').hidden=false;
 }
-async function checkAccess(){await dashboard();status('관리자 로그인 완료');}
+async function checkAccess(){await privateSpace.open();await dashboard();status('관리자 로그인 완료 · 강의자료와 활동기록은 비공개입니다.');}
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function entry(item,target){
  const el=node('article');el.className='entry';
@@ -65,5 +66,17 @@ $('edit-form').addEventListener('submit',event=>{event.preventDefault();const fo
 $('cancel-edit').addEventListener('click',()=>{$('edit-panel').hidden=true;});
 $('logout').addEventListener('click',()=>logout());$('reload').addEventListener('click',event=>run(event.currentTarget,dashboard));
 // Auth credentials never enter localStorage, sessionStorage, URLs, or rendered messages.
-if(location.hash){history.replaceState(null,'',location.pathname);status('관리자 비밀번호로 로그인해 주세요.');}
-window.addEventListener('pagehide',()=>{accessToken='';generation++;});
+if(location.hash&&!['#lecture','#activity'].includes(location.hash)){history.replaceState(null,'',location.pathname);status('관리자 비밀번호로 로그인해 주세요.');}
+window.addEventListener('pagehide',()=>{logout();});
+
+async function privateRequest(action,payload={},file=null,binary=false){
+ const token=accessToken,epoch=generation;if(!token)throw Error(messages.forbidden);
+ const headers={apikey:KEY,'x-studio-session':token};let body;
+ if(file){body=new FormData();body.set('payload',JSON.stringify(payload));body.set('file',file);}
+ else{headers['Content-Type']='application/json';body=JSON.stringify({action,payload});}
+ const response=await fetch(BASE+'/functions/v1/studio-private',{method:'POST',headers,body,cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(120000)});
+ if(epoch!==generation||!accessToken)throw Error('로그아웃된 요청입니다. 다시 로그인해 주세요.');
+ if(!response.ok){const data=await response.json().catch(()=>({}));if(response.status===401){await logout(messages.forbidden);throw Error(messages.forbidden);}const errors={invalid_file:'PPT, PPTX 또는 PDF 형식의 파일을 확인해 주세요.',file_too_large:'파일은 25 MB 이하로 올려 주세요.',file_required:'강의 파일을 선택해 주세요.',file_failed:'파일 처리에 실패했습니다. 다시 시도해 주세요.',invalid_request:'입력 내용을 확인해 주세요.',not_found:'기록을 찾을 수 없습니다.'};throw Error(errors[data.error]||'저장소 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.');}
+ const data=binary?await response.blob():await response.json();if(epoch!==generation||!accessToken)throw Error('로그인이 만료되었습니다.');return data;
+}
+const privateSpace=initPrivate({request:privateRequest,status,run});

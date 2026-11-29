@@ -159,3 +159,5 @@ button:disabled{cursor:wait;opacity:.65}
  #song-player:not([hidden]){padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.action{transition:none}}
+
+.private-link{text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
