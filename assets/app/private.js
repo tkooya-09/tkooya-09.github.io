@@ -4,7 +4,13 @@ export function initPrivate({request,status,run}){
  const form=$('private-form');
  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  function reset(){form.reset();form.elements.id.value='';form.elements.event_date.value=today();form.elements.kind.value=kind;$('file-label').hidden=kind!=='lecture';form.elements.file.required=kind==='lecture';form.elements.file.disabled=kind!=='lecture';$('private-editor').hidden=true;}
- function show(next){kind=next==='activity'?'activity':'lecture';$('private-heading').textContent=kind==='lecture'?'강의자료':'업무 활동기록';$('private-add').textContent=kind==='lecture'?'강의자료 올리기':'활동기록 작성';document.querySelectorAll('[data-private-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.privateKind===kind)));$('public-fields').hidden=kind!=='activity';form.querySelector('button[type=submit]').textContent='비공개로 저장';reset();render();}
+ function setEditing(editing){
+  document.body.classList.toggle('tree-edit',editing);
+  $('tree-manage').textContent=editing?'업무 나무 보기':'기록 편집';
+  $('tree-manage').setAttribute('aria-expanded',String(editing));
+ }
+ $('tree-manage').addEventListener('click',()=>setEditing(!document.body.classList.contains('tree-edit')));
+ function show(next){kind=next==='activity'?'activity':'lecture';document.body.classList.toggle('tree-view',kind==='activity');setEditing(false);$('private-heading').textContent=kind==='lecture'?'강의자료':'업무 활동기록';$('private-add').textContent=kind==='lecture'?'강의자료 올리기':'활동기록 작성';document.querySelectorAll('[data-private-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.privateKind===kind)));$('public-fields').hidden=kind!=='activity';form.querySelector('button[type=submit]').textContent='비공개로 저장';reset();render();}
  const host=$('work-tree-host');
  function updateTree(){
   if (!active || kind!=='activity'){host.replaceChildren();return;}
@@ -41,5 +47,5 @@ export function initPrivate({request,status,run}){
   if(file&&file.size>25*1024*1024)throw Error('파일은 25 MB 이하로 올려 주세요.');
   await request('save',data,file);reset();await refresh();status('비공개로 저장했습니다.');
  });});
- return {async open(){active=true;version++;$('private-workspace').hidden=false;show(location.hash==='#activity'?'activity':'lecture');await refresh();},clear(){active=false;host.replaceChildren();version++;records=[];reset();$('private-search').value='';$('private-month').value='';$('private-list').replaceChildren();$('private-workspace').hidden=true;}};
+ return {async open(){active=true;version++;$('private-workspace').hidden=false;show(location.hash==='#activity'?'activity':'lecture');await refresh();},clear(){document.body.classList.remove('tree-view','tree-edit');active=false;host.replaceChildren();version++;records=[];reset();$('private-search').value='';$('private-month').value='';$('private-list').replaceChildren();$('private-workspace').hidden=true;}};
 }

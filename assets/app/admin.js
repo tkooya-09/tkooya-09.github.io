@@ -1,4 +1,4 @@
-import {initPrivate} from './private.js?v=private-tree-2';
+import {initPrivate} from './private.js?v=tree-first-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
@@ -33,7 +33,7 @@ function startSession(data){
  absoluteTimer=setTimeout(()=>logout('로그인 후 30분이 지나 로그아웃했습니다.'),1800000);
  $('auth-panel').hidden=true;$('session-panel').hidden=false;
 }
-async function checkAccess(){await privateSpace.open();await dashboard();status('관리자 로그인 완료 · 강의자료와 업무기록은 비공개입니다.');}
+async function checkAccess(){await privateSpace.open();if(document.body.classList.contains('tree-view')){status('');return;}await dashboard();status('관리자 로그인 완료 · 강의자료와 업무기록은 비공개입니다.');}
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function entry(item,target){
  const el=node('article');el.className='entry';
@@ -80,3 +80,6 @@ async function privateRequest(action,payload={},file=null,binary=false){
  const data=binary?await response.blob():await response.json();if(epoch!==generation||!accessToken)throw Error('로그인이 만료되었습니다.');return data;
 }
 const privateSpace=initPrivate({request:privateRequest,status,run});
+
+$('tree-logout').addEventListener('click',()=>logout());
+if(location.hash==='#activity'){document.querySelector('main > h1').textContent='업무 나무';document.querySelector('main > h1 + p').hidden=true;}

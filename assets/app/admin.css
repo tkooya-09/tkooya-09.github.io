@@ -46,3 +46,17 @@ button.delete-record{background:white;color:#9d3448;border:1px solid #e4bac3}
  .signed-in #private-workspace>.private-top:first-child{display:none}
  .signed-in .private-tabs{margin-top:0;padding-top:0}
 }
+
+#tree-bar,#work-tree-host:empty{display:none}
+body.signed-in.tree-view{margin:0;padding:0;background:#f9faf6}
+.signed-in.tree-view main{width:100%;max-width:none;padding:0;margin:0}
+.signed-in.tree-view main>header,.signed-in.tree-view main>h1,.signed-in.tree-view main>h1+p,.signed-in.tree-view #session-panel,.signed-in.tree-view #dashboard,.signed-in.tree-view main>footer,.signed-in.tree-view #status:empty{display:none}
+.signed-in.tree-view #private-workspace{margin:0;padding:0;border:0;box-shadow:none;border-radius:0;background:transparent}
+.signed-in.tree-view #private-workspace>.private-top:has(.private-badge),.signed-in.tree-view #private-workspace>.private-tabs{display:none}
+.signed-in.tree-view:not(.tree-edit) #private-workspace>:not(#work-tree-host):not(#tree-bar){display:none}
+.signed-in.tree-view #tree-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#f9faf6;color:#344c3a}
+#tree-bar a,#tree-bar button{font:600 14px/1.2 system-ui;color:#34523c;text-decoration:none}
+#tree-bar button{background:transparent;border:0;min-height:40px;padding:5px 9px;cursor:pointer}
+.signed-in.tree-view #work-tree-host iframe{display:block;border:0;width:100%;height:calc(100dvh - 44px)}
+.signed-in.tree-edit #work-tree-host{display:none}
+.signed-in.tree-edit #private-workspace>:not(#tree-bar){max-width:920px;margin-left:auto;margin-right:auto;padding-inline:12px}
