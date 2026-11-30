@@ -39,7 +39,7 @@ h1{font:700 clamp(36px,5vw,54px)/1.1 var(--serif);letter-spacing:-.02em;margin:6
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:0 70%;margin-right:5px;transform:rotate(-20deg);background:var(--k)}
 .legend .fruit::before{border-radius:50%;background:var(--fruit);transform:none}
 
-.k0{--k:var(--c0)}.k1{--k:var(--c1)}.k2{--k:var(--c2)}.k3{--k:var(--c3)}.k4{--k:var(--c4)}.k5{--k:var(--c5)}
+.haida{--k:#8871bc}.k0{--k:var(--c0)}.k1{--k:var(--c1)}.k2{--k:var(--c2)}.k3{--k:var(--c3)}.k4{--k:var(--c4)}.k5{--k:var(--c5)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:22px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 420px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 13px;min-height:40px;cursor:pointer;font-size:.9rem}
