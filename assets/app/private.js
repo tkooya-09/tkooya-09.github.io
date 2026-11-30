@@ -7,7 +7,7 @@ export function initPrivate({request,status,run}){
  function show(next){kind=next==='activity'?'activity':'lecture';$('private-heading').textContent=kind==='lecture'?'강의자료':'업무 활동기록';$('private-add').textContent=kind==='lecture'?'강의자료 올리기':'활동기록 작성';document.querySelectorAll('[data-private-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.privateKind===kind)));$('public-fields').hidden=kind!=='activity';form.querySelector('button[type=submit]').textContent=kind==='activity'?'업무기록 공개 게시':'비공개로 저장';reset();render();}
  function render(){
   const q=$('private-search').value.trim().toLowerCase(),month=$('private-month').value;
-  const rows=records.filter(r=>r.kind===kind&&(!month||r.event_date.startsWith(month))&&[r.title,r.category,r.organization,r.content,r.outcome,r.next_action,r.file_name].join(' ').toLowerCase().includes(q));
+  const rows=records.filter(r=>r.kind===kind&&(!month||r.event_date?.startsWith(month))&&[r.title,r.category,r.organization,r.content,r.outcome,r.next_action,r.file_name].join(' ').toLowerCase().includes(q));
   $('private-count').textContent=rows.length+'건';
   $('private-list').replaceChildren(...(rows.length?rows.map(r=>{
    const card=el('article');card.className='entry';card.append(el('h3',r.title),el('p',[r.event_date,r.category,r.organization].filter(Boolean).join(' · ')));
