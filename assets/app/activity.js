@@ -21,17 +21,19 @@ function render() {
     return;
   }
   let year, list;
-  for (const record of (order.value === 'desc' ? [...records].reverse() : records)) {
-    const currentYear = record.event_date.slice(0, 4);
+  const dated = records.filter(record => record.event_date);
+  if (order.value === 'desc') dated.reverse();
+  for (const record of dated.concat(records.filter(record => !record.event_date))) {
+    const currentYear = record.event_date ? record.event_date.slice(0, 4) + '년' : '날짜 확인 중';
     if (currentYear !== year) {
       year = currentYear;
       list = node('ol', undefined, 'entries');
-      tree.append(node('h3', year + '년', 'year'), list);
+      tree.append(node('h3', year, 'year'), list);
     }
     const branch = node('li', undefined, 'entry');
     const card = node('article');
-    const date = node('time', record.event_date.slice(5).replace('-', '. ') + '.');
-    date.dateTime = record.event_date;
+    const date = record.event_date ? node('time', record.event_date.slice(5).replace('-', '. ') + '.') : node('span', '날짜 미정');
+    if (record.event_date) date.dateTime = record.event_date;
     card.append(date, node('span', record.category, 'category'), node('h3', record.title));
     if (record.content) card.append(node('p', record.content));
     if (record.outcome) card.append(node('p', '성과 · ' + record.outcome, 'outcome'));
