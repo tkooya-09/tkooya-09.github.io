@@ -1,6 +1,6 @@
 // 업무 나무: 공개 업무기록을 잎(분류색)·열매(성과)·나이테(월)로 보여 준다.
 // innerHTML·저장소(localStorage 등)·인라인 style 속성을 쓰지 않는다(CSP style-src 'self').
-const KNOWN = ['사업추진', '행사', '강의', '회의', '교육'];
+const KNOWN = ['사업추진', '행사', 'PPT', '회의', '교육'];
 const HAIDA = 'H-AIDA';
 const haidaName = /(?:\bH[\s\-‐‑–—]*AIDA\b|하이다)/i;
 const isHaida = record => haidaName.test(record.category || '') || haidaName.test(record.title || '');
@@ -21,7 +21,10 @@ function svgEl(tag, attrs) {
   for (const [name, value] of Object.entries(attrs || {})) element.setAttribute(name, String(value));
   return element;
 }
-const catName = record => (record.category || '').trim() || '기타';
+function catName(record) {
+  const name = (record.category || '').trim();
+  return name === '강의' || /^ppt$/i.test(name) ? 'PPT' : name || '기타';
+}
 function catClass(name) {
   if (name === HAIDA) return 'haida';
   const index = KNOWN.indexOf(name);
@@ -38,7 +41,7 @@ function inYear() {
 function visible() {
   const words = query.value.trim().toLowerCase();
   return inYear().filter(record => (!category || (category === HAIDA ? isHaida(record) : catName(record) === category)) &&
-    (!words || [record.title, record.content, record.outcome, record.category].join(' ').toLowerCase().includes(words)));
+    (!words || [record.title, record.content, record.outcome, record.category, catName(record)].join(' ').toLowerCase().includes(words)));
 }
 function countBy(list, key) {
   const counts = new Map();

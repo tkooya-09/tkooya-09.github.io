@@ -17,7 +17,7 @@ export function initPrivate({request,status,run}){
   const send=frame=>frame.contentWindow?.postMessage({type:'private-tree',records:records.filter(r=>r.kind==='activity').map(({title,event_date,category,content,outcome})=>({title,event_date,category,content,outcome}))},location.origin);
   const current=host.firstElementChild;
   if(current){send(current);return;}
-  const frame=document.createElement('iframe');frame.src='work-tree.html';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
+  const frame=document.createElement('iframe');frame.src='work-tree.html?v=ppt-1';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
   frame.addEventListener('load',()=>{if(active && frame.isConnected)send(frame);});host.append(frame);
  }
  function render(){updateTree();
@@ -36,7 +36,11 @@ export function initPrivate({request,status,run}){
    card.append(actions);return card;
   }):[el('p',records.some(r=>r.kind===kind)?'검색 조건에 맞는 기록이 없습니다.':kind==='lecture'?'강의한 PPT를 올려 나만의 자료실을 시작하세요.':'오늘의 업무, 회의와 성과를 기록해 보세요.')]));
  }
- async function refresh(){const stamp=version;const data=await request('list');if(!active||stamp!==version)return;records=data.records;render();$('private-limit').textContent=data.total>1000?'최근 1,000건을 표시합니다. 전체 '+data.total+'건':'';}
+ async function refresh(){const stamp=version;const data=await request('list');if(!active||stamp!==version)return;records=data.records.map(record => {
+   const name=(record.category || '').trim();
+   if(record.kind==='activity' && (name==='강의' || /^ppt$/i.test(name))) return {...record,category:'PPT'};
+   return record;
+  });render();$('private-limit').textContent=data.total>1000?'최근 1,000건을 표시합니다. 전체 '+data.total+'건':'';}
  $('private-add').addEventListener('click',()=>{reset();$('private-editor').hidden=false;form.elements.title.focus();});
  $('private-cancel').addEventListener('click',reset);
  $('private-search').addEventListener('input',render);$('private-month').addEventListener('input',render);
