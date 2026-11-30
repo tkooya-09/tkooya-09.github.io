@@ -208,3 +208,10 @@ button:disabled{cursor:wait;opacity:.65}
  #notice{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:max-content}
 }
 @media(max-width:359px){.wrap{padding-inline:12px}.card{grid-template-columns:64px minmax(0,1fr)}.fav{right:10px}.card-body{padding:10px}.view-count{font-size:11px}}
+
+/* Keep creative categories and private shortcuts balanced on phones. */
+@media(max-width:680px){
+ #collection .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #collection .tab{grid-column:span 2}
+ #collection .tab[data-type="favorites"],#collection .tab[data-type="guestbook"],#collection .tab.private-link{grid-column:span 3}
+}
