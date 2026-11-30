@@ -1,25 +1,28 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://sbnjodqxvwgqgdnzcziz.supabase.co; base-uri 'none'; form-action 'none'"><title>업무기록 · 시아아빠의 AI작업실</title><link rel="stylesheet" href="assets/app/activity.css?v=tree-3branches-2"><script defer src="assets/app/activity.js?v=tree-3branches-2"></script></head><body><main>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://sbnjodqxvwgqgdnzcziz.supabase.co; base-uri 'none'; form-action 'none'"><title>업무기록 · 시아아빠의 AI작업실</title><link rel="stylesheet" href="assets/app/activity.css?v=leaf-tree-1"><script defer src="assets/app/activity.js?v=leaf-tree-1"></script></head><body>
+<header class="hero"><div class="wrap">
 <nav><a href="./">← 작업실 홈</a><a href="admin.html#activity">기록 관리 ↗</a></nav>
-<header><div><p>시아아빠의 AI작업실</p><h1>업무기록</h1><p>날짜를 따라 자라는 나의 업무 나무</p></div><svg aria-hidden="true" viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#afc59f" stroke-linecap="round" stroke-linejoin="round">
-<path d="M8 91C43 91 75 90 111 90" stroke-width="9"/>
-<path d="M108 90C151 84 174 43 216 34C253 26 298 29 350 18" stroke-width="6"/>
-<path d="M108 90C171 90 252 90 350 90" stroke-width="7"/>
-<path d="M108 90C151 97 174 137 216 146C253 154 298 151 350 162" stroke-width="6"/>
-<path d="M216 34C238 32 244 17 255 8M258 29C276 15 290 15 303 12M295 27C311 36 325 33 337 30" stroke-width="2.5"/>
-<path d="M218 90C242 88 251 72 262 63M267 89C288 76 306 77 322 75M303 91C321 101 336 100 349 96" stroke-width="2.5"/>
-<path d="M216 146C238 148 244 163 255 172M258 151C276 165 290 165 303 168M295 153C311 144 325 147 337 150" stroke-width="2.5"/>
-</g>
-<g fill="#cadcb5">
-<ellipse cx="255" cy="8" rx="8" ry="3.5" transform="rotate(-35 255 8)"/><ellipse cx="269" cy="17" rx="8" ry="3.5" transform="rotate(22 269 17)"/>
-<ellipse cx="303" cy="12" rx="8" ry="3.5" transform="rotate(-15 303 12)"/><ellipse cx="317" cy="20" rx="8" ry="3.5" transform="rotate(25 317 20)"/>
-<ellipse cx="337" cy="30" rx="8" ry="3.5" transform="rotate(-10 337 30)"/>
-<ellipse cx="262" cy="63" rx="8" ry="3.5" transform="rotate(-40 262 63)"/><ellipse cx="276" cy="73" rx="8" ry="3.5" transform="rotate(20 276 73)"/>
-<ellipse cx="322" cy="75" rx="8" ry="3.5" transform="rotate(-10 322 75)"/><ellipse cx="336" cy="84" rx="8" ry="3.5" transform="rotate(25 336 84)"/>
-<ellipse cx="349" cy="96" rx="8" ry="3.5" transform="rotate(10 349 96)"/>
-<ellipse cx="255" cy="172" rx="8" ry="3.5" transform="rotate(35 255 172)"/><ellipse cx="269" cy="163" rx="8" ry="3.5" transform="rotate(-22 269 163)"/>
-<ellipse cx="303" cy="168" rx="8" ry="3.5" transform="rotate(15 303 168)"/><ellipse cx="317" cy="160" rx="8" ry="3.5" transform="rotate(-25 317 160)"/>
-<ellipse cx="337" cy="150" rx="8" ry="3.5" transform="rotate(10 337 150)"/>
-</g></svg></header>
-<section aria-labelledby="tree-title"><div class="toolbar"><h2 id="tree-title">활동 연표</h2><label>정렬 <select id="order" disabled><option value="asc">오래된순</option><option value="desc">최신순</option></select></label></div><p id="status" role="status">기록을 불러오는 중입니다.</p><button id="retry" hidden>다시 불러오기</button><p id="hint" hidden>가로로 움직여 세 갈래 가지를 따라가 보세요. 기록을 누르면 상세 내용이 열립니다.</p><div id="tree" aria-label="업무기록 나무"></div><article id="detail" hidden><button id="close-detail" aria-label="상세 내용 닫기">닫기</button><small id="meta"></small><h3 id="detail-title"></h3><p id="body-text"></p><p id="outcome"></p><a id="presentation-link" href="https://hwaseong-ai-challenge-2026-stage.tkooya.chatgpt.site" target="_blank" rel="noopener noreferrer" hidden>행사 진행·발표자료 열기 ↗</a></article><noscript>업무기록을 보려면 자바스크립트를 켜 주세요.</noscript></section></main></body></html>
+<div class="top">
+<div class="intro">
+<p class="kicker">시아아빠의 AI작업실</p>
+<h1><span id="year-title">나의</span> 업무 나무</h1>
+<p class="lead">기록 하나가 잎 하나, 성과 하나가 열매 하나. 날마다 쌓은 일이 한 그루 나무로 자랍니다.</p>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="years" id="years" role="group" aria-label="연도 선택"></div>
+</div>
+<figure class="crown">
+<svg id="canopy" viewBox="0 0 600 400" role="group" aria-label="업무기록으로 자란 나무. 잎을 누르면 해당 기록으로 이동합니다."></svg>
+<figcaption class="legend" id="legend"></figcaption>
+</figure>
+</div></div></header>
+<main class="wrap">
+<div class="tools">
+<div class="chips" id="chips" role="group" aria-label="분류 선택"></div>
+<div class="finder"><label class="sr" for="q">기록 검색</label><input id="q" type="search" placeholder="제목·내용·성과 검색" autocomplete="off"><label class="sr" for="order">정렬</label><select id="order"><option value="desc">최신순</option><option value="asc">오래된순</option></select></div>
+</div>
+<p id="status" role="status">기록을 불러오는 중입니다.</p><button id="retry" class="retry" hidden>다시 불러오기</button>
+<div class="timeline" id="timeline" aria-label="월별 업무기록"></div>
+<noscript><p>업무기록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</main>
+<footer class="wrap foot">날짜·분류·제목·내용·성과만 공개합니다. 기관과 다음 할 일은 관리자만 봅니다.</footer>
+</body></html>
