@@ -26,6 +26,7 @@ function showDetail(button, record) {
   document.querySelector('#detail-title').textContent = record.title;
   document.querySelector('#body-text').textContent = record.content || '';
   document.querySelector('#outcome').textContent = record.outcome ? '성과 · ' + record.outcome : '';
+  document.querySelector('#presentation-link').hidden = !(record.event_date === '2026-09-17' && record.title === 'AI화성 챌린지 개최');
   detail.hidden = false;
 }
 function dismiss() {
