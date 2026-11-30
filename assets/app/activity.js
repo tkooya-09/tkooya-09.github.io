@@ -1,7 +1,5 @@
 // 업무 나무: 공개 업무기록을 잎(분류색)·열매(성과)·나이테(월)로 보여 준다.
 // innerHTML·저장소(localStorage 등)·인라인 style 속성을 쓰지 않는다(CSP style-src 'self').
-const API = 'https://sbnjodqxvwgqgdnzcziz.supabase.co/rest/v1/rpc/studio_activity_timeline';
-const KEY = 'sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const KNOWN = ['사업추진', '행사', '강의', '회의', '교육'];
 const SVG = 'http://www.w3.org/2000/svg';
 const $ = selector => document.querySelector(selector);
@@ -181,7 +179,7 @@ function drawTimeline() {
     g.classList.toggle('dim', !shown.has(Number(g.dataset.id)));
     g.classList.toggle('on', Number(g.dataset.id) === openId);
   });
-  statusLine.textContent = records.length ? `공개 기록 ${inYear().length}건 중 ${list.length}건` : '';
+  statusLine.textContent = records.length ? `업무기록 ${inYear().length}건 중 ${list.length}건` : '';
   timeline.replaceChildren();
   if (!list.length) {
     timeline.append(el('p', records.length ? '조건에 맞는 기록이 없습니다.' : '첫 기록을 기다리고 있어요.', 'empty'));
@@ -247,29 +245,14 @@ document.addEventListener('keydown', event => {
 query.addEventListener('input', drawTimeline);
 order.addEventListener('change', drawTimeline);
 
-async function refresh() {
-  retry.hidden = true;
-  statusLine.textContent = '기록을 불러오는 중입니다.';
-  try {
-    const all = [];
-    for (let offset = 0; ; offset = all.length) {
-      const response = await fetch(API + '?limit=500&offset=' + offset, {
-        method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: '{}', cache: 'no-store'
-      });
-      if (!response.ok) throw Error();
-      const page = await response.json();
-      all.push(...page);
-      if (page.length < 500) break;
-    }
-    records = all.filter(r => r && r.title).map((r, i) => ({...r, _id: i}));
-    const years = records.map(r => (r.event_date || '').slice(0, 4)).filter(Boolean).sort();
-    year = years.length ? years[years.length - 1] : '';
-    order.disabled = records.length < 2;
-    drawAll();
-  } catch {
-    statusLine.textContent = '업무기록을 불러오지 못했습니다.';
-    retry.hidden = false;
-  }
-}
-retry.addEventListener('click', refresh);
-refresh();
+window.addEventListener('message', event => {
+  if (parent === window || event.source !== parent || event.origin !== location.origin) return;
+  if (event.data?.type !== 'private-tree' || !Array.isArray(event.data.records)) return;
+  records = event.data.records.map((r, i) => ({...r, _id:i}));
+  const years = records.map(r => (r.event_date || '').slice(0,4)).filter(Boolean).sort();
+  if (!years.includes(year)) year = years.at(-1) || '';
+  openId = null;
+  order.disabled = records.length < 2;
+  drawAll();
+});
+if (parent === window) location.replace('admin.html#activity');

@@ -4,8 +4,17 @@ export function initPrivate({request,status,run}){
  const form=$('private-form');
  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  function reset(){form.reset();form.elements.id.value='';form.elements.event_date.value=today();form.elements.kind.value=kind;$('file-label').hidden=kind!=='lecture';form.elements.file.required=kind==='lecture';form.elements.file.disabled=kind!=='lecture';$('private-editor').hidden=true;}
- function show(next){kind=next==='activity'?'activity':'lecture';$('private-heading').textContent=kind==='lecture'?'강의자료':'업무 활동기록';$('private-add').textContent=kind==='lecture'?'강의자료 올리기':'활동기록 작성';document.querySelectorAll('[data-private-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.privateKind===kind)));$('public-fields').hidden=kind!=='activity';form.querySelector('button[type=submit]').textContent=kind==='activity'?'업무기록 공개 게시':'비공개로 저장';reset();render();}
- function render(){
+ function show(next){kind=next==='activity'?'activity':'lecture';$('private-heading').textContent=kind==='lecture'?'강의자료':'업무 활동기록';$('private-add').textContent=kind==='lecture'?'강의자료 올리기':'활동기록 작성';document.querySelectorAll('[data-private-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.privateKind===kind)));$('public-fields').hidden=kind!=='activity';form.querySelector('button[type=submit]').textContent='비공개로 저장';reset();render();}
+ const host=$('work-tree-host');
+ function updateTree(){
+  if (!active || kind!=='activity'){host.replaceChildren();return;}
+  const send=frame=>frame.contentWindow?.postMessage({type:'private-tree',records:records.filter(r=>r.kind==='activity').map(({title,event_date,category,content,outcome})=>({title,event_date,category,content,outcome}))},location.origin);
+  const current=host.firstElementChild;
+  if(current){send(current);return;}
+  const frame=document.createElement('iframe');frame.src='work-tree.html';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
+  frame.addEventListener('load',()=>{if(active && frame.isConnected)send(frame);});host.append(frame);
+ }
+ function render(){updateTree();
   const q=$('private-search').value.trim().toLowerCase(),month=$('private-month').value;
   const rows=records.filter(r=>r.kind===kind&&(!month||r.event_date?.startsWith(month))&&[r.title,r.category,r.organization,r.content,r.outcome,r.next_action,r.file_name].join(' ').toLowerCase().includes(q));
   $('private-count').textContent=rows.length+'건';
@@ -30,7 +39,7 @@ export function initPrivate({request,status,run}){
  form.addEventListener('submit',e=>{e.preventDefault();run(form.querySelector('button[type=submit]'),async()=>{
   const data=Object.fromEntries(new FormData(form));const file=form.elements.file.files[0];delete data.file;
   if(file&&file.size>25*1024*1024)throw Error('파일은 25 MB 이하로 올려 주세요.');
-  await request('save',data,file);reset();await refresh();status(kind==='activity'?'업무기록을 공개했습니다.':'강의자료를 비공개로 저장했습니다.');
+  await request('save',data,file);reset();await refresh();status('비공개로 저장했습니다.');
  });});
- return {async open(){active=true;version++;$('private-workspace').hidden=false;show(location.hash==='#activity'?'activity':'lecture');await refresh();},clear(){active=false;version++;records=[];reset();$('private-search').value='';$('private-month').value='';$('private-list').replaceChildren();$('private-workspace').hidden=true;}};
+ return {async open(){active=true;version++;$('private-workspace').hidden=false;show(location.hash==='#activity'?'activity':'lecture');await refresh();},clear(){active=false;host.replaceChildren();version++;records=[];reset();$('private-search').value='';$('private-month').value='';$('private-list').replaceChildren();$('private-workspace').hidden=true;}};
 }
