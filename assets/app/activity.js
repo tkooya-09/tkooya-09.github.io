@@ -48,27 +48,42 @@ function render() {
     tree.append(node('p', '첫 기록을 기다리고 있어요.', 'empty'));
     return;
   }
+
   const dated = records.filter(record => record.event_date);
+  dated.sort((a, b) => a.event_date.localeCompare(b.event_date));
+  const undated = records.filter(record => !record.event_date);
   if (order.value === 'desc') dated.reverse();
+  const ordered = dated.concat(undated);
+  const branches = [[], [], []];
+  ordered.forEach((record, index) => branches[index % 3].push(record));
+
   const list = node('ol', undefined, 'entries');
-  for (const record of dated.concat(records.filter(record => !record.event_date))) {
+  list.setAttribute('aria-label', '세 갈래 업무 기록 나무');
+  branches.forEach((branchRecords, branchIndex) => {
     const branch = node('li', undefined, 'entry');
-    const button = node('button', undefined, 'bud');
-    button.type = 'button';
-    button.setAttribute('aria-controls', 'detail');
-    button.setAttribute('aria-expanded', 'false');
-    button.append(node('small', record.event_date ? record.event_date.replaceAll('-', '. ') + '.' : '날짜 확인 중'), node('strong', record.title));
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && !pinned) showDetail(button, record);
+    branch.setAttribute('aria-label', ['첫째 가지', '둘째 가지', '셋째 가지'][branchIndex]);
+    branchRecords.forEach(record => {
+      const button = node('button', undefined, 'bud');
+      button.type = 'button';
+      button.setAttribute('aria-controls', 'detail');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', [record.event_date || '날짜 확인 중', record.title].join(' · '));
+      button.append(
+        node('small', record.event_date ? record.event_date.replaceAll('-', '. ') + '.' : '날짜 확인 중'),
+        node('strong', record.title)
+      );
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !pinned) showDetail(button, record);
+      });
+      button.addEventListener('click', () => {
+        if (pinned && button === activeButton) return closeDetail();
+        showDetail(button, record);
+        pinned = true;
+      });
+      branch.append(button);
     });
-    button.addEventListener('click', () => {
-      if (pinned && button === activeButton) return closeDetail();
-      showDetail(button, record);
-      pinned = true;
-    });
-    branch.append(button);
     list.append(branch);
-  }
+  });
   tree.append(list);
 }
 async function refresh() {
@@ -77,13 +92,13 @@ async function refresh() {
   try {
     const allRecords = [];
     for (let offset = 0; ; offset = allRecords.length) {
-    const response = await fetch('https://sbnjodqxvwgqgdnzcziz.supabase.co/rest/v1/rpc/studio_activity_timeline?limit=500&offset=' + offset, {
-      method: 'POST', headers: {apikey:'sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw','Content-Type':'application/json'}, body:'{}',cache:'no-store'
-    });
-    if (!response.ok) throw Error();
-    const page = await response.json();
-    allRecords.push(...page);
-    if (page.length < 500) break;
+      const response = await fetch('https://sbnjodqxvwgqgdnzcziz.supabase.co/rest/v1/rpc/studio_activity_timeline?limit=500&offset=' + offset, {
+        method: 'POST', headers: {apikey:'sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw','Content-Type':'application/json'}, body:'{}',cache:'no-store'
+      });
+      if (!response.ok) throw Error();
+      const page = await response.json();
+      allRecords.push(...page);
+      if (page.length < 500) break;
     }
     records = allRecords;
     order.disabled = records.length < 2;
