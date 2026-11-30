@@ -9,37 +9,66 @@ function node(tag, text, className) {
   if (className) element.className = className;
   return element;
 }
+const detail = document.querySelector('#detail');
+let activeButton = null;
+let pinned = false;
+function closeDetail() {
+  if (activeButton) activeButton.setAttribute('aria-expanded', 'false');
+  activeButton = null;
+  pinned = false;
+  detail.hidden = true;
+}
+function showDetail(button, record) {
+  closeDetail();
+  activeButton = button;
+  button.setAttribute('aria-expanded', 'true');
+  document.querySelector('#meta').textContent = [record.event_date || '날짜 확인 중', record.category].filter(Boolean).join(' · ');
+  document.querySelector('#detail-title').textContent = record.title;
+  document.querySelector('#body-text').textContent = record.content || '';
+  document.querySelector('#outcome').textContent = record.outcome ? '성과 · ' + record.outcome : '';
+  detail.hidden = false;
+}
+function dismiss() {
+  const button = activeButton;
+  closeDetail();
+  if (button) button.focus({preventScroll:true});
+}
+document.querySelector('#close-detail').addEventListener('click', dismiss);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && activeButton) dismiss();
+});
 function render() {
+  closeDetail();
   tree.replaceChildren();
+  tree.scrollLeft = 0;
   statusLine.textContent = '공개 기록 ' + records.length + '건';
+  document.querySelector('#hint').hidden = !records.length;
   if (!records.length) {
-    const branch = node('div', undefined, 'entry');
-    const card = node('p', undefined, 'empty');
-    card.append(node('strong', '첫 기록을 기다리고 있어요.'), '업무기록을 작성하면 이 가지에서 연표가 시작됩니다.');
-    branch.append(card);
-    tree.append(branch);
+    tree.append(node('p', '첫 기록을 기다리고 있어요.', 'empty'));
     return;
   }
-  let year, list;
   const dated = records.filter(record => record.event_date);
   if (order.value === 'desc') dated.reverse();
+  const list = node('ol', undefined, 'entries');
   for (const record of dated.concat(records.filter(record => !record.event_date))) {
-    const currentYear = record.event_date ? record.event_date.slice(0, 4) + '년' : '날짜 확인 중';
-    if (currentYear !== year) {
-      year = currentYear;
-      list = node('ol', undefined, 'entries');
-      tree.append(node('h3', year, 'year'), list);
-    }
     const branch = node('li', undefined, 'entry');
-    const card = node('article');
-    const date = record.event_date ? node('time', record.event_date.slice(5).replace('-', '. ') + '.') : node('span', '날짜 미정');
-    if (record.event_date) date.dateTime = record.event_date;
-    card.append(date, node('span', record.category, 'category'), node('h3', record.title));
-    if (record.content) card.append(node('p', record.content));
-    if (record.outcome) card.append(node('p', '성과 · ' + record.outcome, 'outcome'));
-    branch.append(card);
+    const button = node('button', undefined, 'bud');
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'detail');
+    button.setAttribute('aria-expanded', 'false');
+    button.append(node('small', record.event_date ? record.event_date.replaceAll('-', '. ') + '.' : '날짜 확인 중'), node('strong', record.title));
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && !pinned) showDetail(button, record);
+    });
+    button.addEventListener('click', () => {
+      if (pinned && button === activeButton) return closeDetail();
+      showDetail(button, record);
+      pinned = true;
+    });
+    branch.append(button);
     list.append(branch);
   }
+  tree.append(list);
 }
 async function refresh() {
   retry.hidden = true;
