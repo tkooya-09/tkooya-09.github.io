@@ -6,14 +6,17 @@ function element(tag, text, className) {
   return node;
 }
 
-export function initHistory({request, run, status, refresh}) {
-  const year = byId('history-year'), chips = byId('history-categories');
-  const search = byId('history-search'), sort = byId('history-sort');
+export function initHistory({request, run, status, refresh}, prefix='history') {
+  const office = prefix==='report';
+  const noun = office ? '업무보고' : '실적';
+  const field = name => byId(prefix+'-'+name);
+  const year = field('year'), chips = field('categories');
+  const search = field('search'), sort = field('sort');
   let category = '';
-  const categories = [...byId('history-form').elements.category.options].map(o=>o.value);
-  const featured = byId('history-featured'), list = byId('history-years');
-  const form = byId('history-form'), fields = form.elements;
-  const add = byId('history-add');
+  const categories = office ? [] : [...field('form').elements.category.options].map(o=>o.value);
+  const featured = field('featured'), list = field('years');
+  const form = field('form'), fields = form.elements;
+  const add = field('add');
   let entries = [], managing = false, draft = null;
   const expanded = new Map();
 
@@ -26,10 +29,10 @@ export function initHistory({request, run, status, refresh}) {
     if (!managing) return;
     draft = {id:entry?.id || crypto.randomUUID(), version:entry?.version};
     fields.event_date.value = entry?.event_date || new Date(Date.now() + 9*3600000).toISOString().slice(0,10);
-    fields.category.value = entry?.category || '정례회의';
+    fields.category.value = entry?.category || (office?'업무보고':'정례회의');
     for (const key of ['title','outcome','source']) fields[key].value = entry?.[key] || '';
     fields.featured.checked = Boolean(entry?.featured);
-    byId('history-editor-title').textContent = entry ? '실적 수정' : '실적 등록';
+    field('editor-title').textContent = noun+(entry?' 수정':' 등록');
     form.hidden = false;
     fields.title.focus();
   }
@@ -63,10 +66,10 @@ export function initHistory({request, run, status, refresh}) {
       modify.type = remove.type = 'button';
       modify.addEventListener('click',()=>edit(entry));
       remove.addEventListener('click',()=>run(remove,async()=>{
-        if (!managing || !confirm('“'+entry.title+'” 실적을 삭제할까요?')) return;
-        await change('history_delete',{id:entry.id,version:entry.version});
+        if (!managing || !confirm('“'+entry.title+'” 항목을 삭제할까요?')) return;
+        await change('history_delete',{id:entry.id,version:entry.version,category:entry.category});
         if (draft?.id === entry.id) closeEditor();
-        await refresh(); status('운영 실적을 삭제했습니다.');
+        await refresh(); status(noun+' 삭제를 완료했습니다.');
       }));
       actions.append(modify,remove); body.append(actions);
     }
@@ -79,7 +82,7 @@ export function initHistory({request, run, status, refresh}) {
       (!featured.checked || entry.featured) && (!query || [entry.title,entry.outcome,entry.source,entry.category].some(v=>(v||'').toLocaleLowerCase('ko').includes(query))));
     const counts = new Map();
     for (const entry of base) counts.set(entry.category,(counts.get(entry.category)||0)+1);
-    for(const button of chips.children) {
+    for(const button of chips?.children || []) {
       const key=button.dataset.kind;
       button.setAttribute('aria-pressed',String(category===key));
       button.lastElementChild.textContent=key ? counts.get(key)||0 : base.length;
@@ -87,7 +90,7 @@ export function initHistory({request, run, status, refresh}) {
     }
     const matching = base.filter(entry=>!category || category===entry.category);
     matching.sort((a,b)=>sort.value==='asc' ? a.event_date.localeCompare(b.event_date) : b.event_date.localeCompare(a.event_date));
-    byId('history-count').textContent='전체 '+entries.length+'건 중 '+matching.length+'건';
+    field('count').textContent='전체 '+entries.length+'건 중 '+matching.length+'건';
     const groups=new Map();
     for(const entry of matching) {
       const month=entry.event_date.slice(0,7);
@@ -104,16 +107,16 @@ export function initHistory({request, run, status, refresh}) {
       const rows=element('div',undefined,'history-entries');rows.append(...items.map(entryRow));
       group.append(marker,heading,rows);list.append(group);
     }
-    if(!matching.length)list.append(element('p',entries.length ? '조건에 맞는 실적이 없습니다.' : '등록된 운영 실적이 없습니다.'));
+    if(!matching.length)list.append(element('p',entries.length ? '조건에 맞는 '+noun+' 항목이 없습니다.' : office ? '아직 등록된 H-AIDA 관련 업무보고가 없습니다.' : '등록된 운영 실적이 없습니다.', 'track-empty'));
   }
-  for(const key of ['',...categories]) {
+  for(const key of chips ? ['',...categories] : []) {
     const button=element('button',key||'전체');button.type='button';button.dataset.kind=key;
     button.append(element('span','0'));button.addEventListener('click',()=>{category=key;render();});chips.append(button);
   }
   for(const filter of [year,sort,featured])filter.addEventListener('change',render);
   search.addEventListener('input',render);
   add.addEventListener('click',()=>edit(null));
-  byId('history-cancel').addEventListener('click',()=>{closeEditor();add.focus();});
+  field('cancel').addEventListener('click',()=>{closeEditor();add.focus();});
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if (!managing || !draft) return;
@@ -128,7 +131,7 @@ export function initHistory({request, run, status, refresh}) {
       search.value = '';
       if (!values.featured) featured.checked = false;
       expanded.set(values.id,true);
-      await refresh(); status('운영 실적을 저장했습니다.');
+      await refresh(); status(noun+' 저장을 완료했습니다.');
     });
   });
   return {
@@ -146,8 +149,8 @@ export function initHistory({request, run, status, refresh}) {
       managing = false; entries = []; expanded.clear(); closeEditor();
       add.hidden = true; year.replaceChildren(); category = ''; featured.checked = false;
       search.value='';sort.value='desc';
-      for(const button of chips.children)button.lastElementChild.textContent='0';
-      list.replaceChildren(); byId('history-count').textContent = '';
+      for(const button of chips?.children || [])button.lastElementChild.textContent='0';
+      list.replaceChildren(); field('count').textContent = '';
     }
   };
 }

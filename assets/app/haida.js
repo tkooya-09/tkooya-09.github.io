@@ -1,4 +1,4 @@
-import {initHistory} from './haida-history.js?v=2';
+import {initHistory} from './haida-history.js?v=office-track-1';
 const labels = {plan:'회의 계획', result:'회의 결과'};
 const maximumSize = 8 * 1024 * 1024;
 const byId = id => document.getElementById(id);
@@ -18,7 +18,16 @@ export function initHaida({request, run, status}) {
   const yearSelect = byId('haida-year');
   const choice = byId('haida-file-choice');
   let documents = [], active = false, managing = false, generation = 0;
-  const history = initHistory({request, run, status, refresh: () => refresh()});
+  const controls = {request, run, status, refresh: () => refresh()};
+  const history = initHistory(controls);
+  const reports = initHistory(controls,'report');
+  const tracks=byId('haida-tracks');
+  const switches=tracks.querySelectorAll('.track-switch button');
+  function selectTrack(view) {
+    tracks.dataset.view=view;
+    for (const button of switches) button.setAttribute('aria-pressed',String(button.dataset.view===view));
+  }
+  for(const button of switches)button.addEventListener('click',()=>selectTrack(button.dataset.view));
   let passwordRevision = 0;
   const selected = () => documents.find(doc => doc.version === choice.value);
 
@@ -137,6 +146,7 @@ export function initHaida({request, run, status}) {
     if (!active || generation !== stamp) return;
     documents = result.documents;
     history.show(result.history, managing);
+    reports.show(result.reports, managing);
     if (managing) {
       const previous = choice.value;
       choice.replaceChildren(new Option('새 파일 등록', ''), ...documents.map(doc =>
@@ -248,7 +258,7 @@ export function initHaida({request, run, status}) {
     },
     refresh,
     clear() {
-      history.clear();
+      history.clear(); reports.clear(); selectTrack('history');
       active = false;
       managing = false;
       passwordRevision++;
