@@ -30,49 +30,70 @@ export function initHaida({request, run, status}) {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
+  const wideScreen = matchMedia('(min-width: 1000px)');
+
+  function heading(row, text, scope, current = false) {
+    const th = document.createElement('th');
+    th.scope = scope;
+    th.textContent = text;
+    if (current) th.setAttribute('aria-current', 'date');
+    row.append(th);
+  }
+
   function drawYear() {
     const year = yearSelect.value;
-    const tables = [];
-    for (const firstMonth of [1, 7]) {
-      const table = document.createElement('table');
-      table.setAttribute('aria-label', year + '년 ' + (firstMonth === 1 ? '상반기' : '하반기') + ' 회의 자료');
-      const header = table.createTHead().insertRow();
-      for (const text of ['월', '계획', '결과']) {
-        const th = document.createElement('th');
-        th.scope = 'col';
-        th.textContent = text;
-        header.append(th);
+    const today = currentMonth();
+    const months = Array.from({length:12}, (_, i) => year + '-' + String(i + 1).padStart(2, '0'));
+    const yearDocs = documents.filter(doc => doc.month.startsWith(year + '-'));
+    const slots = new Map(yearDocs.map(doc => [doc.month + '/' + doc.kind, doc]));
+    const plans = yearDocs.filter(doc => doc.kind === 'plan').length;
+    byId('haida-count').textContent = '계획 ' + plans + '건 · 결과 ' + (yearDocs.length - plans) + '건';
+
+    function appendFile(row, month, kind) {
+      const cell = row.insertCell();
+      const doc = slots.get(month + '/' + kind);
+      if (!doc) {
+        cell.textContent = '—';
+        cell.title = '미등록';
+        cell.setAttribute('aria-label', '미등록');
+        return;
       }
-      const body = table.createTBody();
-      for (let number = firstMonth; number < firstMonth + 6; number++) {
-        const month = year + '-' + String(number).padStart(2, '0');
-        const row = body.insertRow(), heading = document.createElement('th');
-        heading.scope = 'row';
-        heading.textContent = number + '월';
-        if (month === currentMonth()) heading.setAttribute('aria-current', 'date');
-        row.append(heading);
-        for (const [kind, label] of Object.entries(labels)) {
-          const cell = row.insertCell();
-          const doc = documents.find(item => item.month === month && item.kind === kind);
-          if (!doc) {
-            cell.textContent = '—';
-            cell.title = '미등록';
-            cell.setAttribute('aria-label', '미등록');
-            continue;
-          }
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = '↓ ' + doc.filename.split('.').pop().toUpperCase();
-          button.title = doc.filename;
-          button.setAttribute('aria-label', year + '년 ' + number + '월 ' + label + ' 다운로드');
-          button.addEventListener('click', () => run(button, () => download(month, kind)));
-          cell.append(button);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'download-' + kind;
+      button.textContent = '↓ ' + doc.filename.split('.').pop().toUpperCase();
+      button.title = doc.filename;
+      button.setAttribute('aria-label', year + '년 ' + Number(month.slice(5)) + '월 ' + labels[kind] + ' 다운로드');
+      button.addEventListener('click', () => run(button, () => download(month, kind)));
+      cell.append(button);
+    }
+
+    function tableFor(group, horizontal) {
+      const table = document.createElement('table');
+      table.setAttribute('aria-label', year + '년 ' + Number(group[0].slice(5)) + '월부터 ' + Number(group.at(-1).slice(5)) + '월까지 회의자료');
+      const head = table.createTHead().insertRow(), body = table.createTBody();
+      if (horizontal) {
+        heading(head, '자료', 'col');
+        group.forEach(month => heading(head, Number(month.slice(5)) + '월', 'col', month === today));
+        for (const kind of Object.keys(labels)) {
+          const row = body.insertRow();
+          heading(row, labels[kind], 'row');
+          group.forEach(month => appendFile(row, month, kind));
+        }
+      } else {
+        ['월', '계획', '결과'].forEach(label => heading(head, label, 'col'));
+        for (const month of group) {
+          const row = body.insertRow();
+          heading(row, Number(month.slice(5)) + '월', 'row', month === today);
+          for (const kind of Object.keys(labels)) appendFile(row, month, kind);
         }
       }
-      tables.push(table);
+      return table;
     }
+    const tables = wideScreen.matches ? [tableFor(months, true)] : [tableFor(months.slice(0, 6), false), tableFor(months.slice(6), false)];
     list.replaceChildren(...tables);
   }
+  wideScreen.addEventListener('change', () => { if (active && yearSelect.value) drawYear(); });
 
   function draw(preferredYear = yearSelect.value) {
     const thisYear = currentMonth().slice(0, 4);
@@ -125,6 +146,7 @@ export function initHaida({request, run, status}) {
       documents = [];
       list.replaceChildren();
       yearSelect.replaceChildren();
+      byId('haida-count').textContent = '';
       byId('haida-register').open = false;
       form.reset();
       panel.hidden = true;

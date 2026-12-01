@@ -62,23 +62,57 @@ body.signed-in.tree-view{margin:0;padding:0;background:#f9faf6}
 .signed-in.tree-edit #private-workspace>:not(#tree-bar){max-width:920px;margin-left:auto;margin-right:auto;padding-inline:12px}
 
 #haida-upload select{display:block;font:inherit;width:100%;margin-top:5px;padding:10px;border:1px solid #b9bdce;border-radius:7px;background:white;color:inherit}
-body.meetings main>footer,.meetings.signed-in main>h1+p,.meetings.signed-in #status:empty{display:none}
-.meetings.signed-in main{max-width:860px;padding:12px clamp(8px,2.5vw,24px) 16px}
-.meetings.signed-in h1{font-size:clamp(21px,4vw,30px);margin:4px 0}
-.meetings.signed-in #session-panel{margin:4px 0 8px}
-#haida-panel{padding:clamp(6px,1.4vw,14px);margin:0;border:1px solid #dedee9;border-radius:12px}
-.meeting-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
-#haida-year,#haida-register summary{font:600 14px/1.4 system-ui;color:#45358f;padding:8px;border:1px solid #d8d3ef;border-radius:8px;background:#f7f5ff;min-height:36px}
-#haida-register{margin:0;padding:0;border:0}
+body.meetings{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776;background:#f3f6f8;color:var(--navy);font-family:"Inter","Malgun Gothic",system-ui,sans-serif}
+.meetings main>footer,.meetings.signed-in main>h1+p,.meetings.signed-in #status:empty{display:none}
+.meetings.signed-in main{max-width:1480px;margin:auto;padding:clamp(8px,1.8vw,26px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px}
+.meetings.signed-in main>header,.meetings.signed-in #status,#haida-panel{grid-column:1/-1}
+.meetings.signed-in main>header{grid-row:1;color:var(--muted);font-size:13px}
+.meetings.signed-in main>header a{color:var(--teal);font-weight:650;min-height:28px}
+.meetings.signed-in h1{grid-column:1;grid-row:2;font-size:clamp(20px,2.4vw,32px);line-height:1.15;letter-spacing:-.05em;margin:0;padding-left:10px;border-left:4px solid #0c8371}
+.meetings.signed-in #session-panel{grid-row:2;grid-column:2;display:flex;justify-content:end;align-items:center;gap:5px;margin:0}
+.meetings.signed-in #session-panel button,.meetings.signed-in .session-help summary{font:600 13px/1.3 system-ui;color:#344e60;background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-height:32px}
+.meetings.signed-in .session-help{position:relative;margin:0;padding:0;background:transparent}
+.meetings .session-help[open] p{position:absolute;right:0;top:100%;z-index:3;width:min(255px,80vw);margin:4px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;box-shadow:0 5px 18px #18344b20}
+#haida-panel{margin:4px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 3px 14px #19364b0c}
+.meeting-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;padding:10px 12px}
+#haida-year,#haida-register summary{font:650 14px/1.25 system-ui;min-height:36px;border-radius:7px;padding:7px 10px}
+#haida-year{border:1px solid var(--line);color:var(--navy);background:#fff}
+#haida-count{font-size:13px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+#haida-register{border:0;padding:0;margin:0 0 0 auto}
+#haida-register summary{width:max-content;color:white;background:var(--teal);list-style:none;cursor:pointer}
+#haida-register summary::before{content:'＋';margin-right:4px}
 #haida-register[open]{flex:1 1 100%}
-#haida-register[open] summary{width:max-content}
-#haida-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1.5vw,16px)}
-#haida-months table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font:500 clamp(12px,2.7vw,15px)/1.25 system-ui;color:#303343}
-#haida-months thead th{color:#4d5062;background:#f2f2f7;height:30px}
+#haida-register[open] summary::before{content:'−'}
+#haida-upload{margin-top:8px;padding:10px 12px;border-radius:8px;background:#f2f7f6}
+#haida-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px}
+#haida-months table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font:600 13px/1.25 system-ui;color:var(--navy);font-variant-numeric:tabular-nums}
+#haida-months thead th{height:32px;color:white;background:var(--navy)}
+#haida-months thead th:first-child{border-top-left-radius:5px}
+#haida-months thead th:last-child{border-top-right-radius:5px}
 #haida-months th:first-child{width:24%}
-#haida-months tbody th,#haida-months td{height:44px;padding:1px;border-bottom:1px solid #ebeaf0}
-#haida-months td{color:#777886}
-#haida-months th[aria-current]{color:#493b9c;background:#f0ecff}
-#haida-months button{display:block;width:100%;min-height:40px;padding:2px 0;color:#48368c;background:#eeebff;font:700 clamp(10px,2.6vw,14px)/1.2 system-ui;white-space:nowrap}
-.meeting-key{margin:6px 0 0;color:#626478;font-size:12px}
-@media(max-width:680px){.meetings.signed-in main>header a{min-height:34px}.meetings.signed-in #session-panel>button,.meetings.signed-in .session-help summary{min-height:36px}}
+#haida-months tbody th,#haida-months td{height:45px;padding:2px;border-bottom:1px solid var(--line)}
+#haida-months tbody tr:nth-child(even){background:#f5f8fa}
+#haida-months td{font-weight:400;color:#71828b}
+#haida-months th[aria-current]{background:#0a6a5b;color:#fff}
+#haida-months button{width:100%;min-height:40px;padding:2px 0;border-radius:6px;white-space:nowrap;font:700 clamp(10px,2.8vw,14px)/1.2 system-ui}
+#haida-months .download-plan{background:#e3f3ed;color:#095c48}
+#haida-months .download-result{background:#e6eef9;color:#274f79}
+#haida-months button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.meeting-key{padding:7px 12px;margin:0;color:var(--muted);font-size:12px}
+@media(min-width:1000px){
+ #haida-months{display:block;padding:0 12px}
+ #haida-months th:first-child{width:7.8%}
+ #haida-months tbody th,#haida-months td{height:52px;border-right:1px solid var(--line)}
+ #haida-months td:last-child{border-right:0}
+ #haida-months button{max-width:94px;min-height:34px}
+}
+@media(max-width:700px){
+ .meetings.signed-in main{gap:4px;padding:8px}
+ .meetings.signed-in #session-panel{grid-row:3;grid-column:1/-1;justify-content:start}
+ .meetings.signed-in #session-panel>button{flex:0}
+ .meetings.signed-in #session-panel .session-help{flex:initial;order:0}
+ .meetings .session-help[open] p{left:auto;right:-40px}
+ #haida-months{gap:4px;padding:0 4px}
+ .meeting-tools{gap:5px;padding:6px}
+ #haida-count{font-size:12px}
+}
