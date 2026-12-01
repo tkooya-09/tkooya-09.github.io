@@ -17,6 +17,7 @@ export function initHaida({request, run, status}) {
   const yearSelect = byId('haida-year');
   const choice = byId('haida-file-choice');
   let documents = [], active = false, managing = false, generation = 0;
+  let passwordRevision = 0;
   const selected = () => documents.find(doc => doc.version === choice.value);
 
   function selectFile() {
@@ -129,6 +130,7 @@ export function initHaida({request, run, status}) {
 
   async function refresh(preferredYear) {
     const stamp = ++generation;
+    const revision = passwordRevision;
     const result = await request('list');
     if (!active || generation !== stamp) return;
     documents = result.documents;
@@ -138,7 +140,11 @@ export function initHaida({request, run, status}) {
         new Option(doc.month + ' · ' + labels[doc.kind] + ' · ' + doc.filename, doc.version)));
       choice.value = documents.some(doc => doc.version === previous) ? previous : '';
       selectFile();
-      byId('haida-password-state').textContent = result.password_set ? '설정됨' : '미설정';
+      if (revision === passwordRevision) {
+        const state = byId('haida-password-state');
+        if (!state.textContent && result.password_set === false) byId('haida-password-settings').open = true;
+        state.textContent = result.password_set === true ? '설정됨' : result.password_set === false ? '미설정' : '상태 확인 필요';
+      }
     }
     draw(preferredYear);
   }
@@ -180,18 +186,50 @@ export function initHaida({request, run, status}) {
     status('파일을 삭제했습니다.');
   }));
   const passwordForm = byId('haida-password-form');
+  const passwordFeedback = byId('haida-password-feedback');
+  function showPasswordFeedback(text, isError = false) {
+    passwordFeedback.textContent = text;
+    passwordFeedback.classList.toggle('input-error', isError);
+  }
   passwordForm.addEventListener('submit', event => {
     event.preventDefault();
     if (!managing) return;
-    run(passwordForm.querySelector('button'), async () => {
-      const password = passwordForm.elements.next.value;
-      if (password !== passwordForm.elements.confirm.value) throw Error('열람 비밀번호 확인이 일치하지 않습니다.');
-      if (new TextEncoder().encode(password).length > 72) throw Error('열람 비밀번호는 72바이트 이하로 입력해 주세요.');
-      await request('set_password', {password});
-      passwordForm.reset();
-      byId('haida-password-state').textContent = '설정됨';
-      byId('haida-password-settings').open = false;
-      status('H-AIDA 열람 비밀번호를 저장했습니다.');
+    const field = passwordForm.elements.namedItem('next');
+    const confirmation = passwordForm.elements.namedItem('confirm');
+    const password = field.value;
+    if (Array.from(password).length < 7 || new TextEncoder().encode(password).length > 72) {
+      showPasswordFeedback('저장되지 않았습니다. 7자 이상, 72바이트 이하로 입력해 주세요.', true);
+      field.focus();
+      return;
+    }
+    if (password !== confirmation.value) {
+      showPasswordFeedback('저장되지 않았습니다. 두 비밀번호가 일치하는지 확인해 주세요.', true);
+      confirmation.focus();
+      return;
+    }
+    const button = passwordForm.querySelector('button[type=submit]');
+    run(button, async () => {
+      const revision = ++passwordRevision;
+      showPasswordFeedback('저장 중…');
+      field.readOnly = confirmation.readOnly = true;
+      try {
+        const saved = await request('set_password', {password});
+        if (saved?.ok !== true) throw Error('서버에서 저장 완료 응답을 받지 못했습니다.');
+        const confirmed = await request('list');
+        if (confirmed?.password_set !== true) throw Error('서버에서 설정 상태를 확인하지 못했습니다. 다시 저장해 주세요.');
+        if (!managing || revision !== passwordRevision) return;
+        passwordRevision++;
+        passwordForm.reset();
+        byId('haida-password-state').textContent = '설정됨';
+        showPasswordFeedback('저장 완료 · H-AIDA 자료실에 새 비밀번호가 적용되었습니다.');
+      } catch (error) {
+        if (managing && revision === passwordRevision) {
+          const message = error.name === 'TimeoutError' ? '연결 시간이 초과되었습니다. 다시 시도해 주세요.' : error.message;
+          showPasswordFeedback('저장 확인 실패 · ' + message, true);
+        }
+      } finally {
+        field.readOnly = confirmation.readOnly = false;
+      }
     });
   });
   return {
@@ -209,6 +247,8 @@ export function initHaida({request, run, status}) {
     clear() {
       active = false;
       managing = false;
+      passwordRevision++;
+      showPasswordFeedback('');
       sizeObserver.disconnect();
       byId('haida-management-heading').hidden = true;
       byId('haida-register').hidden = true;

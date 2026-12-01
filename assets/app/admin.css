@@ -176,3 +176,8 @@ body.meetings{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776;backg
  .admin-overview.signed-in .private-filters label:first-child{min-width:min(135px,100%)}
  .admin-overview.signed-in .workspace-panels{gap:8px}
 }
+
+#haida-password-hint{font-size:13px;color:#536775;margin:6px 0}
+#haida-password-feedback{margin:8px 0 0;color:#125d46;font-size:14px;font-weight:650}
+#haida-password-feedback:empty{display:none}
+#haida-password-feedback.input-error{color:#92263b}
