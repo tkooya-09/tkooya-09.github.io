@@ -162,7 +162,8 @@ const ITEMS = [
     "mark": "COMICS",
     "color": "pink",
     "tag": "네이버 도전만화",
-    "url": "https://comic.naver.com/challenge/list?titleId=857029"
+    "url": "https://comic.naver.com/challenge/list?titleId=857029",
+    "viewerPage": "https://tkooya-09.github.io/webtoons/gongmuwon/"
   },
   {
     "id": "sia",
