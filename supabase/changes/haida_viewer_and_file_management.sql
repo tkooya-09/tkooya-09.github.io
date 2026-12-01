@@ -46,7 +46,7 @@ BEGIN
   IF coalesce(length(payload->>'password'),0)<7 OR octet_length(payload->>'password')>72 THEN RETURN jsonb_build_object('error','password_length'); END IF;
   INSERT INTO studio_private.haida_access(singleton,password_hash) VALUES(true,extensions.crypt(payload->>'password',extensions.gen_salt('bf',12)))
   ON CONFLICT(singleton) DO UPDATE SET password_hash=excluded.password_hash;
-  DELETE FROM studio_private.haida_view_sessions;
+  DELETE FROM studio_private.haida_view_sessions WHERE token_hash IS NOT NULL;
   RETURN jsonb_build_object('ok',true);
  END IF;
  IF action='list' THEN

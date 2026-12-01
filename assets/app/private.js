@@ -1,4 +1,4 @@
-export function initPrivate({request,status,run}){
+export function initPrivate({request,status,run,fetchPresentation}){
  const $=id=>document.getElementById(id),el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  let records=[],active=false,version=0;
  const form=$('private-form');
@@ -11,12 +11,29 @@ export function initPrivate({request,status,run}){
  }
  $('tree-manage').addEventListener('click',()=>setEditing(!document.body.classList.contains('tree-edit')));
  const host=$('work-tree-host');
+ async function downloadPresentation(id){
+  const file=await fetchPresentation(id);
+  const bytes=Uint8Array.from(atob(file.data),char=>char.charCodeAt(0));
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'}));
+  const link=el('a');link.href=url;link.download=file.filename;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }
+ window.addEventListener('message',async event=>{
+  const frame=host.firstElementChild;
+  if(!active || !frame || event.origin!==location.origin || event.source!==frame.contentWindow || event.data?.type!=='download-presentation')return;
+  const id=event.data.id;
+  if(!records.some(r=>r.id===id && r.has_presentation))return;
+  let message;
+  try{await downloadPresentation(id);message='PPT 다운로드를 시작했습니다.';}
+  catch(error){message=error.message;}
+  if(frame.isConnected && active)frame.contentWindow.postMessage({type:'presentation-status',id,message},location.origin);
+ });
  function updateTree(){
   if (!active || !document.body.classList.contains('tree-view')){host.replaceChildren();return;}
-  const send=frame=>frame.contentWindow?.postMessage({type:'private-tree',records:records.map(({title,event_date,category,content,outcome})=>({title,event_date,category,content,outcome}))},location.origin);
+  const send=frame=>frame.contentWindow?.postMessage({type:'private-tree',records:records.map(({id,title,event_date,category,content,outcome,has_presentation})=>({id,title,event_date,category,content,outcome,has_presentation}))},location.origin);
   const current=host.firstElementChild;
   if(current){send(current);return;}
-  const frame=document.createElement('iframe');frame.src='work-tree.html?v=haida-out-1';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
+  const frame=document.createElement('iframe');frame.src='work-tree.html?v=activity-ppt-1';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
   frame.addEventListener('load',()=>{if(active && frame.isConnected)send(frame);});host.append(frame);
  }
  function render(){updateTree();
@@ -39,6 +56,7 @@ export function initPrivate({request,status,run}){
    if(r.file_name)detail.append(el('p',r.file_name+' · '+(r.file_size/1048576).toFixed(1)+' MB'));
    const actions=el('div');actions.className='actions';
    const button=(text,fn)=>{const b=el('button',text);b.type='button';if(text==='수정')b.className='secondary';if(text==='삭제')b.className='delete-record';b.addEventListener('click',()=>run(b,fn));actions.append(b);};
+   if(r.has_presentation)button('행사 진행자료 PPT 다운로드',()=>downloadPresentation(r.id));
    if(r.file_name)button('다운로드',async()=>{const blob=await request('download',{id:r.id},null,true);const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=r.file_name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('파일을 다운로드했습니다.');});
    button('수정',async()=>{reset();for(const key of ['id','kind','title','event_date','category','organization','content','outcome','next_action'])form.elements[key].value=r[key]||'';$('private-editor').hidden=false;form.elements.title.focus();});
    button('삭제',async()=>{if(!confirm('“'+r.title+'” 기록과 첨부파일을 삭제할까요?'))return;await request('delete',{id:r.id});await refresh();status('삭제했습니다.');});

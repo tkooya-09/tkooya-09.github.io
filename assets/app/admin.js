@@ -1,5 +1,5 @@
 import {initHaida} from './haida.js?v=save-2';
-import {initPrivate} from './private.js?v=wide-admin-1';
+import {initPrivate} from './private.js?v=activity-ppt-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
@@ -15,7 +15,8 @@ async function api(path,body,authenticated=false){
  if(authenticated&&(epoch!==generation||!token))throw Error('로그아웃된 요청입니다. 다시 로그인해 주세요.');
  if(!response.ok){
   if(response.status===429)throw Error(messages.rate_limited);
-  throw Error('요청을 완료하지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
+  if(authenticated && response.status>=500)throw Error('서버에서 요청을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  throw Error('요청을 처리하지 못했습니다. 새로고침 후 다시 시도해 주세요.');
  }
  if(data.error){if(data.error==='forbidden')await logout(messages.forbidden);throw Object.assign(Error(messages[data.error]||'요청을 처리하지 못했습니다.'),{code:data.error});}
  return data;
@@ -108,7 +109,7 @@ if(viewerPage){
  document.querySelector('main > h1').textContent='H-AIDA 정례회의';
  document.querySelector('main > h1 + p').textContent='열람 비밀번호로 로그인하면 월별 회의 계획과 결과를 내려받을 수 있습니다.';
 }
-const privateSpace=initPrivate({request:privateRequest,status,run});
+const privateSpace=initPrivate({request:privateRequest,status,run,fetchPresentation:id=>api('/rest/v1/rpc/studio_activity_presentation',{session_token:accessToken,record_id:id},true)});
 
 $('tree-logout').addEventListener('click',()=>logout());
 if(location.hash==='#activity'){document.querySelector('main > h1').textContent='업무 나무';document.querySelector('main > h1 + p').hidden=true;}

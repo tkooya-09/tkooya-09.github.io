@@ -29,9 +29,6 @@ function catClass(name) {
   return 'k' + (index < 0 ? 5 : index);
 }
 const dateLabel = date => date ? date.replaceAll('-', '. ') + '.' : '날짜 확인 중';
-function hasLink(record) {
-  return record.event_date === '2026-09-17' && record.title === 'AI화성 챌린지 개최';
-}
 
 function inYear() {
   return records.filter(record => !year || (record.event_date || '').startsWith(year));
@@ -167,11 +164,17 @@ function card(record) {
   if (record.outcome) item.append(el('p', record.outcome, 'out'));
   if (open) {
     if (record.content) item.append(el('p', record.content, 'more'));
-    if (hasLink(record)) {
-      const link = el('a', '행사 진행·발표자료 열기 ↗', 'link');
-      link.href = 'https://hwaseong-ai-challenge-2026-stage.tkooya.chatgpt.site';
-      link.target = '_blank'; link.rel = 'noopener noreferrer';
-      item.append(link);
+    if (record.has_presentation) {
+      const button = el('button', '행사 진행자료 PPT 다운로드', 'link');
+      button.type = 'button';
+      button.dataset.presentationId = record.id;
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        button.disabled = true;
+        statusLine.textContent = 'PPT를 준비하고 있습니다.';
+        parent.postMessage({type:'download-presentation', id:record.id}, location.origin);
+      });
+      item.append(button);
     }
   }
   return item;
@@ -255,6 +258,12 @@ order.addEventListener('change', drawTimeline);
 
 window.addEventListener('message', event => {
   if (parent === window || event.source !== parent || event.origin !== location.origin) return;
+  if (event.data?.type === 'presentation-status') {
+    const button = timeline.querySelector('button[data-presentation-id]');
+    if (button?.dataset.presentationId === event.data.id) button.disabled = false;
+    statusLine.textContent = event.data.message;
+    return;
+  }
   if (event.data?.type !== 'private-tree' || !Array.isArray(event.data.records)) return;
   records = event.data.records.map((r, i) => ({...r, _id:i}));
   const years = records.map(r => (r.event_date || '').slice(0,4)).filter(Boolean).sort();
