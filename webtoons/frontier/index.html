@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e9ecf3">
+<title>프런티어 · 웹툰 | 시아아빠의 AI작업실</title>
+<meta name="description" content="불합격과 사고, 그리고 뇌 칩. 기술이 바꾼 세상에서 자신의 선택을 지키려는 강도윤의 이야기. 작업실에서 바로 보는 웹툰 「프런티어」.">
+<meta property="og:title" content="프런티어 · 웹툰">
+<meta property="og:description" content="자신의 선택을 지키려는 강도윤의 이야기를 작업실에서 바로 보세요.">
+<link rel="stylesheet" href="viewer.css?v=2">
+<script defer src="viewer.js?v=2"></script>
+</head>
+<body>
+
+<!-- ① 연재 메인 -->
+<section class="screen" id="home">
+  <a class="siteBack" href="../../#webtoon">← 시아아빠의 AI작업실</a>
+  <div class="hero">
+    <h2 class="series">프런티어</h2>
+    <div class="who">
+      <span class="badge"><i>도</i>주인공 <b>강도윤</b></span>
+      <small id="epTotal"></small>
+    </div>
+  </div>
+
+  <div class="epHead"><h2>시즌 1</h2><span>누르면 바로 봅니다</span></div>
+  <div class="eps" id="eps"></div>
+
+  <div class="homeFoot">
+    <div class="modePick">보는 방식
+      <div class="seg" role="group" aria-label="보는 방식">
+        <button type="button" id="pickH" aria-pressed="true">넘겨 보기</button>
+        <button type="button" id="pickV" aria-pressed="false">세로로 보기</button>
+      </div>
+    </div>
+    <button class="btn primary" type="button" id="mainCta">1화부터 보기</button>
+  </div>
+</section>
+
+<!-- ② 보기 화면 -->
+<section class="screen" id="reader" hidden>
+  <div class="top">
+    <button class="btn sm ghost" type="button" id="backBtn">← 목록</button>
+    <h1 id="rTitle"></h1>
+    <span class="count" aria-live="polite" id="count"></span>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="track" id="track" tabindex="0" aria-label="웹툰 장면, 좌우로 넘겨 보세요"></div>
+  <div class="strip" id="strip" aria-label="컷 바로가기"></div>
+  <div class="ctrl">
+    <button class="btn navBtn" id="prev" type="button">이전</button>
+    <div class="mid">
+      <button class="btn sm" id="autoBtn" type="button" aria-pressed="false">자동 넘김</button>
+      <button class="btn sm" id="modeBtn" type="button">세로 보기</button>
+    </div>
+    <button class="btn primary navBtn" id="next" type="button">다음</button>
+  </div>
+  <p class="hint">밀어서 넘기기 · 그림 양쪽 누르기 · 키보드 ← → · 스페이스로 자동 넘김</p>
+</section>
+</body>
+</html>
