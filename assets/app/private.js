@@ -16,7 +16,7 @@ export function initPrivate({request,status,run}){
   const send=frame=>frame.contentWindow?.postMessage({type:'private-tree',records:records.map(({title,event_date,category,content,outcome})=>({title,event_date,category,content,outcome}))},location.origin);
   const current=host.firstElementChild;
   if(current){send(current);return;}
-  const frame=document.createElement('iframe');frame.src='work-tree.html?v=ppt-1';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
+  const frame=document.createElement('iframe');frame.src='work-tree.html?v=haida-out-1';frame.title='비공개 업무 나무';frame.width='100%';frame.height='580';
   frame.addEventListener('load',()=>{if(active && frame.isConnected)send(frame);});host.append(frame);
  }
  function render(){updateTree();

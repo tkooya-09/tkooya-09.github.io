@@ -60,3 +60,8 @@ body.signed-in.tree-view{margin:0;padding:0;background:#f9faf6}
 .signed-in.tree-view #work-tree-host iframe{display:block;border:0;width:100%;height:calc(100dvh - 44px)}
 .signed-in.tree-edit #work-tree-host{display:none}
 .signed-in.tree-edit #private-workspace>:not(#tree-bar){max-width:920px;margin-left:auto;margin-right:auto;padding-inline:12px}
+
+#haida-upload select{display:block;font:inherit;width:100%;margin-top:5px;padding:10px;border:1px solid #b9bdce;border-radius:7px;background:white;color:inherit}
+.meeting-month{border-top:1px solid #dedeee;padding:14px 0}.meeting-month h3{margin:0 0 6px}
+.meeting-file{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.meeting-file button{background:#eeebff;color:#493b9c}
+body.meetings main>footer{display:none}

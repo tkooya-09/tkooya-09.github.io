@@ -2,8 +2,6 @@
 // innerHTML·저장소(localStorage 등)·인라인 style 속성을 쓰지 않는다(CSP style-src 'self').
 const KNOWN = ['사업추진', '행사', 'PPT', '회의', '교육'];
 const HAIDA = 'H-AIDA';
-const haidaName = /(?:\bH[\s\-‐‑–—]*AIDA\b|하이다)/i;
-const isHaida = record => haidaName.test(record.category || '') || haidaName.test(record.title || '');
 const SVG = 'http://www.w3.org/2000/svg';
 const $ = selector => document.querySelector(selector);
 const canopy = $('#canopy'), timeline = $('#timeline'), statusLine = $('#status'), retry = $('#retry');
@@ -40,7 +38,7 @@ function inYear() {
 }
 function visible() {
   const words = query.value.trim().toLowerCase();
-  return inYear().filter(record => (!category || (category === HAIDA ? isHaida(record) : catName(record) === category)) &&
+  return inYear().filter(record => (!category || catName(record) === category) &&
     (!words || [record.title, record.content, record.outcome, record.category, catName(record)].join(' ').toLowerCase().includes(words)));
 }
 function countBy(list, key) {
@@ -93,7 +91,7 @@ function drawChips() {
   const box = $('#chips');
   box.replaceChildren();
   const categories = countBy(list, catName).filter(([name]) => name !== HAIDA);
-  const tabs = [['', list.length], [HAIDA, list.filter(isHaida).length], ...categories];
+  const tabs = [['', list.length], ...categories];
   tabs.forEach(([name, count]) => {
     const button = el('button', name || '전체', 'chip ' + (name ? catClass(name) : 'all'));
     button.type = 'button';
@@ -191,10 +189,7 @@ function drawTimeline() {
   statusLine.textContent = records.length ? `업무기록 ${inYear().length}건 중 ${list.length}건` : '';
   timeline.replaceChildren();
   if (!list.length) {
-    let message = records.length ? '조건에 맞는 기록이 없습니다.' : '첫 기록을 기다리고 있어요.';
-    if (category === HAIDA && !query.value.trim()) {
-      message = '표시할 H-AIDA 기록이 없습니다. 기록 편집에서 분류를 H-AIDA로 선택해 정례회의를 등록하세요.';
-    }
+    const message = records.length ? '조건에 맞는 기록이 없습니다.' : '첫 기록을 기다리고 있어요.';
     timeline.append(el('p', message, 'empty'));
     return;
   }
