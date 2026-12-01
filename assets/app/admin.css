@@ -62,6 +62,23 @@ body.signed-in.tree-view{margin:0;padding:0;background:#f9faf6}
 .signed-in.tree-edit #private-workspace>:not(#tree-bar){max-width:920px;margin-left:auto;margin-right:auto;padding-inline:12px}
 
 #haida-upload select{display:block;font:inherit;width:100%;margin-top:5px;padding:10px;border:1px solid #b9bdce;border-radius:7px;background:white;color:inherit}
-.meeting-month{border-top:1px solid #dedeee;padding:14px 0}.meeting-month h3{margin:0 0 6px}
-.meeting-file{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.meeting-file button{background:#eeebff;color:#493b9c}
-body.meetings main>footer{display:none}
+body.meetings main>footer,.meetings.signed-in main>h1+p,.meetings.signed-in #status:empty{display:none}
+.meetings.signed-in main{max-width:860px;padding:12px clamp(8px,2.5vw,24px) 16px}
+.meetings.signed-in h1{font-size:clamp(21px,4vw,30px);margin:4px 0}
+.meetings.signed-in #session-panel{margin:4px 0 8px}
+#haida-panel{padding:clamp(6px,1.4vw,14px);margin:0;border:1px solid #dedee9;border-radius:12px}
+.meeting-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#haida-year,#haida-register summary{font:600 14px/1.4 system-ui;color:#45358f;padding:8px;border:1px solid #d8d3ef;border-radius:8px;background:#f7f5ff;min-height:36px}
+#haida-register{margin:0;padding:0;border:0}
+#haida-register[open]{flex:1 1 100%}
+#haida-register[open] summary{width:max-content}
+#haida-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1.5vw,16px)}
+#haida-months table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font:500 clamp(12px,2.7vw,15px)/1.25 system-ui;color:#303343}
+#haida-months thead th{color:#4d5062;background:#f2f2f7;height:30px}
+#haida-months th:first-child{width:24%}
+#haida-months tbody th,#haida-months td{height:44px;padding:1px;border-bottom:1px solid #ebeaf0}
+#haida-months td{color:#777886}
+#haida-months th[aria-current]{color:#493b9c;background:#f0ecff}
+#haida-months button{display:block;width:100%;min-height:40px;padding:2px 0;color:#48368c;background:#eeebff;font:700 clamp(10px,2.6vw,14px)/1.2 system-ui;white-space:nowrap}
+.meeting-key{margin:6px 0 0;color:#626478;font-size:12px}
+@media(max-width:680px){.meetings.signed-in main>header a{min-height:34px}.meetings.signed-in #session-panel>button,.meetings.signed-in .session-help summary{min-height:36px}}

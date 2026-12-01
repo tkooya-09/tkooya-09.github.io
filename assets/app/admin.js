@@ -1,4 +1,4 @@
-import {initHaida} from './haida.js?v=1';
+import {initHaida} from './haida.js?v=overview-1';
 import {initPrivate} from './private.js?v=haida-out-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
