@@ -182,6 +182,7 @@ const ITEMS = [
     "title": "프런티어",
     "desc": "뇌칩과 스마트 렌즈, 초인공지능 ‘원’. 기술이 바꾼 세상에서 자신의 선택을 지키려는 강도윤의 이야기입니다.",
     "url": "https://comic.naver.com/challenge/list?titleId=857683",
+    "viewerPage": "https://tkooya-09.github.io/webtoons/frontier/",
     "mark": "FRONTIER",
     "color": "navy",
     "tag": "SF · 네이버 도전만화"
