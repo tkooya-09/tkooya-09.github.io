@@ -1,3 +1,4 @@
+import {initHistory} from './haida-history.js?v=1';
 const labels = {plan:'회의 계획', result:'회의 결과'};
 const maximumSize = 8 * 1024 * 1024;
 const byId = id => document.getElementById(id);
@@ -17,6 +18,7 @@ export function initHaida({request, run, status}) {
   const yearSelect = byId('haida-year');
   const choice = byId('haida-file-choice');
   let documents = [], active = false, managing = false, generation = 0;
+  const history = initHistory({request, run, status, refresh: () => refresh()});
   let passwordRevision = 0;
   const selected = () => documents.find(doc => doc.version === choice.value);
 
@@ -134,6 +136,7 @@ export function initHaida({request, run, status}) {
     const result = await request('list');
     if (!active || generation !== stamp) return;
     documents = result.documents;
+    history.show(result.history, managing);
     if (managing) {
       const previous = choice.value;
       choice.replaceChildren(new Option('새 파일 등록', ''), ...documents.map(doc =>
@@ -245,6 +248,7 @@ export function initHaida({request, run, status}) {
     },
     refresh,
     clear() {
+      history.clear();
       active = false;
       managing = false;
       passwordRevision++;

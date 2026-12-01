@@ -1,4 +1,4 @@
-import {initHaida} from './haida.js?v=save-2';
+import {initHaida} from './haida.js?v=history-1';
 import {initPrivate} from './private.js?v=studio-manager-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
@@ -105,7 +105,7 @@ async function privateRequest(action,payload={},file=null,binary=false){
  const data=binary?await response.blob():await response.json();if(epoch!==generation||!accessToken)throw Error('로그인이 만료되었습니다.');return data;
 }
 const meetings=initHaida({request:(action,payload={})=>api('/rest/v1/rpc/studio_haida',{session_token:accessToken,action,payload},true),run,status});
-Object.assign(messages,{invalid_viewer_password:'H-AIDA 열람 비밀번호가 맞지 않습니다.',haida_unconfigured:'열람 비밀번호를 아직 설정하지 않았습니다. 관리자 모드에서 설정해 주세요.',slot_taken:'해당 월·종류에 이미 파일이 있습니다.',extension_changed:'파일명만 수정할 때는 원래 확장자를 유지해 주세요.',document_changed:'다른 창에서 자료가 바뀌었습니다. 새로 표시된 목록을 확인해 주세요.',password_length:'새 비밀번호는 7자 이상, 72바이트 이하로 입력해 주세요.'});
+Object.assign(messages,{history_changed:'다른 창에서 연혁이 변경되었습니다. 새로고침한 뒤 다시 열어 주세요.',invalid_viewer_password:'H-AIDA 열람 비밀번호가 맞지 않습니다.',haida_unconfigured:'열람 비밀번호를 아직 설정하지 않았습니다. 관리자 모드에서 설정해 주세요.',slot_taken:'해당 월·종류에 이미 파일이 있습니다.',extension_changed:'파일명만 수정할 때는 원래 확장자를 유지해 주세요.',document_changed:'다른 창에서 자료가 바뀌었습니다. 새로 표시된 목록을 확인해 주세요.',password_length:'새 비밀번호는 7자 이상, 72바이트 이하로 입력해 주세요.'});
 $('password-change').addEventListener('submit',event=>{
  event.preventDefault();
  const form=event.currentTarget;
