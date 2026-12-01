@@ -1,10 +1,11 @@
-import {initHaida} from './haida.js?v=matrix-2';
+import {initHaida} from './haida.js?v=roles-1';
 import {initPrivate} from './private.js?v=haida-out-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
 let accessToken='',generation=0,idleTimer,absoluteTimer;
 let posts=[];
+const viewerPage = location.hash === '#haida';
 const messages={forbidden:'관리 권한이 없거나 로그인이 만료되었습니다. 다시 로그인해 주세요.',session_expired:'로그인이 만료되었습니다. 다시 로그인해 주세요.',setup_closed:'최초 관리자 등록이 이미 완료되었습니다.',invalid_credentials:'관리자 비밀번호가 맞지 않습니다.',rate_limited:'요청이 많습니다. 잠시 후 다시 시도해 주세요.',not_found:'해당 글을 찾지 못했습니다.',invalid_request:'입력 내용을 확인해 주세요.'};
 function status(text){$('status').textContent=text;}
 async function api(path,body,authenticated=false){
@@ -16,7 +17,7 @@ async function api(path,body,authenticated=false){
   if(response.status===429)throw Error(messages.rate_limited);
   throw Error('요청을 완료하지 못했습니다. 관리자 비밀번호를 확인해 주세요.');
  }
- if(data.error){if(data.error==='forbidden')await logout(messages.forbidden);throw Error(messages[data.error]||'요청을 처리하지 못했습니다.');}
+ if(data.error){if(data.error==='forbidden')await logout(messages.forbidden);throw Object.assign(Error(messages[data.error]||'요청을 처리하지 못했습니다.'),{code:data.error});}
  return data;
 }
 const rpc=(name,body={})=>api('/rest/v1/rpc/studio_password_admin',{session_token:accessToken,action:({studio_admin_dashboard:'read',studio_admin_moderate:'moderate',studio_admin_edit_post:'edit'})[name],...body},true);
@@ -25,7 +26,7 @@ async function logout(message='로그아웃했습니다.'){
  ['session-panel','dashboard','edit-panel'].forEach(id=>$(id).hidden=true);
  $('auth-panel').hidden=false;$('notes').replaceChildren();$('posts').replaceChildren();
  document.querySelectorAll('input[type=password]').forEach(el=>el.value='');status(message);
- if(token)fetch(BASE+'/rest/v1/rpc/studio_password_admin',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({session_token:token,action:'logout'}),signal:AbortSignal.timeout(8000)}).catch(()=>{});
+ if(token)fetch(BASE+'/rest/v1/rpc/'+(viewerPage?'studio_haida':'studio_password_admin'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({session_token:token,action:'logout'}),signal:AbortSignal.timeout(8000)}).catch(()=>{});
 }
 function touch(){if(!accessToken)return;clearTimeout(idleTimer);idleTimer=setTimeout(()=>logout('10분 동안 사용하지 않아 로그아웃했습니다.'),600000);}
 for(const type of ['pointerdown','keydown'])document.addEventListener(type,touch,{passive:true});
@@ -35,8 +36,9 @@ function startSession(data){
  $('auth-panel').hidden=true;$('session-panel').hidden=false;
 }
 async function checkAccess(){
- if(location.hash==='#haida'){await meetings.open();status('');return;}
+ if(viewerPage){await meetings.open();status('');return;}
  $('admin-password').hidden=location.hash==='#activity';
+ if(location.hash!=='#activity')await meetings.open(true);
  await privateSpace.open();if(document.body.classList.contains('tree-view')){status('');return;}await dashboard();status('관리자 로그인 완료 · 업무기록은 비공개입니다.');}
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function entry(item,target){
@@ -61,17 +63,19 @@ async function dashboard(){
 }
 async function run(button,fn){if(button.disabled)return;button.disabled=true;try{await fn();}catch(error){status(error.name==='TimeoutError'?'연결이 지연됩니다. 잠시 후 다시 시도해 주세요.':error.message);}finally{button.disabled=false;}}
 $('login-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(form.querySelector('button'),async()=>{
- const data=await api('/rest/v1/rpc/studio_password_login',{password:form.elements.password.value});form.elements.password.value='';
+ const password=form.elements.password.value;form.elements.password.value='';
+ const data=await api('/rest/v1/rpc/'+(viewerPage?'studio_haida_login':'studio_password_login'),{password});
  if(!data.access_token)throw Error('로그인에 실패했습니다.');startSession(data);await checkAccess();
 });});
 $('edit-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(form.querySelector('button'),async()=>{
  await rpc('studio_admin_edit_post',{record_id:form.elements.id.value,new_title:form.elements.title.value,new_content:form.elements.content.value,new_category:form.elements.category.value});$('edit-panel').hidden=true;await dashboard();status('게시글을 수정했습니다.');
 });});
 $('cancel-edit').addEventListener('click',()=>{$('edit-panel').hidden=true;});
-$('logout').addEventListener('click',()=>logout());$('reload').addEventListener('click',event=>run(event.currentTarget,location.hash==='#haida'?()=>meetings.refresh():dashboard));
+$('logout').addEventListener('click',()=>logout());$('reload').addEventListener('click',event=>run(event.currentTarget,viewerPage?()=>meetings.refresh():async()=>{await meetings.refresh();await dashboard();}));
 // Auth credentials never enter localStorage, sessionStorage, URLs, or rendered messages.
 if(location.hash==='#lecture')history.replaceState(null,'',location.pathname+'#activity');
 if(location.hash&&!['#activity','#haida'].includes(location.hash)){history.replaceState(null,'',location.pathname);status('관리자 비밀번호로 로그인해 주세요.');}
+window.addEventListener('hashchange',()=>location.reload());
 window.addEventListener('pagehide',()=>{logout();});
 
 async function privateRequest(action,payload={},file=null,binary=false){
@@ -85,7 +89,7 @@ async function privateRequest(action,payload={},file=null,binary=false){
  const data=binary?await response.blob():await response.json();if(epoch!==generation||!accessToken)throw Error('로그인이 만료되었습니다.');return data;
 }
 const meetings=initHaida({request:(action,payload={})=>api('/rest/v1/rpc/studio_haida',{session_token:accessToken,action,payload},true),run,status});
-Object.assign(messages,{document_changed:'다른 창에서 자료가 바뀌었습니다. 새로 표시된 목록을 확인해 주세요.',password_length:'새 비밀번호는 7자 이상, 72바이트 이하로 입력해 주세요.'});
+Object.assign(messages,{invalid_viewer_password:'H-AIDA 열람 비밀번호가 맞지 않습니다.',haida_unconfigured:'열람 비밀번호를 아직 설정하지 않았습니다. 관리자 모드에서 설정해 주세요.',slot_taken:'해당 월·종류에 이미 파일이 있습니다.',extension_changed:'파일명만 수정할 때는 원래 확장자를 유지해 주세요.',document_changed:'다른 창에서 자료가 바뀌었습니다. 새로 표시된 목록을 확인해 주세요.',password_length:'새 비밀번호는 7자 이상, 72바이트 이하로 입력해 주세요.'});
 $('password-change').addEventListener('submit',event=>{
  event.preventDefault();
  const form=event.currentTarget;
@@ -96,10 +100,12 @@ $('password-change').addEventListener('submit',event=>{
   await logout('비밀번호를 변경했습니다. 새 비밀번호로 로그인해 주세요.');
  });
 });
-if(location.hash==='#haida'){
+if(viewerPage){
+ $('haida-admin-link').hidden=false;
+ status('H-AIDA 열람 비밀번호를 입력해 주세요.');
  document.body.classList.add('meetings');document.title='H-AIDA 정례회의 · 시아아빠의 AI작업실';
  document.querySelector('main > h1').textContent='H-AIDA 정례회의';
- document.querySelector('main > h1 + p').textContent='로그인하면 월별 회의 계획과 결과를 내려받을 수 있습니다.';
+ document.querySelector('main > h1 + p').textContent='열람 비밀번호로 로그인하면 월별 회의 계획과 결과를 내려받을 수 있습니다.';
 }
 const privateSpace=initPrivate({request:privateRequest,status,run});
 

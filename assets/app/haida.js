@@ -15,7 +15,26 @@ function encodeFile(file) {
 export function initHaida({request, run, status}) {
   const panel = byId('haida-panel'), list = byId('haida-months'), form = byId('haida-upload');
   const yearSelect = byId('haida-year');
-  let documents = [], active = false, generation = 0;
+  const choice = byId('haida-file-choice');
+  let documents = [], active = false, managing = false, generation = 0;
+  const selected = () => documents.find(doc => doc.version === choice.value);
+
+  function selectFile() {
+    const doc = selected();
+    form.elements.month.value = doc?.month || currentMonth();
+    form.elements.kind.value = doc?.kind || 'plan';
+    form.elements.filename.value = doc?.filename || '';
+    form.elements.file.value = '';
+    form.elements.file.required = !doc;
+    byId('haida-save').textContent = doc ? '수정 저장' : '파일 등록';
+    byId('haida-delete').hidden = !doc;
+  }
+  choice.addEventListener('change', selectFile);
+  form.elements.file.addEventListener('change', () => {
+    const file = form.elements.file.files[0];
+    if (file) form.elements.filename.value = file.name;
+  });
+
 
   async function download(month, kind) {
     const file = await request('download', {month, kind});
@@ -109,32 +128,74 @@ export function initHaida({request, run, status}) {
     const result = await request('list');
     if (!active || generation !== stamp) return;
     documents = result.documents;
+    if (managing) {
+      const previous = choice.value;
+      choice.replaceChildren(new Option('새 파일 등록', ''), ...documents.map(doc =>
+        new Option(doc.month + ' · ' + labels[doc.kind] + ' · ' + doc.filename, doc.version)));
+      choice.value = documents.some(doc => doc.version === previous) ? previous : '';
+      selectFile();
+      byId('haida-password-state').textContent = result.password_set ? '설정됨' : '미설정';
+    }
     draw(preferredYear);
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    run(form.querySelector('button'), async () => {
+    if (!managing) return;
+    run(byId('haida-save'), async () => {
+      const doc = selected();
       const month = form.elements.month.value, kind = form.elements.kind.value;
       const file = form.elements.file.files[0];
-      if (!file || !file.size || file.size > maximumSize) throw Error('1바이트 이상 8MB 이하의 파일을 선택해 주세요.');
-      const old = documents.find(doc => doc.month === month && doc.kind === kind);
-      if (old && !confirm(month + ' ' + labels[kind] + ' 파일을 교체할까요?')) return;
+      if ((!doc && !file) || (file && (!file.size || file.size > maximumSize))) throw Error('1바이트 이상 8MB 이하의 파일을 선택해 주세요.');
+      const filename = form.elements.filename.value.trim() || file?.name || doc?.filename;
+      if (file && filename.split('.').pop().toLowerCase() !== file.name.split('.').pop().toLowerCase()) throw Error('첨부파일과 같은 확장자를 사용해 주세요.');
+      const occupied = documents.find(item => item.month === month && item.kind === kind);
+      if (occupied && occupied.version !== doc?.version) throw Error('해당 월·종류에 등록된 자료가 있습니다. 관리할 파일 목록에서 선택해 주세요.');
+      const payload = {month, kind, filename, version:doc?.version ?? null};
+      if (file) payload.data = await encodeFile(file);
       try {
-        await request('save', {month, kind, filename:file.name, data:await encodeFile(file), version:old?.version ?? null});
+        await request(doc ? 'edit' : 'save', payload);
       } catch (error) {
-        if (active) await refresh();
+        if (active && error.code === 'document_changed') await refresh();
         throw error;
       }
-      form.elements.file.value = '';
       await refresh(month.slice(0, 4));
-      byId('haida-register').open = false;
-      status('회의 자료를 등록했습니다.');
+      status(doc ? '파일 수정을 저장했습니다.' : '파일을 등록했습니다.');
+    });
+  });
+  byId('haida-delete').addEventListener('click', event => run(event.currentTarget, async () => {
+    const doc = selected();
+    if (!managing || !doc || !confirm(doc.month + ' ' + labels[doc.kind] + '에서 “' + doc.filename + '” 파일을 삭제할까요?')) return;
+    try {
+      await request('delete', {month:doc.month, kind:doc.kind, version:doc.version});
+    } catch (error) {
+      if (active && error.code === 'document_changed') await refresh();
+      throw error;
+    }
+    await refresh(doc.month.slice(0,4));
+    status('파일을 삭제했습니다.');
+  }));
+  const passwordForm = byId('haida-password-form');
+  passwordForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!managing) return;
+    run(passwordForm.querySelector('button'), async () => {
+      const password = passwordForm.elements.next.value;
+      if (password !== passwordForm.elements.confirm.value) throw Error('열람 비밀번호 확인이 일치하지 않습니다.');
+      if (new TextEncoder().encode(password).length > 72) throw Error('열람 비밀번호는 72바이트 이하로 입력해 주세요.');
+      await request('set_password', {password});
+      passwordForm.reset();
+      byId('haida-password-state').textContent = '설정됨';
+      byId('haida-password-settings').open = false;
+      status('H-AIDA 열람 비밀번호를 저장했습니다.');
     });
   });
   return {
-    async open() {
+    async open(manager = false) {
       active = true;
+      managing = manager;
+      byId('haida-management-heading').hidden = !manager;
+      byId('haida-register').hidden = !manager;
       panel.hidden = false;
       form.elements.month.value = currentMonth();
       await refresh();
@@ -142,6 +203,13 @@ export function initHaida({request, run, status}) {
     refresh,
     clear() {
       active = false;
+      managing = false;
+      byId('haida-management-heading').hidden = true;
+      byId('haida-register').hidden = true;
+      byId('haida-password-settings').open = false;
+      byId('haida-password-state').textContent = '';
+      choice.replaceChildren();
+      passwordForm.reset();
       generation++;
       documents = [];
       list.replaceChildren();

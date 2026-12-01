@@ -116,3 +116,10 @@ body.meetings{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776;backg
  .meeting-tools{gap:5px;padding:6px}
  #haida-count{font-size:12px}
 }
+
+#haida-management-heading{padding:12px 14px 0}#haida-management-heading h2{font-size:20px;margin:0 0 6px}
+#haida-password-settings{margin:0;padding:8px 10px}#haida-password-state{margin-left:6px;color:#45655a}
+#haida-admin-link{display:inline-block;margin-top:12px}#haida-upload .actions{display:flex;flex-wrap:wrap;gap:6px}
+#haida-upload select{max-width:100%;min-width:0}#haida-register[open]{min-width:0}
+#haida-delete{background:white;border:1px solid #d6a7af;color:#912c40}
+#haida-panel{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776}
