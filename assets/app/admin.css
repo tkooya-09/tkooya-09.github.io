@@ -99,13 +99,12 @@ body.meetings{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776;backg
 #haida-months .download-result{background:#e6eef9;color:#274f79}
 #haida-months button:hover{box-shadow:inset 0 0 0 1px currentColor}
 .meeting-key{padding:7px 12px;margin:0;color:var(--muted);font-size:12px}
-@media(min-width:1000px){
- #haida-months{display:block;padding:0 12px}
- #haida-months th:first-child{width:7.8%}
- #haida-months tbody th,#haida-months td{height:52px;border-right:1px solid var(--line)}
- #haida-months td:last-child{border-right:0}
- #haida-months button{max-width:94px;min-height:34px}
-}
+
+ #haida-months.horizontal-months{display:block;padding:0 12px}
+ #haida-months.horizontal-months th:first-child{width:7.8%}
+ #haida-months.horizontal-months tbody th,#haida-months.horizontal-months td{height:52px;border-right:1px solid var(--line)}
+ #haida-months.horizontal-months td:last-child{border-right:0}
+ #haida-months.horizontal-months button{max-width:94px;min-height:34px}
 @media(max-width:700px){
  .meetings.signed-in main{gap:4px;padding:8px}
  .meetings.signed-in #session-panel{grid-row:3;grid-column:1/-1;justify-content:start}
@@ -123,3 +122,57 @@ body.meetings{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776;backg
 #haida-upload select{max-width:100%;min-width:0}#haida-register[open]{min-width:0}
 #haida-delete{background:white;border:1px solid #d6a7af;color:#912c40}
 #haida-panel{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776}
+
+.workspace-panels{display:contents}
+.admin-overview.signed-in{background:#f3f6f8;color:#19354a}
+.admin-overview.signed-in main{max-width:none;width:100%;padding:16px clamp(12px,2vw,42px) 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start}
+.admin-overview.signed-in main>header,.admin-overview.signed-in main>#status,.admin-overview.signed-in main>.workspace-panels,.admin-overview.signed-in main>details,.admin-overview.signed-in main>section,.admin-overview.signed-in main>footer{grid-column:1/-1}
+.admin-overview.signed-in main>header{grid-row:1;color:#536774}
+.admin-overview.signed-in main>h1{grid-row:2;grid-column:1;align-self:center;margin:0;font-size:clamp(22px,2vw,30px);line-height:1.25}
+.admin-overview.signed-in #session-panel{grid-row:2;grid-column:2;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0}
+.admin-overview.signed-in #session-panel button{min-height:36px;padding:6px 10px;font-size:14px}
+.admin-overview.signed-in main>h1+p,.admin-overview.signed-in #status:empty,.admin-overview.signed-in #private-workspace .private-top:has(.private-badge),#private-limit:empty{display:none}
+.admin-overview.signed-in .workspace-panels{display:grid;gap:14px;align-items:start;grid-template-columns:minmax(0,1fr)}
+.admin-overview.signed-in .workspace-panels>section{grid-column:auto;min-width:0;margin:0;border:1px solid #d8e2e7;border-radius:12px;box-shadow:0 3px 14px #19364b0c}
+.admin-overview.signed-in #private-workspace{padding:12px clamp(10px,1.1vw,20px)}
+.admin-overview.signed-in main>#admin-password,.admin-overview.signed-in main>#dashboard{margin:0;padding:10px 14px}
+.admin-overview.signed-in .private-filters{padding:8px 0;gap:8px;display:flex;flex-wrap:wrap;align-items:end}
+.admin-overview.signed-in .private-filters label{margin:0;font-size:13px}
+.admin-overview.signed-in .private-filters input{padding:6px 8px;min-height:36px}
+.admin-overview.signed-in .private-filters button{margin:0;min-height:36px;padding:6px 10px}
+.admin-overview.signed-in .private-top h2{margin:0;font-size:20px}
+.admin-overview.signed-in #private-add{min-height:36px;padding:6px 10px;background:#096456}
+.record-heading{display:flex;gap:8px;align-items:center}
+.record-heading #private-count{display:inline-block;padding:2px 8px;border-radius:12px;margin:0;background:#e5f2ed;color:#205b4b;font-size:13px;white-space:nowrap}
+#private-workspace{--record-grid:6.5rem minmax(4.7rem,0.34fr) minmax(0,1fr) 1rem}
+.record-columns,.activity-row>summary{display:grid;grid-template-columns:var(--record-grid);gap:8px;align-items:center;padding:0 8px}
+.record-columns{min-height:30px;background:#19374b;color:white;font-size:12px;font-weight:650;border-radius:6px 6px 0 0}
+.activity-row{margin:0;border:0;border-radius:0;border-bottom:1px solid #dbe4e8;padding:0}
+.activity-row>summary{min-height:41px;list-style:none;line-height:1.3}
+.activity-row>summary::-webkit-details-marker{display:none}
+.activity-row>summary::after{content:'⌄';text-align:center;color:#396656}
+.activity-row[open]>summary::after{transform:rotate(180deg)}
+.activity-row[open]>summary,.activity-row>summary:hover{background:#eff7f4}
+.activity-date{font-size:13px;font-variant-numeric:tabular-nums;color:#536676}
+.activity-category{width:fit-content;max-width:100%;padding:3px 6px;border-radius:4px;background:#e8f2ef;color:#285b4d;font-size:12px;overflow-wrap:anywhere}
+.activity-title{font-size:14px;overflow-wrap:anywhere}
+.activity-detail{padding:8px 12px 12px;background:#f8fbfa}
+.activity-detail p{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.activity-detail p>b{font-size:13px;color:#30574b}
+.activity-detail .actions{margin-top:8px;gap:6px}
+.activity-detail button{font-size:13px;min-height:36px;padding:5px 10px}
+@media(min-width:1160px){
+ .admin-overview.signed-in .workspace-panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .admin-overview.signed-in main{padding:8px;gap:6px}
+ .admin-overview.signed-in main>header a{min-height:30px}
+ .admin-overview.signed-in #session-panel{grid-row:3;grid-column:1/-1;justify-content:start;flex-wrap:wrap}
+ .admin-overview.signed-in #session-panel button{flex:initial}
+ #private-workspace{--record-grid:5rem minmax(3rem,0.32fr) minmax(0,1fr) .7rem}
+ .record-columns,.activity-row>summary{gap:4px;padding:0 5px}
+ .activity-row>summary{min-height:44px}
+ .activity-date{font-size:12px}
+ .admin-overview.signed-in .private-filters label:first-child{min-width:min(135px,100%)}
+ .admin-overview.signed-in .workspace-panels{gap:8px}
+}

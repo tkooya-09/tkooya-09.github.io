@@ -49,7 +49,7 @@ export function initHaida({request, run, status}) {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  const wideScreen = matchMedia('(min-width: 1000px)');
+  const horizontalTable = () => list.clientWidth >= 900;
 
   function heading(row, text, scope, current = false) {
     const th = document.createElement('th');
@@ -109,10 +109,14 @@ export function initHaida({request, run, status}) {
       }
       return table;
     }
-    const tables = wideScreen.matches ? [tableFor(months, true)] : [tableFor(months.slice(0, 6), false), tableFor(months.slice(6), false)];
+    const horizontal = horizontalTable();
+    list.classList.toggle('horizontal-months', horizontal);
+    const tables = horizontal ? [tableFor(months, true)] : [tableFor(months.slice(0, 6), false), tableFor(months.slice(6), false)];
     list.replaceChildren(...tables);
   }
-  wideScreen.addEventListener('change', () => { if (active && yearSelect.value) drawYear(); });
+  const sizeObserver = new ResizeObserver(() => {
+    if (active && yearSelect.value && horizontalTable() !== list.classList.contains('horizontal-months')) drawYear();
+  });
 
   function draw(preferredYear = yearSelect.value) {
     const thisYear = currentMonth().slice(0, 4);
@@ -197,6 +201,7 @@ export function initHaida({request, run, status}) {
       byId('haida-management-heading').hidden = !manager;
       byId('haida-register').hidden = !manager;
       panel.hidden = false;
+      sizeObserver.observe(list);
       form.elements.month.value = currentMonth();
       await refresh();
     },
@@ -204,6 +209,7 @@ export function initHaida({request, run, status}) {
     clear() {
       active = false;
       managing = false;
+      sizeObserver.disconnect();
       byId('haida-management-heading').hidden = true;
       byId('haida-register').hidden = true;
       byId('haida-password-settings').open = false;

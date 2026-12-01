@@ -22,17 +22,27 @@ export function initPrivate({request,status,run}){
  function render(){updateTree();
   const q=$('private-search').value.trim().toLowerCase(),month=$('private-month').value;
   const rows=records.filter(r=>(!month||r.event_date?.startsWith(month))&&[r.title,r.category,r.organization,r.content,r.outcome,r.next_action,r.file_name].join(' ').toLowerCase().includes(q));
-  $('private-count').textContent=rows.length+'건';
+  $('private-count').textContent=(q||month)?rows.length+' / '+records.length+'건':rows.length+'건';
   $('private-list').replaceChildren(...(rows.length?rows.map(r=>{
-   const card=el('article');card.className='entry';card.append(el('h3',r.title),el('p',[r.event_date,r.category,r.organization].filter(Boolean).join(' · ')));
-   if(r.content||r.outcome||r.next_action){const detail=el('details');detail.className='record-details';detail.append(el('summary','내용·성과 보기'));if(r.content)detail.append(el('p',r.content));if(r.outcome)detail.append(el('p','성과 · '+r.outcome));if(r.next_action)detail.append(el('p','다음 할 일 · '+r.next_action));card.append(detail);}
-   if(r.file_name)card.append(el('p',r.file_name+' · '+(r.file_size/1048576).toFixed(1)+' MB'));
+   const card=el('details');card.className='activity-row';
+   const summary=el('summary');
+   const date=el(r.event_date?'time':'span',r.event_date?.replaceAll('-','.')||'날짜 미등록');
+   if(r.event_date)date.dateTime=r.event_date;
+   date.className='activity-date';
+   const category=el('span',r.category||'미분류');category.className='activity-category';
+   const title=el('strong',r.title);title.className='activity-title';
+   summary.append(date,category,title);card.append(summary);
+   const detail=el('div');detail.className='activity-detail';
+   for(const [label,value] of [['기관·장소',r.organization],['내용',r.content],['성과',r.outcome],['다음 할 일',r.next_action]]){
+    if(value){const line=el('p');line.append(el('b',label),el('span',value));detail.append(line);}
+   }
+   if(r.file_name)detail.append(el('p',r.file_name+' · '+(r.file_size/1048576).toFixed(1)+' MB'));
    const actions=el('div');actions.className='actions';
    const button=(text,fn)=>{const b=el('button',text);b.type='button';if(text==='수정')b.className='secondary';if(text==='삭제')b.className='delete-record';b.addEventListener('click',()=>run(b,fn));actions.append(b);};
    if(r.file_name)button('다운로드',async()=>{const blob=await request('download',{id:r.id},null,true);const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=r.file_name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('파일을 다운로드했습니다.');});
    button('수정',async()=>{reset();for(const key of ['id','kind','title','event_date','category','organization','content','outcome','next_action'])form.elements[key].value=r[key]||'';$('private-editor').hidden=false;form.elements.title.focus();});
    button('삭제',async()=>{if(!confirm('“'+r.title+'” 기록과 첨부파일을 삭제할까요?'))return;await request('delete',{id:r.id});await refresh();status('삭제했습니다.');});
-   card.append(actions);return card;
+   detail.append(actions);card.append(detail);return card;
   }):[el('p',records.length?'검색 조건에 맞는 기록이 없습니다.':'오늘의 업무, 회의와 성과를 기록해 보세요.')]));
  }
  async function refresh(){const stamp=version;const data=await request('list');if(!active||stamp!==version)return;records=data.records.filter(record => record.kind==='activity').map(record => {

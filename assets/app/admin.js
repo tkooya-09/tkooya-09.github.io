@@ -1,5 +1,5 @@
-import {initHaida} from './haida.js?v=roles-1';
-import {initPrivate} from './private.js?v=haida-out-1';
+import {initHaida} from './haida.js?v=wide-admin-1';
+import {initPrivate} from './private.js?v=wide-admin-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
@@ -39,7 +39,7 @@ async function checkAccess(){
  if(viewerPage){await meetings.open();status('');return;}
  $('admin-password').hidden=location.hash==='#activity';
  if(location.hash!=='#activity')await meetings.open(true);
- await privateSpace.open();if(document.body.classList.contains('tree-view')){status('');return;}await dashboard();status('관리자 로그인 완료 · 업무기록은 비공개입니다.');}
+ await privateSpace.open();if(document.body.classList.contains('tree-view')){status('');return;}await dashboard();status('');}
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function entry(item,target){
  const el=node('article');el.className='entry';
@@ -100,6 +100,7 @@ $('password-change').addEventListener('submit',event=>{
   await logout('비밀번호를 변경했습니다. 새 비밀번호로 로그인해 주세요.');
  });
 });
+if(!viewerPage && location.hash!=='#activity') document.body.classList.add('admin-overview');
 if(viewerPage){
  $('haida-admin-link').hidden=false;
  status('H-AIDA 열람 비밀번호를 입력해 주세요.');
