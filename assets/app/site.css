@@ -217,3 +217,23 @@ button:disabled{cursor:wait;opacity:.65}
 }
 
 .about-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Keep the studio introduction and manager entrance together at each width. */
+header .nav .nav-about{display:inline-flex}
+header .nav .nav-admin{color:#45359c;background:#eeebff;border:1px solid #cfc8ef;white-space:nowrap}
+@media(min-width:681px) and (max-width:1050px){
+ .bar{height:auto;min-height:68px;flex-wrap:wrap;column-gap:12px;row-gap:0;padding-block:6px}
+ header .nav{flex-wrap:wrap;gap:3px}
+ header .nav a{padding-inline:7px}
+}
+@media(max-width:680px){
+ header .bar{justify-content:space-between;gap:6px}
+ header .nav{display:flex;width:auto;gap:4px}
+ header .nav a{display:none}
+ header .nav .nav-about,header .nav .nav-admin{display:inline-flex;min-height:44px;padding:4px 7px;font-size:13px}
+ header .nav .nav-about{border-color:transparent;background:transparent;color:inherit}
+}
+@media(max-width:415px){
+ header .brand{font-size:15px;gap:5px}
+ header .logo{display:none}
+}

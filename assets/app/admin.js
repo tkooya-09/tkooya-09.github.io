@@ -1,5 +1,5 @@
 import {initHaida} from './haida.js?v=save-2';
-import {initPrivate} from './private.js?v=activity-ppt-1';
+import {initPrivate} from './private.js?v=studio-manager-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
@@ -36,11 +36,26 @@ function startSession(data){
  absoluteTimer=setTimeout(()=>logout('로그인 후 30분이 지나 로그아웃했습니다.'),1800000);
  $('auth-panel').hidden=true;$('session-panel').hidden=false;
 }
-async function checkAccess(){
- if(viewerPage){await meetings.open();status('');return;}
- $('admin-password').hidden=location.hash==='#activity';
- if(location.hash!=='#activity')await meetings.open(true);
- await privateSpace.open();if(document.body.classList.contains('tree-view')){status('');return;}await dashboard();status('');}
+async function loadWorkspace(initial = false){
+ const epoch = generation;
+ if(viewerPage){
+  if(initial) await meetings.open(); else await meetings.refresh();
+ }else if(location.hash==='#activity'){
+  if(initial) await privateSpace.open(); else await privateSpace.refresh();
+ }else{
+  $('admin-password').hidden=false;
+  const sections = [
+   ['업무 활동기록',initial ? privateSpace.open() : privateSpace.refresh()],
+   ['H-AIDA 자료실',initial ? meetings.open(true) : meetings.refresh()],
+   ['방명록·챌린지',dashboard()]
+  ];
+  const results=await Promise.allSettled(sections.map(([,request])=>request));
+  if(epoch!==generation || !accessToken)return;
+  const missing=sections.filter((_,index)=>results[index].status==='rejected').map(([label])=>label);
+  if(missing.length){status(missing.join(', ')+' 자료를 불러오지 못했습니다. 새로고침으로 다시 시도해 주세요.');return;}
+ }
+ if(epoch===generation && accessToken)status('');
+}
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function entry(item,target){
  const el=node('article');el.className='entry';
@@ -66,13 +81,13 @@ async function run(button,fn){if(button.disabled)return;button.disabled=true;try
 $('login-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(form.querySelector('button'),async()=>{
  const password=form.elements.password.value;form.elements.password.value='';
  const data=await api('/rest/v1/rpc/'+(viewerPage?'studio_haida_login':'studio_password_login'),{password});
- if(!data.access_token)throw Error('로그인에 실패했습니다.');startSession(data);await checkAccess();
+ if(!data.access_token)throw Error('로그인에 실패했습니다.');startSession(data);await loadWorkspace(true);
 });});
 $('edit-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(form.querySelector('button'),async()=>{
  await rpc('studio_admin_edit_post',{record_id:form.elements.id.value,new_title:form.elements.title.value,new_content:form.elements.content.value,new_category:form.elements.category.value});$('edit-panel').hidden=true;await dashboard();status('게시글을 수정했습니다.');
 });});
 $('cancel-edit').addEventListener('click',()=>{$('edit-panel').hidden=true;});
-$('logout').addEventListener('click',()=>logout());$('reload').addEventListener('click',event=>run(event.currentTarget,viewerPage?()=>meetings.refresh():async()=>{await meetings.refresh();await dashboard();}));
+$('logout').addEventListener('click',()=>logout());$('reload').addEventListener('click',event=>run(event.currentTarget,()=>loadWorkspace()));
 // Auth credentials never enter localStorage, sessionStorage, URLs, or rendered messages.
 if(location.hash==='#lecture')history.replaceState(null,'',location.pathname+'#activity');
 if(location.hash&&!['#activity','#haida'].includes(location.hash)){history.replaceState(null,'',location.pathname);status('관리자 비밀번호로 로그인해 주세요.');}

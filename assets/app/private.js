@@ -76,5 +76,5 @@ export function initPrivate({request,status,run,fetchPresentation}){
   const data=Object.fromEntries(new FormData(form));
   await request('save',data);reset();await refresh();status('비공개로 저장했습니다.');
  });});
- return {async open(){active=true;version++;$('private-workspace').hidden=false;document.body.classList.toggle('tree-view',location.hash==='#activity');setEditing(false);reset();render();await refresh();},clear(){document.body.classList.remove('tree-view','tree-edit');active=false;host.replaceChildren();version++;records=[];reset();$('private-search').value='';$('private-month').value='';$('private-list').replaceChildren();$('private-workspace').hidden=true;}};
+ return {refresh,async open(){active=true;version++;$('private-workspace').hidden=false;document.body.classList.toggle('tree-view',location.hash==='#activity');setEditing(false);reset();render();await refresh();},clear(){document.body.classList.remove('tree-view','tree-edit');active=false;host.replaceChildren();version++;records=[];reset();$('private-search').value='';$('private-month').value='';$('private-list').replaceChildren();$('private-workspace').hidden=true;}};
 }
