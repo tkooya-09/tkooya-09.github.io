@@ -1,4 +1,4 @@
-import {initHistory} from './haida-history.js?v=1';
+import {initHistory} from './haida-history.js?v=2';
 const labels = {plan:'회의 계획', result:'회의 결과'};
 const maximumSize = 8 * 1024 * 1024;
 const byId = id => document.getElementById(id);

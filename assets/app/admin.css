@@ -188,10 +188,24 @@ body.meetings{--navy:#18344b;--teal:#096456;--line:#d8e2e7;--muted:#526776;backg
 .history-tools{flex-wrap:wrap;margin:10px 0}.history-tools select,#history-form select{font:inherit;color:inherit;background:#fff;border:1px solid #c5d4da;border-radius:6px;padding:5px 8px;min-height:34px}
 .history-check{margin:0;font-size:14px;cursor:pointer}.history-check input{width:auto;margin:0;accent-color:#096456}.history-tools>span{margin-left:auto;color:var(--muted);font-size:13px}
 #history-form{padding:12px;margin:10px 0 16px;border:1px solid #bfdbd5;background:#f5faf8;border-radius:8px}#history-form h3{margin:0}#history-form label{margin:6px 0}#history-form select{display:block;width:100%;margin-top:5px}
-.history-year{display:flex;align-items:baseline;gap:8px;margin:14px 0 5px;font-size:16px}.history-year small{color:var(--muted);font-weight:500}
-.history-entries{display:grid;gap:5px 12px;align-items:start}.history-entry{margin:0;padding:0;border:1px solid #dbe4e7;border-radius:7px;background:white}.history-entry.is-featured{border-left:3px solid var(--teal);background:#f4faf8}
-.history-entry summary{padding:7px 9px;cursor:pointer;list-style:none}.history-entry summary::-webkit-details-marker{display:none}
-.history-summary time{color:#526776;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}.history-summary .kind{white-space:nowrap;font-size:12px;color:#126052;background:#e6f2ee;border-radius:4px;padding:1px 5px}.history-summary strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}.history-summary::after{content:'⌄';color:#62787d;margin-left:auto}.history-entry[open] .history-summary::after{content:'⌃'}
-.history-entry .history-detail{padding:0 10px 9px}.history-detail p{margin:2px 0 4px;white-space:pre-line;font-size:14px}.history-detail small{font-size:12px}.history-detail .actions{margin-top:6px}
-@container(min-width:760px){.history-entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container(max-width:410px){.history-summary{gap:5px}.history-head h2{font-size:18px}.history-tools{gap:5px}.history-tools select{font-size:13px}}
+
+#haida-history{background:#fbfaf6;border-radius:0 0 12px 12px;color:#23372e}
+#history-categories,.history-options,.history-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#history-categories{margin-right:auto}
+#haida-history [data-kind]{--accent:#61726a}
+#haida-history [data-kind="협약"]{--accent:#9168a4}#haida-history [data-kind="정례회의"]{--accent:#437f57}#haida-history [data-kind="공동사업"]{--accent:#c77e2a}#haida-history [data-kind="대외협력"]{--accent:#4a7797}
+#history-categories button{display:inline-flex;align-items:center;gap:5px;border:1px solid #d6dcd3;border-radius:25px;background:white;color:#29392e;font-size:13px;padding:5px 10px;min-height:34px}
+#history-categories button:not([data-kind=""])::before{content:'';border-radius:50%;width:8px;height:8px;background:var(--accent)}
+#history-categories button[aria-pressed=true]{background:#20362b;color:#fff;border-color:#20362b}
+#history-search{flex:0 1 205px;width:12em;min-width:0;margin:0;padding:6px 9px;min-height:34px;font:inherit;font-size:14px}
+.history-options{margin:6px 0 12px;color:#52665a}.history-options select{border:1px solid #d6dcd3;background:#fff;border-radius:6px;padding:5px;font:inherit;font-size:13px}.history-options>span{margin-left:auto;font-size:13px}
+#history-years{position:relative}.history-month{position:relative;margin-left:17px;padding:0 0 14px 26px;border-left:5px solid #849b55}.history-month:last-child{padding-bottom:4px;border-color:#846449}
+.history-marker{position:absolute;left:-18px;top:1px;display:grid;place-items:center;width:30px;height:30px;border:2px solid #fbfaf6;border-radius:50%;background:#9c541c;color:white;font-weight:700;font-size:12px}
+.history-year{display:flex;align-items:baseline;gap:9px;margin:0 0 6px;font:700 20px/1.6 Georgia,serif}.history-year small{color:#596b60;font:500 12px system-ui}
+.history-entries{display:grid;align-items:start;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr))}
+.history-entry{position:relative;border:1px solid #d8ded5;border-left:4px solid var(--accent)!important;border-radius:10px;padding:0;margin:0;background:white;min-width:0}
+.history-entry summary{padding:10px 12px;cursor:pointer;list-style:none}.history-entry summary::-webkit-details-marker{display:none}
+.history-summary{display:grid;align-items:start;gap:4px}.history-meta{font-size:12px;color:#58675e}.history-meta .kind{font-weight:700;color:#344e40}.history-star{margin-left:auto;color:#5d642a;font-weight:700}
+.history-summary strong{font-size:15px;line-height:1.4}.history-outcome{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:400 13px/1.55 system-ui;color:#45574b;overflow-wrap:anywhere}.history-outcome::before{content:'';display:inline-block;margin-right:6px;border-radius:50%;width:8px;height:8px;background:var(--accent)}
+.history-entry[open] .history-outcome{display:block;white-space:pre-line}.history-detail:not(:empty){padding:0 12px 10px}.history-detail small{font-size:12px}.history-detail .actions{margin-top:6px}
+@container(max-width:660px){#history-categories{flex-basis:100%}#history-search{flex:1}.history-month{margin-left:14px;padding-left:18px}.history-tools{gap:6px}}

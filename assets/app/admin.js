@@ -1,9 +1,9 @@
-import {initHaida} from './haida.js?v=history-1';
+import {initHaida} from './haida.js?v=timeline-2';
 import {initPrivate} from './private.js?v=studio-manager-1';
 const BASE='https://sbnjodqxvwgqgdnzcziz.supabase.co';
 const KEY='sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw';
 const $=id=>document.getElementById(id);
-let accessToken='',generation=0,idleTimer,absoluteTimer;
+let accessToken='',generation=0,absoluteTimer;
 let posts=[];
 const viewerPage = location.hash === '#haida';
 const messages={forbidden:'관리 권한이 없거나 로그인이 만료되었습니다. 다시 로그인해 주세요.',session_expired:'로그인이 만료되었습니다. 다시 로그인해 주세요.',setup_closed:'최초 관리자 등록이 이미 완료되었습니다.',invalid_credentials:'관리자 비밀번호가 맞지 않습니다.',rate_limited:'요청이 많습니다. 잠시 후 다시 시도해 주세요.',not_found:'해당 글을 찾지 못했습니다.',invalid_request:'입력 내용을 확인해 주세요.'};
@@ -22,19 +22,50 @@ async function api(path,body,authenticated=false){
  return data;
 }
 const rpc=(name,body={})=>api('/rest/v1/rpc/studio_password_admin',{session_token:accessToken,action:({studio_admin_dashboard:'read',studio_admin_moderate:'moderate',studio_admin_edit_post:'edit'})[name],...body},true);
-async function logout(message='로그아웃했습니다.'){
- const token=accessToken;accessToken='';generation++;document.body.classList.remove('signed-in');privateSpace.clear();meetings.clear();$('admin-password').hidden=true;$('password-change').reset();$('edit-form').reset();clearTimeout(idleTimer);clearTimeout(absoluteTimer);posts=[];
+const sessionChannel = typeof BroadcastChannel==='function' ? new BroadcastChannel('studio-signout') : null;
+async function sessionCookie(action,token) {
+ const response=await fetch(BASE+'/functions/v1/studio-session',{method:'POST',credentials:'include',cache:'no-store',referrerPolicy:'no-referrer',
+  headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({action,token,area:viewerPage?'haida':'admin'}),signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('로그인 유지 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+ return response.json();
+}
+function clearPage(message){
+ accessToken='';generation++;document.body.classList.remove('signed-in');privateSpace.clear();meetings.clear();$('admin-password').hidden=true;$('password-change').reset();$('edit-form').reset();clearTimeout(absoluteTimer);posts=[];
  ['session-panel','dashboard','edit-panel'].forEach(id=>$(id).hidden=true);
  $('auth-panel').hidden=false;$('notes').replaceChildren();$('posts').replaceChildren();
  document.querySelectorAll('input[type=password]').forEach(el=>el.value='');status(message);
- if(token)fetch(BASE+'/rest/v1/rpc/'+(viewerPage?'studio_haida':'studio_password_admin'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({session_token:token,action:'logout'}),signal:AbortSignal.timeout(8000)}).catch(()=>{});
 }
-function touch(){if(!accessToken)return;clearTimeout(idleTimer);idleTimer=setTimeout(()=>logout('10분 동안 사용하지 않아 로그아웃했습니다.'),600000);}
-for(const type of ['pointerdown','keydown'])document.addEventListener(type,touch,{passive:true});
+async function logout(message='로그아웃했습니다.'){
+ const token=accessToken;
+ clearPage(message);
+ if(!token)return;
+ const role=token.startsWith('v_')?'viewer':'admin';
+ sessionChannel?.postMessage({event:'logout',role});
+ const result=await Promise.allSettled([
+  sessionCookie('forget',token),
+  fetch(BASE+'/rest/v1/rpc/'+(role==='viewer'?'studio_haida':'studio_password_admin'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({session_token:token,action:'logout'}),cache:'no-store',keepalive:true,signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error();})
+ ]);
+ if(!accessToken && result.every(r=>r.status==='rejected'))status('연결이 끊겨 서버 로그아웃을 확인하지 못했습니다. 연결 후 다시 확인해 주세요.');
+}
+sessionChannel?.addEventListener('message',event=>{
+ if(event.data?.event==='logout' && accessToken && event.data.role===(accessToken.startsWith('v_')?'viewer':'admin'))clearPage('다른 탭에서 로그아웃했습니다.');
+});
 function startSession(data){
- accessToken=data.access_token;generation++;document.body.classList.add('signed-in');touch();clearTimeout(absoluteTimer);
- absoluteTimer=setTimeout(()=>logout('로그인 후 30분이 지나 로그아웃했습니다.'),1800000);
+ const expires=data.expires || Date.now()+(data.expires_in || 43200)*1000;
+ accessToken=data.access_token;generation++;document.body.classList.add('signed-in');clearTimeout(absoluteTimer);
+ absoluteTimer=setTimeout(()=>logout('로그인 유지 시간이 끝났습니다. 다시 로그인해 주세요.'),Math.max(0,expires-Date.now()));
  $('auth-panel').hidden=true;$('session-panel').hidden=false;
+}
+async function restoreLogin(){
+ const epoch=generation;
+ $('auth-panel').hidden=true;status('로그인 상태를 확인하고 있습니다.');
+ try{
+  const data=await sessionCookie('resume');
+  if(epoch!==generation || accessToken)return;
+  if(!data.session){status(viewerPage?'H-AIDA 열람 비밀번호를 입력해 주세요.':'관리자 비밀번호를 입력해 주세요.');return;}
+  startSession(data.session);await loadWorkspace(true);
+ }catch(error){if(epoch===generation || accessToken)status(error.message);}
+ finally{if(epoch===generation && !accessToken)$('auth-panel').hidden=false;}
 }
 async function loadWorkspace(initial = false){
  const epoch = generation;
@@ -79,9 +110,19 @@ async function dashboard(){
 }
 async function run(button,fn){if(button.disabled)return;button.disabled=true;try{await fn();}catch(error){status(error.name==='TimeoutError'?'연결이 지연됩니다. 잠시 후 다시 시도해 주세요.':error.message);}finally{button.disabled=false;}}
 $('login-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(form.querySelector('button'),async()=>{
+ generation++;
  const password=form.elements.password.value;form.elements.password.value='';
  const data=await api('/rest/v1/rpc/'+(viewerPage?'studio_haida_login':'studio_password_login'),{password});
- if(!data.access_token)throw Error('로그인에 실패했습니다.');startSession(data);await loadWorkspace(true);
+ if(!data.access_token)throw Error('로그인에 실패했습니다.');
+ const loginEpoch=++generation;
+ let remembered=false;
+ try{
+  const saved=await sessionCookie('remember',data.access_token);
+  if(saved.expires){data.expires=saved.expires;const check=await sessionCookie('resume');remembered=check.session?.access_token===data.access_token;}
+ }catch{}
+ if(loginEpoch!==generation)return;
+ startSession(data);await loadWorkspace(true);
+ if(!remembered && accessToken===data.access_token)status('현재 화면에 로그인했습니다. 브라우저가 로그인 유지 쿠키를 저장하지 못해 페이지를 이동하면 다시 로그인해야 합니다.');
 });});
 $('edit-form').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;run(form.querySelector('button'),async()=>{
  await rpc('studio_admin_edit_post',{record_id:form.elements.id.value,new_title:form.elements.title.value,new_content:form.elements.content.value,new_category:form.elements.category.value});$('edit-panel').hidden=true;await dashboard();status('게시글을 수정했습니다.');
@@ -92,7 +133,8 @@ $('logout').addEventListener('click',()=>logout());$('reload').addEventListener(
 if(location.hash==='#lecture')history.replaceState(null,'',location.pathname+'#activity');
 if(location.hash&&!['#activity','#haida'].includes(location.hash)){history.replaceState(null,'',location.pathname);status('관리자 비밀번호로 로그인해 주세요.');}
 window.addEventListener('hashchange',()=>location.reload());
-window.addEventListener('pagehide',()=>{logout();});
+window.addEventListener('pagehide',()=>clearPage('로그인 상태를 확인합니다.'));
+window.addEventListener('pageshow',event=>{if(event.persisted)restoreLogin();});
 
 async function privateRequest(action,payload={},file=null,binary=false){
  const token=accessToken,epoch=generation;if(!token)throw Error(messages.forbidden);
@@ -128,3 +170,5 @@ const privateSpace=initPrivate({request:privateRequest,status,run,fetchPresentat
 
 $('tree-logout').addEventListener('click',()=>logout());
 if(location.hash==='#activity'){document.querySelector('main > h1').textContent='업무 나무';document.querySelector('main > h1 + p').hidden=true;}
+
+restoreLogin();

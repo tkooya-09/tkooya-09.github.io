@@ -1,4 +1,4 @@
--- Run after password_admin.sql inside BEGIN/ROLLBACK; no production password is used.
+-- Run after the studio session migrations inside BEGIN/ROLLBACK; no production password is used.
 DO $test$
 DECLARE token text; note_id bigint; post_id bigint; i integer; r jsonb; fake text:=repeat('0',64);
 BEGIN
@@ -19,11 +19,11 @@ BEGIN
  ASSERT NOT has_function_privilege('authenticated','public.delete_challenge_post(bigint,text)','EXECUTE'),'old author delete open';
  ASSERT NOT has_function_privilege('authenticated','public.studio_claim_admin(text)','EXECUTE'),'bootstrap still open';
  ASSERT (public.studio_password_admin(token,'read')->'posts') IS NOT NULL,'admin dashboard unavailable';
- UPDATE challenge_security.password_sessions SET last_seen_at=now()-interval '11 minutes';
- ASSERT (public.studio_password_admin(token,'read')->>'error')='forbidden','idle timeout missing';
- UPDATE challenge_security.password_sessions SET last_seen_at=now(),created_at=now()-interval '31 minutes';
+ UPDATE challenge_security.password_sessions SET last_seen_at=now()-interval '1 hour' WHERE token_hash=encode(extensions.digest(token,'sha256'),'hex');
+ ASSERT public.studio_password_admin(token,'read')->'posts' IS NOT NULL,'active workday session unavailable';
+ UPDATE challenge_security.password_sessions SET expires_at=now()-interval '1 second' WHERE token_hash=encode(extensions.digest(token,'sha256'),'hex');
  ASSERT (public.studio_password_admin(token,'read')->>'error')='forbidden','absolute timeout missing';
- UPDATE challenge_security.password_sessions SET created_at=now(),last_seen_at=now();
+ UPDATE challenge_security.password_sessions SET expires_at=now()+interval '1 hour' WHERE token_hash=encode(extensions.digest(token,'sha256'),'hex');
  ASSERT (public.studio_password_admin(token,'logout')->>'ok')::boolean,'logout failed';
  ASSERT (public.studio_password_admin(token,'read')->>'error')='forbidden','logged-out token accepted';
  FOR i IN 1..6 LOOP r:=public.studio_password_login('incorrect'); END LOOP;

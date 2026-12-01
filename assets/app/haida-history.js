@@ -7,7 +7,10 @@ function element(tag, text, className) {
 }
 
 export function initHistory({request, run, status, refresh}) {
-  const year = byId('history-year'), category = byId('history-category');
+  const year = byId('history-year'), chips = byId('history-categories');
+  const search = byId('history-search'), sort = byId('history-sort');
+  let category = '';
+  const categories = [...byId('history-form').elements.category.options].map(o=>o.value);
   const featured = byId('history-featured'), list = byId('history-years');
   const form = byId('history-form'), fields = form.elements;
   const add = byId('history-add');
@@ -40,15 +43,19 @@ export function initHistory({request, run, status, refresh}) {
   }
   function entryRow(entry) {
     const row = element('details', undefined, 'history-entry');
-    row.open = expanded.get(entry.id) ?? entry.featured;
+    row.open = expanded.get(entry.id) ?? false;
+    row.dataset.kind = entry.category;
     if (entry.featured) row.classList.add('is-featured');
     row.addEventListener('toggle', () => { if (row.isConnected) expanded.set(entry.id,row.open); });
     const summary = element('summary'), line = element('span', undefined, 'history-summary');
-    const date = element('time',entry.event_date.slice(5).replace('-','.')); date.dateTime = entry.event_date;
-    line.append(date,element('span',entry.category,'kind'),element('strong',entry.title));
+    const date = element('time',entry.event_date.replaceAll('-','. ')+'.'); date.dateTime = entry.event_date;
+    const meta = element('span',undefined,'history-meta');
+    meta.append(date,element('span',entry.category,'kind'));
+    if(entry.featured) meta.append(element('span','주요','history-star'));
+    line.append(meta,element('strong',entry.title),element('span',entry.outcome,'history-outcome'));
     summary.append(line);
     const body = element('div',undefined,'history-detail');
-    body.append(element('p',entry.outcome));
+
     if (entry.source) body.append(element('small','근거 · '+entry.source));
     if (managing) {
       const actions = element('div',undefined,'actions');
@@ -67,26 +74,44 @@ export function initHistory({request, run, status, refresh}) {
     return row;
   }
   function render() {
-    const matching = entries.filter(entry=>(!year.value || entry.event_date.startsWith(year.value)) &&
-      (!category.value || category.value === entry.category) && (!featured.checked || entry.featured));
-    byId('history-count').textContent = matching.length+' / '+entries.length+'건';
-    const groups = new Map();
-    for (const entry of matching) {
-      const y = entry.event_date.slice(0,4);
-      if (!groups.has(y)) groups.set(y,[]);
-      groups.get(y).push(entry);
+    const query = search.value.trim().toLocaleLowerCase('ko');
+    const base = entries.filter(entry=>(!year.value || entry.event_date.startsWith(year.value)) &&
+      (!featured.checked || entry.featured) && (!query || [entry.title,entry.outcome,entry.source,entry.category].some(v=>(v||'').toLocaleLowerCase('ko').includes(query))));
+    const counts = new Map();
+    for (const entry of base) counts.set(entry.category,(counts.get(entry.category)||0)+1);
+    for(const button of chips.children) {
+      const key=button.dataset.kind;
+      button.setAttribute('aria-pressed',String(category===key));
+      button.lastElementChild.textContent=key ? counts.get(key)||0 : base.length;
+      button.hidden=!!key && !entries.some(e=>e.category===key) && key!==category;
+    }
+    const matching = base.filter(entry=>!category || category===entry.category);
+    matching.sort((a,b)=>sort.value==='asc' ? a.event_date.localeCompare(b.event_date) : b.event_date.localeCompare(a.event_date));
+    byId('history-count').textContent='전체 '+entries.length+'건 중 '+matching.length+'건';
+    const groups=new Map();
+    for(const entry of matching) {
+      const month=entry.event_date.slice(0,7);
+      if(!groups.has(month))groups.set(month,[]);
+      groups.get(month).push(entry);
     }
     list.replaceChildren();
-    for (const [y,items] of groups) {
-      const heading = element('h3',y+'년','history-year');
+    for(const [key,items] of groups) {
+      const [y,m]=key.split('-');
+      const group=element('div',undefined,'history-month');
+      const marker=element('span',Number(m)+'월','history-marker');marker.setAttribute('aria-hidden','true');
+      const heading=element('h3',y+'년 '+Number(m)+'월','history-year');
       heading.append(element('small',items.length+'건'));
-      const rows = element('div',undefined,'history-entries');
-      rows.append(...items.map(entryRow));
-      list.append(heading,rows);
+      const rows=element('div',undefined,'history-entries');rows.append(...items.map(entryRow));
+      group.append(marker,heading,rows);list.append(group);
     }
-    if (!matching.length) list.append(element('p',entries.length ? '조건에 맞는 실적이 없습니다.' : '등록된 운영 실적이 없습니다.'));
+    if(!matching.length)list.append(element('p',entries.length ? '조건에 맞는 실적이 없습니다.' : '등록된 운영 실적이 없습니다.'));
   }
-  for (const filter of [year,category,featured]) filter.addEventListener('change',render);
+  for(const key of ['',...categories]) {
+    const button=element('button',key||'전체');button.type='button';button.dataset.kind=key;
+    button.append(element('span','0'));button.addEventListener('click',()=>{category=key;render();});chips.append(button);
+  }
+  for(const filter of [year,sort,featured])filter.addEventListener('change',render);
+  search.addEventListener('input',render);
   add.addEventListener('click',()=>edit(null));
   byId('history-cancel').addEventListener('click',()=>{closeEditor();add.focus();});
   form.addEventListener('submit',event=>{
@@ -99,7 +124,8 @@ export function initHistory({request, run, status, refresh}) {
       if (!managing || current !== draft) return;
       closeEditor();
       if (year.value) year.value = values.event_date.slice(0,4);
-      if (category.value) category.value = values.category;
+      if (category) category = values.category;
+      search.value = '';
       if (!values.featured) featured.checked = false;
       expanded.set(values.id,true);
       await refresh(); status('운영 실적을 저장했습니다.');
@@ -111,14 +137,16 @@ export function initHistory({request, run, status, refresh}) {
       managing = manager;
       add.hidden = !manager;
       const selected = year.value;
-      const years = [...new Set(entries.map(e=>e.event_date.slice(0,4)))];
+      const years = [...new Set(entries.map(e=>e.event_date.slice(0,4)))].sort().reverse();
       year.replaceChildren(new Option('전체 연도',''),...years.map(y=>new Option(y+'년',y)));
       year.value = years.includes(selected) ? selected : '';
       render();
     },
     clear() {
       managing = false; entries = []; expanded.clear(); closeEditor();
-      add.hidden = true; year.replaceChildren(); category.value = ''; featured.checked = false;
+      add.hidden = true; year.replaceChildren(); category = ''; featured.checked = false;
+      search.value='';sort.value='desc';
+      for(const button of chips.children)button.lastElementChild.textContent='0';
       list.replaceChildren(); byId('history-count').textContent = '';
     }
   };
