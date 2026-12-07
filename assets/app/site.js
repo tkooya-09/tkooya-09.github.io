@@ -69,13 +69,13 @@ const ITEMS = [
   {
     "id": "explore",
     "type": "game",
-    "title": "화성탐험대",
-    "desc": "화성을 주제로 만든 탐험형 웹 프로젝트입니다.",
-    "repo": "public-data-guide",
-    "mark": "EXPLORE",
+    "title": "화성탐사대",
+    "desc": "코리요와 화성의 명소를 탐험하고 수호대와 은행을 지키는 3D 게임입니다. 구청별 증권게임장과 걷기·달리기·전력질주를 만나보세요.",
+    "repo": "tkooya-09.github.io",
+    "mark": "HWASEONG 3D",
     "color": "teal",
-    "tag": "지역 탐험",
-    "url": "https://tkooya-09.github.io/public-data-guide/"
+    "tag": "3D 탐험 · 디펜스",
+    "url": "https://tkooya-09.github.io/games/hwaseong/"
   },
   {
     "id": "tobacco",
@@ -481,4 +481,5 @@ render();
    try{await request('post',{nickname,note});form.elements.message.value='';}catch(err){onError(err);}finally{button.disabled=false;}
  });
 })();
+
 
