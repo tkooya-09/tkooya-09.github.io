@@ -78,6 +78,17 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/games/hwaseong/"
   },
   {
+    "id": "hwaseong-tourism",
+    "type": "game",
+    "title": "화성 관광 플랫폼",
+    "desc": "코리요와 화성의 바다·역사·자연을 여행하는 평화로운 3D 관광 게임입니다. 16개 명소를 방문하고 여행 스탬프를 모아보세요.",
+    "repo": "hwaseong-tourism",
+    "mark": "HWASEONG JOURNEY",
+    "color": "teal",
+    "tag": "관광 · 명소 탐방 · 스탬프",
+    "url": "https://tkooya-09.github.io/hwaseong-tourism/"
+  },
+  {
     "id": "tobacco",
     "type": "platform",
     "title": "담배소매인 거리검토",
