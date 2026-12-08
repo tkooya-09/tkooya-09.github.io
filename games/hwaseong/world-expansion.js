@@ -211,9 +211,9 @@ function init(api){
  function closeNational(){national.active=false;national.drag=null;shade.hidden=true;pins.hidden=true;document.body.classList.remove('korea-overview');camera.up.set(0,1,0);api.restoreCamera();openButton.focus();}
  $('korea-close').onclick=closeNational;$('korea-play').onclick=closeNational;
  $('korea-whole').onclick=()=>{national.zoom=1;national.x=mid.x;national.z=mid.z;};
- $('korea-capital').onclick=()=>{national.zoom=8;const p=project(127.02,37.42);national.x=p.x;national.z=p.z;};
- $('korea-plus').onclick=()=>national.zoom=clamp(national.zoom*1.5,1,15);$('korea-minus').onclick=()=>national.zoom=clamp(national.zoom/1.5,1,15);
- const worldCanvas=$('world');worldCanvas.addEventListener('wheel',e=>{if(!national.active)return;e.preventDefault();e.stopImmediatePropagation();national.zoom=clamp(national.zoom*Math.exp(-e.deltaY*.001),1,15);},{capture:true,passive:false});
+ $('korea-capital').onclick=()=>{national.zoom=innerWidth<=700?24:12;const p=project(126.99,37.27);national.x=p.x;national.z=p.z;};
+ $('korea-plus').onclick=()=>national.zoom=clamp(national.zoom*1.5,1,40);$('korea-minus').onclick=()=>national.zoom=clamp(national.zoom/1.5,1,40);
+ const worldCanvas=$('world');worldCanvas.addEventListener('wheel',e=>{if(!national.active)return;e.preventDefault();e.stopImmediatePropagation();national.zoom=clamp(national.zoom*Math.exp(-e.deltaY*.001),1,40);},{capture:true,passive:false});
  worldCanvas.addEventListener('pointerdown',e=>{if(!national.active)return;e.preventDefault();e.stopImmediatePropagation();worldCanvas.setPointerCapture(e.pointerId);national.drag={id:e.pointerId,x:e.clientX,y:e.clientY};},true);
  worldCanvas.addEventListener('pointermove',e=>{if(!national.active)return;e.stopImmediatePropagation();const d=national.drag;if(!d||d.id!==e.pointerId)return;const scale=height/national.zoom/innerHeight;national.x=clamp(national.x-(e.clientX-d.x)*scale,mid.x-width/2,mid.x+width/2);national.z=clamp(national.z-(e.clientY-d.y)*scale,mid.z-height/2,mid.z+height/2);d.x=e.clientX;d.y=e.clientY;},true);
  for(const event of ['pointerup','pointercancel','lostpointercapture'])worldCanvas.addEventListener(event,e=>{if(national.active){e.stopImmediatePropagation();national.drag=null;}},true);
@@ -228,7 +228,7 @@ function init(api){
    // Reserve side-panel space on desktop; portrait uses the full width.
    const ratio=camera.aspect,mobile=innerWidth<=700&&innerHeight>550,usable=mobile?(innerHeight-420)/innerHeight:.975,fit=Math.max(height/Math.max(.3,usable),width/Math.max(.25,ratio))/.975;
    const distance=fit/(2*Math.tan(26*Math.PI/180))/z;
-   camera.far=30000;camera.updateProjectionMatrix();camera.up.set(0,0,-1);const offset=mobile?fit*50/innerHeight:0;camera.position.set(cx,distance,cz+offset+.001);camera.lookAt(cx,0,cz+offset);scene.fog.density=0;camera.updateMatrixWorld();
+   camera.far=30000;camera.updateProjectionMatrix();camera.up.set(0,0,-1);const offset=mobile?fit/z*50/innerHeight:0;camera.position.set(cx,distance,cz+offset+.001);camera.lookAt(cx,0,cz+offset);scene.fog.density=0;camera.updateMatrixWorld();
    for(const {node,r} of pinNodes){const p=project(r.lon,r.lat),v=new T.Vector(p.x,2,p.z).project(camera);node.hidden=Math.abs(v.x)>1||Math.abs(v.y)>1||(z<3&&r.state!=='active');node.style.left=(v.x+1)*innerWidth/2+'px';node.style.top=(1-v.y)*innerHeight/2+'px';}
    if(national.active&&z<3)pinNodes[0].node.textContent='📍 화성 · 여기서 시작';else pinNodes[0].node.textContent='화성 · 플레이';
   }else if(wasCountry){camera.up.set(0,1,0);api.restoreCamera();}
