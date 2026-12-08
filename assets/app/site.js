@@ -92,7 +92,7 @@ const ITEMS = [
     "id": "hwaseong-sia-company",
     "type": "game",
     "title": "화성 SIA 컴퍼니",
-    "desc": "코리요와 화성의 건물 안으로 들어가 3층 업무 공간을 탐험하세요. 회의실·홍보·언론방·하이다방 등 6개 방에서 48개 문서를 찾는 3D 게임입니다.",
+    "desc": "코리요와 화성의 건물 안으로 들어가 3층 업무 공간을 탐험하세요. 회의실·홍보언론방·하이다방·AI화성챌린지방·의회방·개선방에서 48개 문서를 찾는 3D 게임입니다.",
     "repo": "hwaseong-sia-company",
     "mark": "SIA COMPANY",
     "color": "teal",
