@@ -89,6 +89,17 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/hwaseong-tourism/"
   },
   {
+    "id": "hwaseong-sia-company",
+    "type": "game",
+    "title": "화성 SIA 컴퍼니",
+    "desc": "코리요와 화성의 건물 안으로 들어가 3층 업무 공간을 탐험하세요. 회의실·홍보·언론방·하이다방 등 6개 방에서 48개 문서를 찾는 3D 게임입니다.",
+    "repo": "hwaseong-sia-company",
+    "mark": "SIA COMPANY",
+    "color": "teal",
+    "tag": "3D 오피스 · 문서 탐험",
+    "url": "https://tkooya-09.github.io/hwaseong-sia-company/"
+  },
+  {
     "id": "tobacco",
     "type": "platform",
     "title": "담배소매인 거리검토",
