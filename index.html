@@ -1,10 +1,87 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://sbnjodqxvwgqgdnzcziz.supabase.co; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시아아빠의 AI작업실</title><meta name="description" content="시아아빠가 만든 플랫폼, 웹툰, 영상. 일과 일상에서 시작한 아이디어를 한곳에서 만나보세요."><meta name="theme-color" content="#5b4ce2"><link rel="stylesheet" href="assets/app/site.css?v=press-tab-20261210"><script defer src="assets/app/site.js?v=press-tab-20261210"></script></head><body><a class="skip" href="#collection">작품 목록으로 건너뛰기</a>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://sbnjodqxvwgqgdnzcziz.supabase.co; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시아아빠의 AI작업실</title><meta name="description" content="시아아빠가 만든 플랫폼, 웹툰, 영상. 일과 일상에서 시작한 아이디어를 한곳에서 만나보세요."><meta name="theme-color" content="#5b4ce2"><link rel="stylesheet" href="assets/app/site.css?v=press-story-20261210"><script defer src="assets/app/site.js?v=press-story-20261210"></script></head><body><a class="skip" href="#collection">작품 목록으로 건너뛰기</a>
 <header><div class="wrap bar"><a class="brand" href="#top"><span class="logo" aria-hidden="true">✳</span>시아아빠의 AI작업실</a><nav class="nav" aria-label="주 메뉴"><a href="#collection">작품 모아보기</a><a href="#guestbook">방명록</a><a href="admin.html#activity">🔒 업무 활동기록</a><a href="admin.html#haida">🔒 H-AIDA</a><a class="nav-about" href="#about">작업실 소개</a><a class="nav-admin" href="admin.html">관리자 모드</a><a class="github" href="https://github.com/tkooya-09" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
 <main id="top" class="wrap"><section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">IDEAS INTO EVERYDAY</div><h1 id="hero-title">일을 더 가볍게,<br>일상을 더 <em>재미있게.</em></h1><p class="intro">작은 아이디어가 플랫폼이 되고, 이야기가 작품이 되는 곳.<br>직접 만든 플랫폼 · 웹툰 · 영상 · 음악을 한곳에 모았습니다.</p><div class="hero-actions"><a class="action" href="#collection">작품 둘러보기</a><a class="action action-secondary" href="#video">영상 바로 보기</a><a class="action action-secondary" href="#press">언론보도 보기</a></div><div class="owner"><span class="avatar" aria-hidden="true">✳</span><div><strong>시아아빠의 창작 기록</strong><small>AI와 함께 배우고, 만들고, 나눕니다.</small></div></div></div><div class="hero-art" aria-hidden="true"><span class="orbit"></span><span class="orbit second"></span><span class="art-star">✳</span><div class="art-window"><small>MY CREATIVE WORKSPACE</small><div class="art-title">생각을, 현실로.</div><div class="art-blocks"><i></i><i></i><i></i></div><div class="art-lines"></div></div><div class="art-badge">플랫폼 + 이야기 + AI</div></div></section>
 <section class="visitor-summary" aria-label="방문 현황"><div class="visitor-numbers"><span>오늘 방문 <strong id="visit-today">—</strong></span><span>누적 방문 <strong id="visit-total">—</strong></span></div><p id="visit-summary-note">방문 현황을 불러오는 중입니다.</p></section>
 <section id="collection" aria-labelledby="collection-title"><div class="catalog-panel"><div class="catalog-head"><h2 id="collection-title">작품 모아보기</h2><p id="guest-intro" hidden>작품에 대한 생각을 편하게 남겨 주세요.</p><div class="inputs" id="catalog-inputs"><label class="sr" for="search">작품 검색</label><input id="search" class="search" type="search" placeholder="작품 검색"><label class="sr" for="sort">정렬 방식</label><select id="sort"><option value="popular">조회수순</option><option value="curated">기본순</option><option value="title">이름순</option><option value="linked">바로 열기순</option></select></div></div><div class="tabs" role="group" aria-label="작품 분류, 언론보도 및 방명록"><button class="tab" data-type="all" aria-pressed="false">전체</button><button class="tab on" data-type="platform" aria-pressed="true">플랫폼</button><button class="tab" data-type="webtoon" aria-pressed="false">웹툰</button><button class="tab" data-type="video" aria-pressed="false">영상</button><button class="tab" data-type="music" aria-pressed="false">음악</button><button class="tab" data-type="game" aria-pressed="false">게임</button><button class="tab" data-type="press" aria-pressed="false" aria-controls="press">언론보도</button><button class="tab" data-type="favorites" aria-pressed="false">즐겨찾기</button><button class="tab" data-type="guestbook" aria-pressed="false" aria-controls="guestbook">방명록</button><a class="tab" href="admin.html#activity" aria-label="비공개 업무기록">🔒 업무기록</a><a class="tab" href="admin.html#haida" aria-label="비공개 H-AIDA 정례회의">🔒 H-AIDA</a></div></div><div id="catalog-content"><p class="ranking-note">조회수는 작업실에서 작품을 열거나 음악을 재생한 횟수입니다. 같은 브라우저는 작품별 하루 한 번 집계합니다.</p><div id="results" class="catalog-status" role="status" aria-live="polite"></div><section id="song-player" hidden aria-label="음악 재생기"><strong id="song-title"></strong><audio id="audio" controls preload="none"></audio><details id="lyrics-panel"><summary>가사</summary><div id="song-lyrics"></div></details></section><div id="grid" class="grid"></div><noscript><p>작품 검색과 목록 표시를 위해 JavaScript를 켜주세요. <a href="https://github.com/tkooya-09?tab=repositories">GitHub에서 작품 저장소 보기</a></p></noscript><div class="collection-note"><span id="sync">확인된 공개 프로젝트를 모았습니다.</span> 웹툰은 네이버웹툰에서 바로 볼 수 있습니다. 챌린지 영상은 유튜브에서 볼 수 있습니다.</div></div>
-<section id="press" class="catalog-panel" hidden aria-labelledby="collection-title"><div class="about-links"><a class="action action-secondary" href="https://www.m-i.kr/news/articleView.html?idxno=2029405" title="화성특례시, '2026년 원스톱 행정서비스 우수사례 공모' 우수상 - 매일일보">매일일보 · 원스톱 행정서비스 우수상</a><a class="action action-secondary" href="https://weekly.hankooki.com/news/articleView.html?idxno=7197669">주간한국 언론보도 읽기</a></div></section>
+<section id="press" class="press-story" hidden aria-labelledby="collection-title">
+<div class="press-story-intro">
+<p class="press-eyebrow">AI화성 · 언론으로 읽는 변화의 기록</p>
+<h3>배움이 도전이 되고,<br>도전이 시민의 변화로.</h3>
+<p class="press-lead">AI혁신학교에서 익힌 기술이 H-AIDA의 협력과 AI화성 챌린지를 만나 현장의 해결책으로 자랍니다. 나현희 주무관의 ‘위-원’ 사례를 따라, 교육이 행정서비스의 변화로 이어지는 과정을 읽어보세요.</p>
+<div class="press-keywords"><span>배우고</span><span>도전하고</span><span>해결하고</span></div>
+<p class="press-editor-note">공개 보도를 바탕으로 재구성한 이야기 · 2026.12.10 기준</p>
+</div>
+<ol class="press-timeline">
+<li class="press-chapter">
+<div class="press-chapter-marker"><span>01</span><p>배움의 시작</p></div>
+<article class="press-story-card">
+<p class="press-kicker">AI혁신학교 · 2026년 4월–8월</p>
+<h3>AI를 배울 수 있는 공간이 열리다</h3>
+<p>변화의 출발점은 배움입니다. 화성시는 AI혁신센터 4층에 실습 중심의 ‘AI랩’ 본원을 마련하고 시민과 공직자의 AI 활용 역량을 키우기 시작했습니다.</p>
+<p>배운 시민이 다른 시민을 가르치는 길도 열렸습니다. 8월에는 상반기 교육 수료생 37명 가운데 인증평가를 통과한 20명이 AI시민리더로 배출됐습니다.</p>
+<div class="press-fact"><strong>배운 사람이, 다음 배움의 주체로</strong><span>AI 실습 공간 → 시민리더 양성 → 지역 교육 연계</span></div>
+<div class="press-sources">
+<a data-press-source href="https://www.yna.co.kr/view/AKR20260414063300061" target="_blank" rel="noopener noreferrer"><span>연합뉴스 · 2026.04.14</span><strong>화성시, ‘AI랩’ 본원 개소…시민 대상 AI 교육 본격화</strong><small>기사 원문 읽기 ↗</small></a>
+<a data-press-source href="https://www.etnews.com/20260817000011" target="_blank" rel="noopener noreferrer"><span>전자신문 · 2026.08.17</span><strong>화성시, AI시민리더 20명 인증…지역 AI교육 본격화</strong><small>기사 원문 읽기 ↗</small></a>
+</div>
+</article>
+</li>
+<li class="press-chapter">
+<div class="press-chapter-marker"><span>02</span><p>함께하는 도전</p></div>
+<article class="press-story-card">
+<p class="press-kicker">H-AIDA × AI화성 챌린지 · 2026년 9월</p>
+<h3>서로 다른 현장의 아이디어가 한자리에 모이다</h3>
+<p>9월 17일, 시민·대학생·공무원이 AI로 만든 결과물을 함께 나누는 ‘AI화성 챌린지’가 열렸습니다. 시민·공무원 공모전, 대학생 AI·DATA 경진대회, AI챔피언 성과공유회가 하나의 무대에서 이어졌습니다.</p>
+<p>이 만남에는 H-AIDA의 협력이 있었습니다. 행정과 연구, 대학과 산업지원기관이 함께 참여해 지역의 문제를 발견하고 해결책을 나눌 기회를 만들었습니다.</p>
+<div class="press-alliance" aria-label="H-AIDA 공동 추진 5개 기관"><strong>H-AIDA · 화성시 AI·DATA 얼라이언스</strong><p>화성특례시 · 화성시연구원 · 화성산업진흥원 · 수원대학교 · 협성대학교</p></div>
+<p>대학생들은 도시데이터를 활용한 24개 과제 가운데 최종 선정된 8개 솔루션을 선보였습니다. 배움의 결과가 지역문제를 다루는 구체적인 도구로 모습을 드러낸 자리였습니다.</p>
+<div class="press-sources"><a data-press-source href="https://www.hsj.co.kr/news/articleView.html?idxno=55485" target="_blank" rel="noopener noreferrer"><span>화성저널 · 2026.09.21 보도 / 행사 09.17</span><strong>시민·대학생·공무원과 함께하는 「2026년 AI화성 챌린지」 개최</strong><small>기사 원문 읽기 ↗</small></a></div>
+</article>
+</li>
+<li class="press-chapter">
+<div class="press-chapter-marker"><span>03</span><p>현장에서 만든 답</p></div>
+<article class="press-story-card">
+<p class="press-kicker">나현희 주무관 · AI위생행정플랫폼 ‘위-원’</p>
+<h3>매일 다루던 민원 업무가 개발의 출발점이 되다</h3>
+<p>만세구청 현장민원실 위생민원팀의 나현희 주무관은 위생 신고 접수와 요건 검토, 문서 작성 업무를 맡았습니다. 반복되는 일을 더 효율적으로 처리할 방법을 찾으며 AI혁신학교에서 바이브코딩을 배웠습니다.</p>
+<p>교육에서 익힌 기술은 담당 업무를 돕는 ‘위-원(WE-ONE)’으로 이어졌습니다. 코딩 비전공자인 현장 공무원이 직접 만든 이 플랫폼은 9월 AI화성 챌린지에서 공무원 부문 대상을 받았습니다.</p>
+<div class="press-fact"><strong>현장 경험 + AI 교육 + 직접 구현</strong><span>위생 신고·검토와 행정 문서 작성을 돕는 도구로 연결</span></div>
+<div class="press-sources"><a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2024078" target="_blank" rel="noopener noreferrer"><span>매일일보 · 2026.11.26</span><strong>화성시, AI위생행정플랫폼 ‘위-원(WE-ONE)’ 내년 3월 운영 추진</strong><small>개발 과정과 후속 계획 읽기 ↗</small></a></div>
+</article>
+</li>
+<li class="press-chapter">
+<div class="press-chapter-marker"><span>04</span><p>시민이 체감한 변화</p></div>
+<article class="press-story-card press-story-result">
+<p class="press-kicker">원스톱 민원행정 · 2026년 12월</p>
+<h3>여러 창구를 오가던 민원, 한곳으로 연결하다</h3>
+<p>‘위-원’의 시민용 서비스인 ‘화성시 위생 신고 도우미’는 주소와 업종에 따른 사전 안내와 신청서 작성을 지원합니다. 여기에 기존 행정시스템과 부서 간 협업을 연결해 영업신고와 사업자등록의 처리 흐름을 개선했습니다.</p>
+<div class="press-outcomes" aria-label="보도된 만세구 현장민원실 실측 결과">
+<div><span>방문 창구</span><strong>6곳 → 1곳</strong></div>
+<div><span>창구 처리 시간</span><strong>60분 이상 → 10분</strong></div>
+</div>
+<p class="press-measure-note">매일일보 보도에 인용된 만세구 현장민원실 실측 결과. 사전 안내 서비스를 이용한 방문 민원 사례 기준입니다.</p>
+<p>화성특례시는 이 AI 원스톱 민원행정 전환 사례로 행정안전부의 ‘2026년 원스톱 행정서비스 우수사례 공모’ 우수상을 수상하고 특별교부세 1억 원을 확보했습니다.</p>
+<div class="press-sources"><a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2029405" target="_blank" rel="noopener noreferrer"><span>매일일보 · 2026.12.10</span><strong>화성특례시, ‘2026년 원스톱 행정서비스 우수사례 공모’ 우수상</strong><small>수상 기사 원문 읽기 ↗</small></a></div>
+</article>
+</li>
+<li class="press-chapter">
+<div class="press-chapter-marker"><span>05</span><p>다음으로 이어질 변화</p></div>
+<article class="press-story-card">
+<p class="press-kicker">AI화성 솔루션 · 보도에 담긴 향후 계획</p>
+<h3>배움과 도전의 결과를, 지속되는 서비스로</h3>
+<p>다음 과제는 현장에서 만든 도구를 안정적으로 운영하고 더 넓게 활용하는 일입니다. 보도된 정식 운영 계획은 서비스별로 나뉩니다.</p>
+<dl class="press-plans"><div><dt><span>2027년 1월 예정</span>시민용 위생 신고 도우미</dt><dd>시 공식 AI 챗봇 ‘화성in’에 기능을 탑재해 정식 오픈할 계획입니다. <a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2029405" target="_blank" rel="noopener noreferrer">12.10 보도 ↗</a></dd></div><div><dt><span>2027년 3월 예정</span>행정용 ‘위-원’ 플랫폼</dt><dd>보안성 검토, 기능·DB 보완과 시범운영을 거쳐 시 행정시스템으로 정식 운영할 계획입니다. <a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2024078" target="_blank" rel="noopener noreferrer">11.26 보도 ↗</a></dd></div></dl>
+<p class="press-closing">AI혁신학교에서 배우고, AI화성 챌린지에서 도전하고, AI화성 솔루션으로 해결하는 흐름. H-AIDA의 협력과 현장 공무원의 경험이 만나 만들어 가는 화성의 이야기입니다.</p>
+</article>
+</li>
+</ol>
+<aside class="press-related" aria-labelledby="press-related-title">
+<p class="press-kicker">함께 읽는 보도</p><h3 id="press-related-title">기술의 가치를 시민 편익으로 살피다</h3>
+<p>기존에 등록한 주간한국 기사는 AI혁신센터·AI허브 현장 점검과 스마트도시 재정투자를 다룹니다. 화성의 AI 정책을 시민 편익과 투자 효과의 관점에서 함께 읽어볼 수 있습니다.</p>
+<div class="press-sources"><a data-press-source href="https://weekly.hankooki.com/news/articleView.html?idxno=7197669" target="_blank" rel="noopener noreferrer"><span>주간한국 · 2026.12.07</span><strong>화성시의회, 스마트도시 투자에 현미경…내년 재정심사 실효성 따진다</strong><small>기사 원문 읽기 ↗</small></a></div>
+</aside>
+</section>
 <section id="guestbook" hidden aria-labelledby="guest-heading">
 <div class="guest-header"><h2 id="guest-heading">방명록</h2><div id="visit-count" title="한국 시간 기준, 같은 브라우저는 하루 한 번 집계">오늘 방문 — · 누적 방문 —</div></div>
 <form id="guest-form"><label>닉네임<input name="nickname" maxlength="16" required placeholder="닉네임"></label><label>한마디<input name="message" maxlength="160" required placeholder="공개할 한마디를 남겨 주세요 (160자 이내)"></label><button type="submit">글 남기기</button></form>
