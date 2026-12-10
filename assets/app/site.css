@@ -213,7 +213,7 @@ button:disabled{cursor:wait;opacity:.65}
 @media(max-width:680px){
  #collection .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
  #collection .tab{grid-column:span 2}
- #collection .tab[data-type="favorites"],#collection .tab[data-type="guestbook"],#collection .tab.private-link{grid-column:span 3}
+ #collection .tab.private-link{grid-column:span 3}
 }
 
 .about-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
