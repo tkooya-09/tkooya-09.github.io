@@ -1,7 +1,20 @@
 
+// 새 플랫폼에는 작업실 등록일(addedOn, YYYY-MM-DD)을 기록합니다.
 const ITEMS = [
   {
+    "id": "lx-solar",
+    "type": "platform",
+    "title": "LX 쨍하고 해뜰날 · 태양광 입지 분석",
+    "desc": "한국국토정보공사(LX)의 태양광 입지 분석 서비스입니다. 주소를 입력해 토지의 설치 여건, 예상 발전량과 투자 회수기간을 살펴볼 수 있습니다.",
+    "addedOn": "2026-12-11",
+    "mark": "LX",
+    "color": "amber",
+    "tag": "태양광 · 공간정보",
+    "url": "https://land.lx.or.kr/solar/"
+  },
+  {
     "id": "hwaseong-baton",
+    "addedOn": "2026-12-11",
     "type": "platform",
     "title": "화성바통 · AI 업무 인수인계 도우미",
     "desc": "화성특례시 AI스마트전략실 신환철 빅데이터팀장 개발. 전임자의 업무 문서에서 반복 일정과 미결 업무를 정리해 인수인계서 초안과 후임자용 바통 파일을 만드는 도구입니다.",
@@ -12,6 +25,7 @@ const ITEMS = [
   },
   {
     "id": "we-one",
+    "addedOn": "2026-12-11",
     "type": "platform",
     "title": "화성시 위생업무플랫폼 · 위-원(WE-ONE)",
     "desc": "화성특례시 만세구청 나현희 주무관의 대표 사례입니다. 위생 민원 안내와 신고 업무를 돕고, 담당자의 반복 업무를 줄이기 위해 개발했습니다.",
@@ -430,6 +444,8 @@ let current=hashCategory();let timer;
 function notify(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
 function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div><div class="mini" aria-hidden="true"><i></i><i></i><i></i></div><button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span><span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
 function render(){
+const defaultSort=$('sort').querySelector('option[value="default"]');
+if(defaultSort) defaultSort.textContent=current==='platform'?'최신 등록순':'기본 정렬 (조회수순)';
 const isGuestbook=current==='guestbook';
 const isPress=current==='press';
 $('press').hidden=!isPress;
@@ -442,7 +458,10 @@ document.querySelectorAll('.nav a[href="#collection"],.nav a[href="#guestbook"],
 if(!isPress&&(link.hash==='#guestbook')===isGuestbook)link.setAttribute('aria-current','page');
 else link.removeAttribute('aria-current');
 });
-const q=$('search').value.trim().toLowerCase();let list=ITEMS.filter(it=>(current==='all'||current==='favorites'&&favorites.has(it.id)||it.type===current)&&[it.title,it.desc,it.repo,it.tag,...(it.episodes||[])].join(' ').toLowerCase().includes(q));if($('sort').value==='popular')list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
+const q=$('search').value.trim().toLowerCase();let list=ITEMS.filter(it=>(current==='all'||current==='favorites'&&favorites.has(it.id)||it.type===current)&&[it.title,it.desc,it.repo,it.tag,...(it.episodes||[])].join(' ').toLowerCase().includes(q));const sortMode=$('sort').value;
+const platformDefault=current==='platform' && (sortMode==='default' || sortMode==='');
+if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
+if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
 document.querySelectorAll('[data-type]').forEach(b=>{let t=b.dataset.type,n=counts[t];b.innerHTML=labels[t]+(t==='guestbook'?'':`<span class="num">${n}</span>`);b.classList.toggle('on',t===current);b.setAttribute('aria-pressed',String(t===current))})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(t){current=t.dataset.type;history.replaceState(null,'',current==='all'?'#collection':'#'+current);render()}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}if(e.target.id==='reset'){current='all';$('search').value='';render();$('search').focus()}});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
 document.addEventListener('click',event=>{
