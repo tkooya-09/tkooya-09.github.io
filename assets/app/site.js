@@ -12,6 +12,17 @@ const ITEMS = [
     "actionLabel": "공식 수상 소식 보기"
   },
   {
+    "id": "we-one",
+    "type": "platform",
+    "title": "화성시 위생업무플랫폼 · 위-원(WE-ONE)",
+    "desc": "화성특례시 만세구청 나현희 주무관의 대표 사례입니다. 위생 민원 안내와 신고 업무를 돕고, 담당자의 반복 업무를 줄이기 위해 개발했습니다.",
+    "mark": "WE-ONE",
+    "color": "blue",
+    "tag": "AI화성챌린지 공무원 부문 대상",
+    "url": "https://www.jachinews.kr/news/articleView.html?idxno=430",
+    "actionLabel": "플랫폼 소개 보기"
+  },
+  {
     "id": "life-video",
     "type": "video",
     "title": "인생 별거 없더라",
