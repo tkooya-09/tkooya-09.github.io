@@ -126,12 +126,12 @@ const ITEMS = [
     "id": "hwaseong-sia-company",
     "type": "game",
     "title": "SIA 드라이브",
-    "desc": "코리요와 동탄·병점 도로를 직접 달리거나 자동 탐방을 시작하세요. 조감 지도에서 산과 언덕을 둘러볼 수 있습니다.",
+    "desc": "동탄구·병점구에서 도로명주소를 입력하면 목적지까지 자동으로 운전합니다. 효행구·만세구는 다운로드판에 추가됐습니다.",
     "repo": "hwaseong-sia-company",
     "mark": "SIA DRIVE",
     "color": "teal",
     "tag": "화성 3D 드라이브 · 자동 탐방",
-    "url": "https://tkooya-09.github.io/hwaseong-sia-company/"
+    "url": "https://tkooya-09.github.io/hwaseong-sia-company/dongtan.html"
   },
   {
     "id": "tobacco",
