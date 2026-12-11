@@ -5,7 +5,35 @@
 <section class="visitor-summary" aria-label="방문 현황"><div class="visitor-numbers"><span>오늘 방문 <strong id="visit-today">—</strong></span><span>누적 방문 <strong id="visit-total">—</strong></span></div><p id="visit-summary-note">방문 현황을 불러오는 중입니다.</p></section>
 <section id="collection" aria-labelledby="collection-title"><div class="catalog-panel"><div class="catalog-head"><h2 id="collection-title">작품 모아보기</h2><p id="guest-intro" hidden>작품에 대한 생각을 편하게 남겨 주세요.</p><div class="inputs" id="catalog-inputs"><label class="sr" for="search">작품 검색</label><input id="search" class="search" type="search" placeholder="작품 검색"><label class="sr" for="sort">정렬 방식</label><select id="sort"><option value="popular">조회수순</option><option value="curated">기본순</option><option value="title">이름순</option><option value="linked">바로 열기순</option></select></div></div><div class="tabs" role="group" aria-label="작품 분류, 언론보도 및 방명록"><button class="tab" data-type="all" aria-pressed="false">전체</button><button class="tab on" data-type="platform" aria-pressed="true">플랫폼</button><button class="tab" data-type="webtoon" aria-pressed="false">웹툰</button><button class="tab" data-type="video" aria-pressed="false">영상</button><button class="tab" data-type="music" aria-pressed="false">음악</button><button class="tab" data-type="game" aria-pressed="false">게임</button><button class="tab" data-type="press" aria-pressed="false" aria-controls="press">언론보도</button><button class="tab" data-type="favorites" aria-pressed="false">즐겨찾기</button><button class="tab" data-type="guestbook" aria-pressed="false" aria-controls="guestbook">방명록</button><a class="tab" href="admin.html#activity" aria-label="비공개 업무기록">🔒 업무기록</a><a class="tab" href="admin.html#haida" aria-label="비공개 H-AIDA 정례회의">🔒 H-AIDA</a></div></div><div id="catalog-content"><p class="ranking-note">조회수는 작업실에서 작품을 열거나 음악을 재생한 횟수입니다. 같은 브라우저는 작품별 하루 한 번 집계합니다.</p><div id="results" class="catalog-status" role="status" aria-live="polite"></div><section id="song-player" hidden aria-label="음악 재생기"><strong id="song-title"></strong><audio id="audio" controls preload="none"></audio><details id="lyrics-panel"><summary>가사</summary><div id="song-lyrics"></div></details></section><div id="grid" class="grid"></div><noscript><p>작품 검색과 목록 표시를 위해 JavaScript를 켜주세요. <a href="https://github.com/tkooya-09?tab=repositories">GitHub에서 작품 저장소 보기</a></p></noscript><div class="collection-note"><span id="sync">확인된 공개 프로젝트를 모았습니다.</span> 웹툰은 네이버웹툰에서 바로 볼 수 있습니다. 챌린지 영상은 유튜브에서 볼 수 있습니다.</div></div>
 <section id="press" class="press-story" hidden aria-labelledby="collection-title">
-<div class="press-overview"><h3>최신 보도 한눈에 보기</h3><ul>
+<div class="press-story-intro"><p class="press-eyebrow">H-AIDA · 화성시 AI·DATA 얼라이언스</p>
+<h3>다섯 기관의 협약에서<br>시민의 위생 신고까지</h3>
+<p class="press-lead"><strong>2025.12.17 · 5자 업무협약</strong><br>화성특례시·화성시연구원·화성산업진흥원·수원대학교·협성대학교가 AI와 데이터를 활용해 지역 과제를 함께 풀기로 했습니다.</p>
+<p class="press-lead"><strong>2026.09.17 · AI화성 챌린지</strong><br>협약에 참여한 H-AIDA 다섯 기관이 챌린지를 공동 개최했습니다. 나현희 주무관은 위생 신고 검토와 문서 작성을 돕는 ‘위-원(WE-ONE)’으로 공무원 부문 대상을 받았습니다.</p>
+<p class="press-lead"><strong>2026.12 · 시민 서비스로</strong><br>위-원의 시민용 위생 신고 도우미를 활용한 화성시의 원스톱 민원행정 사례가 행정안전부 우수상을 받았습니다.</p></div>
+<div class="press-overview"><h3>나현희 주무관 관련 보도 · 24건</h3><details class="press-full-story"><summary>위-원 개발과 AI화성 챌린지 수상 · 12건</summary><div class="press-sources"><a data-press-source href="https://www.ggtimes.co.kr/news/articleView.html?idxno=399367" target="_blank" rel="noopener noreferrer"><span>경기타임스</span><strong>화성특례시, 코딩 모르던 민원 공무원이 AI로 만든 '위-원'… 내년 3월 실제 행정에 쓴다</strong></a>
+<a data-press-source href="https://www.newsro.kr/articles/1940714" target="_blank" rel="noopener noreferrer"><span>뉴스로</span><strong>“주무관이 만든 웹앱, 시청 공식시스템이 되다!”…위-원 내년 3월 정식도입 예정</strong></a>
+<a data-press-source href="https://www.dnews.co.kr/m_home/view_dnews.jsp?idxno=202611261752243630874" target="_blank" rel="noopener noreferrer"><span>대한경제</span><strong>나현희 주무관의 위-원 개발과 AI화성 챌린지 수상</strong></a>
+<a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2024078" target="_blank" rel="noopener noreferrer"><span>매일일보</span><strong>화성시, AI위생행정플랫폼 ‘위-원(WE-ONE)’ 내년 3월 운영 추진</strong></a>
+<a data-press-source href="https://www.msnews.co.kr/news/articleView.html?idxno=970487" target="_blank" rel="noopener noreferrer"><span>서울시정일보</span><strong>[행정이슈] 화성시.  “주무관이 만든 웹앱, 시청 공식시스템이 되다”…공무원이 직접 만든 △AI위생행정플랫폼 ‘위-원’ 내년 3월 정식도입 예정</strong></a>
+<a data-press-source href="https://www.segye.com/newsView/20261127500355" target="_blank" rel="noopener noreferrer"><span>세계일보</span><strong>화성시 공무원이 직접 만든 AI 앱, 행정 현장 혁신 이끈다</strong></a>
+<a data-press-source href="https://view.asiae.co.kr/article/2026112810150761127" target="_blank" rel="noopener noreferrer"><span>아시아경제</span><strong>“AI에 말로 시켰죠” 화성시 주무관이 만든 위생민원 앱, 시청 공식 시스템 됐다</strong></a>
+<a data-press-source href="https://www.asiatime.co.kr/article/20261126500297" target="_blank" rel="noopener noreferrer"><span>아시아타임즈</span><strong>화성시 공무원이 AI로 행정업무 개선… 위생행정 플랫폼 직접 개발</strong></a>
+<a data-press-source href="https://www.jachinews.kr/news/articleView.html?idxno=430" target="_blank" rel="noopener noreferrer"><span>지방자치혁신뉴스</span><strong>화성시 위생민원 주무관이 만든 AI '위-원', 2027년 3월 정식 운영 추진</strong></a>
+<a data-press-source href="https://www.tournews21.com/news/articleView.html?idxno=149480" target="_blank" rel="noopener noreferrer"><span>투어코리아</span><strong>[기획특집] 화성특례시, AI가 바꾸는 행정의 미래…현장 공무원이 만든 혁신 시스템 ‘위-원’ 시 플랫폼으로 정식 도입</strong></a>
+<a data-press-source href="https://gn.fnewstv.com/news/newsview.php?ncode=1065590708032461" target="_blank" rel="noopener noreferrer"><span>파이낸셜경제</span><strong>“주무관이 만든 웹앱, 시청 공식시스템이 되다!”…화성특례시 공무원이 직접 만든 ▲AI위생행정플랫폼 ‘위-원’(WE-ONE) 내년 3월 정식도입 예정</strong></a>
+<a data-press-source href="https://www.kpinews.kr/newsView/1065601014545886" target="_blank" rel="noopener noreferrer"><span>KPI뉴스</span><strong>구청 현장 여성 공무원 개발 AI플랫폼 '위-원'…화성시 위생행정 표준된다</strong></a></div></details><details class="press-full-story"><summary>위생 신고 도우미와 원스톱 민원 성과 · 12건</summary><div class="press-sources"><a data-press-source href="https://www.ggjapp.com/news/articleView.html?idxno=247216" target="_blank" rel="noopener noreferrer"><span>경기중앙신문</span><strong>화성특례시, 행안부 ‘원스톱 행정서비스 우수사례 공모’ 우수상... 특교세 1억 원 확보</strong></a>
+<a data-press-source href="https://www.ggtimes.co.kr/news/articleView.html?idxno=400162" target="_blank" rel="noopener noreferrer"><span>경기타임스</span><strong>화성특례시, 영업신고 창구 6곳→1곳…현장 공무원이 만든 AI로 행안부 '우수상'</strong></a>
+<a data-press-source href="https://gg.newdaily.co.kr/site/data/html/2026/12/10/2026121050129.amp.html" target="_blank" rel="noopener noreferrer"><span>뉴데일리</span><strong>화성시, AI로 민원 처리 60분→10분…창구 방문도 6곳→1곳</strong></a>
+<a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2029405" target="_blank" rel="noopener noreferrer"><span>매일일보</span><strong>화성특례시, '2026년 원스톱 행정서비스 우수사례 공모' 우수상</strong></a>
+<a data-press-source href="https://view.asiae.co.kr/article/2026121007160234813" target="_blank" rel="noopener noreferrer"><span>아시아경제</span><strong>6개 창구 1시간 걸리던 영업신고, 화성시 공무원이 만든 AI로 ‘1곳·10분’ 뚝딱</strong></a>
+<a data-press-source href="https://m.asiatime.co.kr/article/20261210500100" target="_blank" rel="noopener noreferrer"><span>아시아타임즈</span><strong>[10일 화성시] 행안부 ‘원스톱 행정서비스 우수사례 공모’ 우수상 수상</strong></a>
+<a data-press-source href="https://www.ekn.kr/web/view.php?key=20261210023151563" target="_blank" rel="noopener noreferrer"><span>에너지경제신문</span><strong>[패트롤] 수원시-화성시-경상원</strong></a>
+<a data-press-source href="https://www.enewstoday.co.kr/news/articleView.html?idxno=2502984" target="_blank" rel="noopener noreferrer"><span>이뉴스투데이</span><strong>화성시, AI 원스톱 민원행정 우수사례 선정···특별교부세 1억원 확보</strong></a>
+<a data-press-source href="https://www.etoday.co.kr/news/view/2659448" target="_blank" rel="noopener noreferrer"><span>이투데이</span><strong>AI 120시간 독학한 화성시 주무관…1시간 넘던 영업신고 10분으로</strong></a>
+<a data-press-source href="https://www.pointdaily.co.kr/news/articleView.html?idxno=329556" target="_blank" rel="noopener noreferrer"><span>포인트데일리</span><strong>화성특례시, AI로 민원행정 혁신... 60분 걸리던 업무 10분으로</strong></a>
+<a data-press-source href="https://www.hsj.co.kr/news/articleView.html?idxno=58027" target="_blank" rel="noopener noreferrer"><span>화성저널</span><strong>화성특례시, 행안부 ‘원스톱 행정서비스 우수사례 공모’ 우수상... 특교세 1억 원 확보</strong></a>
+<a data-press-source href="https://www.sbcnews.kr/news/articleView.html?idxno=36023" target="_blank" rel="noopener noreferrer"><span>SBC뉴스</span><strong>화성시 공무원이 만든 AI, 민원 창구 6곳을 1곳으로…행안부 우수상</strong></a></div></details></div>
+<div class="press-overview"><h3>주요 보도 최신순</h3><ul>
 <li><a data-press-source href="https://www.m-i.kr/news/articleView.html?idxno=2029405" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-10">2026.12.10</time><span class="outlet">매일일보</span><strong>화성특례시, ‘2026년 원스톱 행정서비스 우수사례 공모’ 우수상</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
 <li><a data-press-source href="https://weekly.hankooki.com/news/articleView.html?idxno=7197669" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-07">2026.12.07</time><span class="outlet">주간한국</span><strong>화성시의회, 스마트도시 투자에 현미경…내년 재정심사 실효성 따진다</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
 <li><a data-press-source href="https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1051&amp;q_bbscttSn=20261127090307769&amp;q_deptCode=55306620000" target="_blank" rel="noopener noreferrer"><time datetime="2026-11-27">2026.11.27</time><span class="outlet">화성특례시</span><strong>신환철 팀장의 ‘화성바통’, 공공 AI 대전환 챌린지 국무총리상</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -13,22 +41,17 @@
 <li><a data-press-source href="https://www.hsj.co.kr/news/articleView.html?idxno=55485" target="_blank" rel="noopener noreferrer"><time datetime="2026-09-21">2026.09.21</time><span class="outlet">화성저널</span><strong>시민·대학생·공무원과 함께하는 「2026년 AI화성 챌린지」 개최</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
 <li><a data-press-source href="https://www.etnews.com/20260817000011" target="_blank" rel="noopener noreferrer"><time datetime="2026-08-17">2026.08.17</time><span class="outlet">전자신문</span><strong>화성시, AI시민리더 20명 인증…지역 AI교육 본격화</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
 <li><a data-press-source href="https://www.yna.co.kr/view/AKR20260414063300061" target="_blank" rel="noopener noreferrer"><time datetime="2026-04-14">2026.04.14</time><span class="outlet">연합뉴스</span><strong>화성시, ‘AI랩’ 본원 개소…시민 대상 AI 교육 본격화</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li><a data-press-source href="https://www.pressian.com/pages/articles/2025121815494526576" target="_blank" rel="noopener noreferrer"><time datetime="2025-12-18">2025.12.18</time><span class="outlet">프레시안</span><strong>화성시와 지역 기관·대학, AI·데이터 협력 업무협약 체결</strong><span class="arrow" aria-hidden="true">↗</span></a></li>
 </ul></div>
-<details class="press-full-story"><summary>AI혁신학교부터 위-원까지 · 이야기 펼쳐보기</summary>
-<div class="press-story-intro">
-<p class="press-eyebrow">AI화성 · 언론으로 읽는 변화의 기록</p>
-<h3>배움이 도전이 되고,<br>도전이 시민의 변화로.</h3>
-<p class="press-lead">AI혁신학교에서 익힌 기술이 H-AIDA의 협력과 AI화성 챌린지를 만나 현장의 해결책으로 자랍니다. 나현희 주무관의 ‘위-원’ 사례를 따라, 교육이 행정서비스의 변화로 이어지는 과정을 읽어보세요.</p>
-<div class="press-keywords"><span>배우고</span><span>도전하고</span><span>해결하고</span></div>
-<p class="press-editor-note">공개 보도를 바탕으로 재구성한 이야기 · 2026.12.10 기준</p>
-</div>
+<details class="press-full-story"><summary>H-AIDA 5자 협약부터 위-원까지 · 이야기 펼쳐보기</summary>
 <ol class="press-timeline">
+<li class="press-chapter"><div class="press-chapter-marker"><span>01</span><p>협력의 시작</p></div><article class="press-story-card"><p class="press-kicker">2025.12.17 · H-AIDA 5자 MOU</p><h3>다섯 기관이 AI·데이터 협력의 첫발을 떼다</h3><p>화성특례시와 연구원·산업진흥원·두 대학은 ‘AI·데이터 기반 관·학·연 협력 생태계 조성’을 위한 업무협약을 체결했습니다. 행정 현장의 과제를 연구와 교육에 연결하는 협력이 이듬해 AI화성 챌린지 공동 개최로 이어졌습니다.</p><div class="press-sources"><a data-press-source href="https://www.pressian.com/pages/articles/2025121815494526576" target="_blank" rel="noopener noreferrer">프레시안 · 2025.12.18 협약 보도 ↗</a></div></article></li>
 <li class="press-chapter">
-<div class="press-chapter-marker"><span>01</span><p>배움의 시작</p></div>
+<div class="press-chapter-marker"><span>02</span><p>배움의 시작</p></div>
 <article class="press-story-card">
 <p class="press-kicker">AI혁신학교 · 2026년 4월–8월</p>
 <h3>AI를 배울 수 있는 공간이 열리다</h3>
-<p>변화의 출발점은 배움입니다. 화성시는 AI혁신센터 4층에 실습 중심의 ‘AI랩’ 본원을 마련하고 시민과 공직자의 AI 활용 역량을 키우기 시작했습니다.</p>
+<p>화성시는 AI혁신센터 4층에 실습 중심의 ‘AI랩’ 본원을 마련하고 시민과 공직자의 AI 활용 역량을 키우기 시작했습니다.</p>
 <p>배운 시민이 다른 시민을 가르치는 길도 열렸습니다. 8월에는 상반기 교육 수료생 37명 가운데 인증평가를 통과한 20명이 AI시민리더로 배출됐습니다.</p>
 <div class="press-fact"><strong>배운 사람이, 다음 배움의 주체로</strong><span>AI 실습 공간 → 시민리더 양성 → 지역 교육 연계</span></div>
 <div class="press-sources">
@@ -38,19 +61,19 @@
 </article>
 </li>
 <li class="press-chapter">
-<div class="press-chapter-marker"><span>02</span><p>함께하는 도전</p></div>
+<div class="press-chapter-marker"><span>03</span><p>함께하는 도전</p></div>
 <article class="press-story-card">
 <p class="press-kicker">H-AIDA × AI화성 챌린지 · 2026년 9월</p>
 <h3>서로 다른 현장의 아이디어가 한자리에 모이다</h3>
 <p>9월 17일, 시민·대학생·공무원이 AI로 만든 결과물을 함께 나누는 ‘AI화성 챌린지’가 열렸습니다. 시민·공무원 공모전, 대학생 AI·DATA 경진대회, AI챔피언 성과공유회가 하나의 무대에서 이어졌습니다.</p>
-<p>이 만남에는 H-AIDA의 협력이 있었습니다. 행정과 연구, 대학과 산업지원기관이 함께 참여해 지역의 문제를 발견하고 해결책을 나눌 기회를 만들었습니다.</p>
+<p>행사를 공동 주최·주관한 곳은 H-AIDA 다섯 기관입니다. 대학생은 화성시 도시데이터로 만든 솔루션을 발표하고, 시민과 공무원은 현장에서 직접 만든 AI 도구를 선보였습니다.</p><div class="press-sources"><a data-press-source href="https://www.asn24.com/news/articleView.html?idxno=566998" target="_blank" rel="noopener noreferrer">경인신문 · 다섯 기관 공동 추진 ↗</a><a data-press-source href="https://www.uhs.ac.kr/bbs/uhs/275/9595/artclView.do" target="_blank" rel="noopener noreferrer">협성대학교 · 챌린지 개최 및 대학생 경진대회 결과 ↗</a></div>
 <div class="press-alliance" aria-label="H-AIDA 공동 추진 5개 기관"><strong>H-AIDA · 화성시 AI·DATA 얼라이언스</strong><p>화성특례시 · 화성시연구원 · 화성산업진흥원 · 수원대학교 · 협성대학교</p></div>
 <p>대학생들은 도시데이터를 활용한 24개 과제 가운데 최종 선정된 8개 솔루션을 선보였습니다. 배움의 결과가 지역문제를 다루는 구체적인 도구로 모습을 드러낸 자리였습니다.</p>
 <div class="press-sources"><a data-press-source href="https://www.hsj.co.kr/news/articleView.html?idxno=55485" target="_blank" rel="noopener noreferrer"><span>화성저널 · 2026.09.21 보도 / 행사 09.17</span><strong>시민·대학생·공무원과 함께하는 「2026년 AI화성 챌린지」 개최</strong><small>기사 원문 읽기 ↗</small></a></div>
 </article>
 </li>
 <li class="press-chapter">
-<div class="press-chapter-marker"><span>03</span><p>현장에서 만든 답</p></div>
+<div class="press-chapter-marker"><span>04</span><p>현장에서 만든 답</p></div>
 <article class="press-story-card">
 <p class="press-kicker">나현희 주무관 · AI위생행정플랫폼 ‘위-원’</p>
 <h3>매일 다루던 민원 업무가 개발의 출발점이 되다</h3>
@@ -61,7 +84,7 @@
 </article>
 </li>
 <li class="press-chapter">
-<div class="press-chapter-marker"><span>04</span><p>시민이 체감한 변화</p></div>
+<div class="press-chapter-marker"><span>05</span><p>시민이 체감한 변화</p></div>
 <article class="press-story-card press-story-result">
 <p class="press-kicker">원스톱 민원행정 · 2026년 12월</p>
 <h3>여러 창구를 오가던 민원, 한곳으로 연결하다</h3>
@@ -76,7 +99,7 @@
 </article>
 </li>
 <li class="press-chapter">
-<div class="press-chapter-marker"><span>05</span><p>다음으로 이어질 변화</p></div>
+<div class="press-chapter-marker"><span>06</span><p>다음으로 이어질 변화</p></div>
 <article class="press-story-card">
 <p class="press-kicker">AI화성 솔루션 · 보도에 담긴 향후 계획</p>
 <h3>배움과 도전의 결과를, 지속되는 서비스로</h3>
