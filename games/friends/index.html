@@ -10,8 +10,16 @@ section,aside{border-radius:28px;overflow:hidden;box-shadow:0 7px 25px #44379410
 #win{top:16%;padding:13px}#win button{margin-top:6px}
 @media(max-width:900px),(max-height:540px){#actions button{padding:11px 9px;font-size:14px}#zoom{right:6px;top:7px;padding:9px 7px;font-size:12px}#top{font-size:14px}#top>*{padding:7px 9px}#hint{font-size:11px}#win{top:25%}}
 @media(max-width:365px){#top{justify-content:flex-start;padding-left:8px}#actions{gap:4px}#actions button{padding:10px 6px;font-size:13px}}
+#look{position:absolute;top:14px;left:12px;color:#574381;background:#fffef5ed;font-size:14px}
+#top>*{box-shadow:0 4px 16px #5636700c}#hint{color:#2b3763;text-shadow:0 0 5px #fffc}
+@media(min-width:960px){header,main{width:min(1540px,97%)}main{height:calc(100dvh - 80px)}aside{width:36%;max-width:514px}}
+@media(max-width:900px),(max-height:540px){#look{left:6px;top:7px;padding:9px 7px;font-size:12px}}
+@media(max-width:400px){#top{justify-content:center;gap:3px;padding:0}#top>*{padding:8px 6px;font-size:12px}}
+@media(max-width:330px){#zoom,#look{font-size:11px;padding:8px 4px}}
+@media(min-width:761px) and (orientation:portrait){main{height:calc(100dvh - 80px);flex-direction:column}aside{max-width:none;width:100%;height:36%}#grid{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:355px){#look,#zoom{font-size:11px}#actions{gap:3px}}
 </style><header><a href="/#game">‹ 시아작업실</a><h1>코리요와 별빛섬</h1><span id=record>🏅 0 / 76</span></header>
-<main><section><canvas></canvas><div id=top><b id=name>불러오는 중…</b><b id=count>★ 0 / 5</b></div><div id=hint>손으로 돌려 보세요</div><button id=zoom>+ 확대</button><div id=actions><button id=hello>인사</button><button id=rotate aria-label="회전">↻ 회전</button><button id=play>별 모으기 ▶</button><button id=jump>점프</button></div><div id=win hidden>🌟 별 다섯 개를 모았어요!<br><button id=again>다시 놀기</button> <button id=next>다음 친구</button></div></section>
+<main><section><canvas></canvas><div id=top><b id=name>불러오는 중…</b><b id=count>★ 0 / 5</b></div><div id=hint>손으로 돌려 보세요</div><button id=look>☀ 햇살</button><button id=zoom>+ 확대</button><div id=actions><button id=hello>인사</button><button id=rotate aria-label="회전">↻ 회전</button><button id=play>별 모으기 ▶</button><button id=jump>점프</button></div><div id=win hidden>🌟 별 다섯 개를 모았어요!<br><button id=again>다시 놀기</button> <button id=next>다음 친구</button></div></section>
 <aside><nav></nav><div id=grid></div></aside></main>
 <script type=module>
 const $=s=>document.querySelector(s);
@@ -22,7 +30,7 @@ const colors='ffd531 bceaff b788ee ffe0b7 ffd9bb f7c396 ffc326 fffaff ffd040 a87
 const W='#fff9eb',K='#392238',Y='#ffcb23',P='#ff79a6',R='#f43e46',G='#63c740',B='#42aeff',V='#9250d3',F='#ffdbb4',D='#654137',pi=Math.PI;
 const scene=new T.Scene,cam=new T.PerspectiveCamera(36,1,.05,120),canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(2,devicePixelRatio));scene.add(new T.HemisphereLight(0xfffaff,0xffe4e9,1.32));let light=new T.DirectionalLight(0xfff6ef,1.97);light.position.set(-4,8,5);scene.add(light);let rim=new T.DirectionalLight(0xbdeaff,2);rim.position.set(3,4,-6);scene.add(rim)
-const sphere=new T.SphereGeometry(1,24,16),cone=new T.ConeGeometry(1,2,24),cyl=new T.CylinderGeometry(1,1,2,32),ring=new T.TorusGeometry(1,.33,14,40),cube=new T.BoxGeometry(2,2,2,8,8,8);
+const sphere=new T.SphereGeometry(1,28,20),cone=new T.ConeGeometry(1,2,24),cyl=new T.CylinderGeometry(1,1,2,32),ring=new T.TorusGeometry(1,.33,14,40),cube=new T.BoxGeometry(2,2,2,8,8,8);
 let pos=cube.attributes.position;for(let i=0;i<pos.count;i++){let p=new T.Vector3().fromBufferAttribute(pos,i),q=p.clone().clampScalar(-.64,.64);p.sub(q).normalize().multiplyScalar(.36).add(q);pos.setXYZ(i,p.x,p.y,p.z)}cube.computeVertexNormals()
 const mats=new Map;
 let root;
@@ -212,9 +220,9 @@ function eye(s){
  }else{
  if(bad||is(21,28,44,46))o(W,0,0,0,.153,.17,.076)
  o('#291d35',0,0,.024,.124,.15,.072)
- o('#774338',0,-.036,.049,.102,.103,.052)
- o('#211629',0,.019,.062,.096,.101,.05)
- o('#ffffff',-.041,.064,.108,.043,.044,.019)
+ o('#985537',0,-.031,.05,.106,.109,.054)
+ const pupil=o('#20162d',0,.022,.065,.095,.101,.05);group.userData.pupil=pupil
+ o('#ffffff',-.041,.064,.112,.042,.044,.018);o('#d0f6ff',.021,.089,.106,.015,.015,.009)
  o('#fff5db',.052,-.055,.098,.018)
  if(bad&&i!==57)o(K,0,.124,.084,.179,.032,.031,s*.434)
  else if(is(1,3,4,11,12,39,48))for(let j=0;j<2;j++)o(K,s*(.102+j*.025),.101-j*.031,.038,.021,.049,.03,-s*.74)
@@ -224,7 +232,7 @@ function eye(s){
 if(i===57)eye(0);else pair(eye)
 if(i!==14)pair(s=>{
  let x=fx+s*(i===8?.203:i===13?.351:i===16?.427:.492),h=i===41?1.275:fy-(i===16?.099:.191)
- let blush=o('#ff869f',x,h,depth(x,h)-.009,.107,.067,.042);blush.rotation.y=s*.476
+ let blush=o('#ff8395',x,h,depth(x,h)-.009,.107,.067,.042);blush.rotation.y=s*.476
 })
 let h=fy-(i===41?.402:i===57?.325:i===16?.144:.215)
 if(is(1,39,35,40,37,59,62))h=is(1,39)?1.112:is(37,59)?1.018:.903
@@ -382,6 +390,90 @@ o('#28bedd',0,neckY-.054,0,.272,.086,.247)
 o('#1c91be',-.137,neckY-.169,.217,.07,.173,.041,-.345,cube)
 o(Y,0,neckY-.075,.253,.071)
 const catalog=names.map((n,i)=>{let m=i?model(i):hero,b=new T.Box3().setFromObject(m),size=b.getSize(new T.Vector3),k=2.35/Math.max(size.y,size.x*.86);m.position.set(-(b.max.x+b.min.x)/2,-b.min.y,0);let group=new T.Group;group.add(m);group.scale.setScalar(k);return group})
+// Satin, porcelain, brushed metal and glass have independent highlight profiles.
+const tones=[
+ ['햇살',0xffedce,0xbfe6ff,0xffe1e8,0x95d7ff,0xfff0c7,0xbcecff,0x88dbac],
+ ['노을',0xffc28f,0xffb77c,0xfcb2cc,0xb49bfa,0xffdd9e,0xffc6ab,0xd2aa94],
+ ['달빛',0xe0eaff,0x8ef9ff,0xe1c3ff,0x343488,0x8675c3,0x8aafe5,0x5575a2]
+]
+const evening={value:0};const palette=document.getElementById('look'),skyKey={value:new T.Color()},sunKey={value:new T.Color()},hazeKey={value:new T.Color()}
+let look=0
+function studioMat(mat,kind){
+ const satin=kind===1,glass=kind===2,metal=kind===3
+ mat.roughness=glass?.285:metal?.36:satin?.72:.48
+ mat.metalness=metal?.23:0
+ mat.customProgramCacheKey=()=> 'island'+kind
+ mat.onBeforeCompile=shader=>{
+ if(satin){
+ shader.vertexShader='varying vec3 yarn;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n yarn=position;')
+ shader.fragmentShader=`varying vec3 yarn;
+ float fibre(vec3 p){
+   vec3 i=floor(p),f=fract(p);
+   f=f*f*(3.-2.*f);
+   vec4 n=dot(i,vec3(1.,57.,113.))+vec4(0.,1.,57.,58.);
+   vec4 t=mix(fract(sin(n)*43758.55),fract(sin(n+113.)*43758.55),f.z);
+   return mix(mix(t.x,t.y,f.x),mix(t.z,t.w,f.x),f.y);
+ }\n`+shader.fragmentShader
+ shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+ #include <normal_fragment_maps>
+ vec3 grain=yarn*vec3(64.,35.,64.);
+ float coverage=1.-smoothstep(1.,3.5,length(fwidth(grain)));
+ float nap=fibre(grain)+.5*fibre(grain*1.97)-.75;
+ diffuseColor.rgb*=1.+coverage*nap*.13;
+ normal=normalize(normal+coverage*.22*vec3(dFdx(nap),dFdy(nap),0.));`)
+}
+shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+ vec3 N=normalize(normal);
+ float nv=clamp(dot(N,normalize(vViewPosition)),0.,1.);
+ float ed=pow(1.-nv,2.6);
+ vec3 reflection=reflect(-normalize(vViewPosition),N);
+ float softbox=pow(max(0.,dot(reflection,normalize(vec3(-.51,.71,.48)))),${glass?'64.':'15.'});
+ float bounceLight=pow(max(0.,dot(reflection,normalize(vec3(.61,.46,.54)))),24.);
+ vec3 sheen=vec3(1.,.924,.837)*softbox+vec3(.635,.859,1.)*bounceLight*.45;
+ outgoingLight+=sheen*${glass?'.27':metal?'.44':satin?'.047':'.154'};
+ outgoingLight+=ed*(vec3(.65,.83,1.)+diffuseColor.rgb*.42)*${glass?'.053':satin?'.186':'.132'}*(.48+.52*max(N.y,0.));
+ outgoingLight+=vec3(1.,.38,.26)*diffuseColor.rgb*max(-N.y,0.)*.12;
+ outgoingLight*=vec3(.975,.963,.988)+vec3(.038,.05,.028)*N.y;
+ #include <opaque_fragment>
+ `)
+ }
+ return mat
+}
+const variants=new Map(),detailSphere=new T.SphereGeometry(1,48,32)
+for(const [i,figure] of catalog.entries()){
+ figure.traverse(mesh=>{
+ if(!mesh.isMesh)return
+ const hex=mesh.material.color.getHexString(),part=mesh.parent.name||''
+ const lens=['291d35','774338','211629','ffffff','fff5db','ffefb7'].includes(hex)||/eye|iris|sparkle|pupil/i.test(part)
+ const kind=lens?2:hex==='ffcb23'||hex==='ffa316'||hex==='928baf'?3:(i>=26&&i<=46||[3,4,5,11,51,52,57,58,59,69,70].includes(i))?1:0
+ const id=mesh.material.uuid+'-'+kind
+ if(!variants.has(id))variants.set(id,studioMat(mesh.material.clone(),kind))
+ mesh.material=variants.get(id)
+ if(mesh.geometry===sphere&&mesh.scale.x>=.53)mesh.geometry=detailSphere
+ })
+}
+light.position.set(-3.6,5.4,4.5);light.intensity=1.92;rim.position.set(3.1,3.7,-4);rim.intensity=2.76
+fill.intensity=.48
+const ambient=scene.children.find(x=>x.isHemisphereLight)
+ambient.intensity=1.36
+function chooseLook(id){
+ look=id;evening.value=id===2?1:0
+ const [title,key,edge,ground,sky,sun,fog,base]=tones[id]
+ light.color.setHex(key);rim.color.setHex(edge);ambient.groundColor.setHex(ground)
+ ambient.color.setHex([0xf3f7ff,0xffe6fb,0xccdaff][id])
+ rim.intensity=[2.46,2.9,3.26][id];fill.color.setHex([0xffe0cf,0xffc5ba,0xc5d3ff][id])
+ skyKey.value.setHex(sky);sunKey.value.setHex(sun);hazeKey.value.setHex(fog)
+ if(scene.fog)scene.fog.color.setHex(fog)
+ $('#hint').style.color=id===2?'#fff':'#28355a';$('#hint').style.textShadow=id===2?'0 1px 4px #201350':'0 1px 4px #ffffff';
+ palette.textContent=['☀ ','◒ ','☾ '][id]+title
+ palette.setAttribute('aria-label',title+' 조명, 누르면 '+tones[(id+1)%3][0]+' 조명으로 변경')
+ try{localStorage.siaFilmLook=id}catch{}
+}
+palette.onclick=()=>chooseLook((look+1)%3)
+let prior=0;try{prior=Number(localStorage.siaFilmLook)}catch{}
+chooseLook(tones[prior]?prior:0)
+
+
 let selected=0,actor,mode=false,won=false,spin=false,drag=null,jump=0,score=0,done=new Set,stars=[],target=new T.Vector3,keys=new Set,world=new T.Group,stage=new T.Group,tab=0;
 try{done=new Set(JSON.parse(localStorage.siaIslandMedals||'[]'));selected=Number(localStorage.siaIslandFriend)||0;if(!catalog[selected])selected=0}catch{}
 // One shared atlas keeps thumbnail readbacks and encoding off the per-character path.
@@ -399,7 +491,7 @@ for(let i=0;i<catalog.length;i++){
 const atlas=canvas.toDataURL('image/webp',.92)
 $('aside').style.setProperty('--faces','url('+atlas+')')
 renderer.setScissorTest(false);renderer.setSize(128,128,false)
-renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))
 scene.add(world,stage);root=world
 o('#72dbad',0,-.54,0,6,.5,6,0,cyl);o('#a0e67b',0,-.16,0,5.88,.15,5.88,0,cyl)
 round(22,(a,b,j)=>{let x=a*5.42,z=b*5.42;if(b<.48&&j%2){o(D,x,.49,z,.14,.65,.14);o(j%3?'#36bd8a':'#8ada49',x,1.16,z,.56,.86,.56);o('#abec5a',x-.09,1.63,z,.37,.53,.37)}else{o('#65c967',x,.15,z,.52,.21,.38);round(5,(a,b)=>o([P,W,Y][j%3],x+a*.108,.371+b*.093,z,.08));o(Y,x,.371,z+.049,.08)}})
@@ -407,7 +499,117 @@ for(let j=0;j<75;j++){let a=j*2.4,r=1.6+(j%19)*.19;o(j%3?'#c0ef88':'#80d972',r*M
 root=stage;const paper=document.createElement('canvas');paper.width=paper.height=128;let pen=paper.getContext('2d'),grad=pen.createRadialGradient(64,64,2,64,64,64);grad.addColorStop(0,'#87412577');grad.addColorStop(.55,'#87412540');grad.addColorStop(1,'#87412500');pen.fillStyle=grad;pen.fillRect(0,0,128,128);const shadow=new T.Mesh(new T.PlaneGeometry(2.39,1.62),new T.MeshBasicMaterial({map:new T.CanvasTexture(paper),transparent:true,depthWrite:false}));shadow.rotation.x=-pi/2;shadow.position.y=.379;stage.add(shadow);
 round(18,(a,b,j)=>o(j%2?W:Y,a*1.486,.379,b*1.486,.048,.014,.048));o('#50b9be',0,.1,0,1.71,.13,1.71,0,cyl);o(W,0,.24,0,1.74,.082,1.74,0,cyl);o('#fff0af',0,.34,0,1.63,.034,1.63,0,cyl)
 for(let j=-3;j<=3;j++){if(!j)continue;let x=j*4.11,y=3.32+Math.cos(j*3);for(let k=-1;k<=1;k++)o(W,x+k*.79,y,-9,.96,.71-.29*Math.abs(k),.76)}
-scene.background=null;scene.fog=null
+// Atmospheric backdrop and layered hills stay outside the playable path.
+const landscape=new T.Group;stage.add(landscape);root=landscape
+const skyMesh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+ uniforms:{night:evening,sky:{value:skyKey.value},sun:{value:sunKey.value},mist:{value:hazeKey.value}},depthWrite:false,depthTest:false,
+ vertexShader:`varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,1.,1.);}`,
+ fragmentShader:`varying vec2 coord;uniform vec3 sky,sun,mist;uniform float night;
+ void main(){float d=length((coord-vec2(.22,.72))*vec2(1.,1.1));
+ vec3 bg=mix(mist,sky,smoothstep(.22,1.,coord.y));
+ bg=mix(bg,sun,.53*exp(-d*5.2)+.4*exp(-d*39.));
+ if(night>.5){
+ vec2 cell=coord*vec2(15.,16.),cellId=floor(cell);
+ vec2 centre=fract(sin(vec2(dot(cellId,vec2(63.1,25.9)),dot(cellId,vec2(31.1,12.3))))*14754.5);
+ vec2 pos=(fract(cell)-.23-.54*centre);
+ float lum=1.-smoothstep(.0,.044,length(pos));
+ bg+=vec3(.91,.88,.62)*lum*smoothstep(.46,.82,coord.y)*centre.x;
+ }
+ gl_FragColor=vec4(bg,1.);
+ #include <colorspace_fragment>
+ }`
+}))
+skyMesh.frustumCulled=false;skyMesh.renderOrder=-100;scene.add(skyMesh)
+scene.fog=new T.Fog(hazeKey.value,8.6,22)
+for(let j=-4;j<=4;j++){
+ let x=j*3.12
+ o(j%2?'#82b9c2':'#91b5da',x,-1.52,-10,4,2.99+.98*Math.abs(Math.sin(j*2.12)),2.28)
+ o(j%2?'#7dd3a5':'#72d3bb',x+1.31,-.98,-7.1,3.52,2.02+.85*Math.cos(j*3.21),1.63)
+}
+for(let j=0;j<34;j++){
+ let s=j%2?1:-1,x=s*(1.1+((j*37)%19)*.25),z=-2.92-((j*13)%7)*.35,r=.11+.08*Math.sin(j*7)
+ o(j%3?'#49b798':'#94cf51',x,.18,z,.43,.21+r,.38)
+ o([W,'#fff180','#ff9bc2','#e3b6ff'][j%4],x,.37+r,z,r*.75,r*.77,r*.69)
+}
+const pollen=new T.Group;landscape.add(pollen)
+const moteGeo=new T.SphereGeometry(1,8,6),glow=new T.MeshBasicMaterial({color:0xfff9ba,transparent:true,opacity:.81,depthWrite:false})
+for(let j=0;j<40;j++){const m=new T.Mesh(moteGeo,glow);pollen.add(m);m.position.set((j%2?1:-1)*(.93+(j*7%23)*.115),.47+(j*11%29)*.12,-.72-(j*19%11)*.34)}
+function drift(t){
+ for(let j=0;j<pollen.children.length;j++){
+ const p=pollen.children[j],s=t*.0009+j*5.2
+ p.position.y=.53+(j*11%29)*.12+.12*Math.sin(s)
+ p.scale.setScalar(.005+.022*Math.pow(.5+.5*Math.cos(s+j),2))
+ }
+}
+root=stage
+// Contact shadows and a shallow focus pass use the scene depth from the same frame.
+let film=renderer.capabilities.isWebGL2,renderLimit=1480000,frameStart=0,lateFrames=0
+// Limit the shadow frustum to the small turntable so eyelashes and feet stay crisp.
+renderer.shadowMap.type=T.PCFSoftShadowMap
+light.castShadow=true
+Object.assign(light.shadow.camera,{left:-2.15,right:2.15,bottom:-1.5,top:3.36,near:1,far:14})
+light.shadow.camera.updateProjectionMatrix()
+light.shadow.mapSize.set(1024,1024)
+light.shadow.normalBias=.009;light.shadow.bias=-.00025
+for(const item of catalog)item.traverse(part=>{if(part.isMesh){part.castShadow=true;part.receiveShadow=part.parent.name!=="Star head"}})
+stage.traverse(m=>{if(m.isMesh&&m.position.y<.4&&m.material.isMeshStandardMaterial)m.receiveShadow=true})
+const frameBuffer=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),samples:film?Math.min(4,renderer.capabilities.maxSamples):0})
+const finalScene=new T.Scene,ortho=new T.OrthographicCamera(-1,1,1,-1,0,2)
+const post=new T.ShaderMaterial({
+ uniforms:{source:{value:frameBuffer.texture},distanceMap:{value:frameBuffer.depthTexture},focus:{value:7.},stepSize:{value:new T.Vector2()},aperture:{value:1.}},
+ depthTest:false,depthWrite:false,
+ vertexShader:`varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`varying vec2 coord;uniform sampler2D source,distanceMap; uniform vec2 stepSize;uniform float focus,aperture;
+ float zAt(vec2 at){float d=texture2D(distanceMap,at).x;return 6./(120.-119.95*d);}
+ void main(){
+ float d=zAt(coord);vec3 col=texture2D(source,coord).rgb;
+ float radius=smoothstep(1.45,5.0,d-focus)*.009*aperture;
+ vec2 v=vec2(.867,.498);mat2 twist=mat2(-.737,.676,-.676,-.737);
+ if(radius>.00005){
+  vec3 sum=col;float weight=1.;
+  for(int j=1;j<=14;j++){
+   v=twist*v;vec2 at=coord+v*stepSize*radius*sqrt(float(j)/14.);
+   float w=smoothstep(.82,1.66,zAt(at)-focus);
+   sum+=texture2D(source,at).rgb*w;weight+=w;
+  }col=sum/weight;
+ }else if(abs(d-focus)<2.1){
+  float occ=0.;
+  for(int j=1;j<=9;j++){
+   v=twist*v;float u=float(j)/9.;vec2 off=v*stepSize*(.0017+.021*u*u)*aperture;
+   float left=d-zAt(coord-off),right=d-zAt(coord+off);
+   float k=.005+u*u*.024;
+   float valley=smoothstep(k,k*4.,left+right);
+   occ+=valley*(1.-smoothstep(.09,.37,max(abs(left),abs(right))));
+  }
+  col*=1.-vec3(.43,.51,.58)*occ/9.;
+ }
+ float vignette=dot(coord-.5,coord-.5);
+ col*=1.025-.29*vignette;
+ col=mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,1.044);
+ gl_FragColor=vec4(max(vec3(0.),col),1.);
+ #include <colorspace_fragment>
+ }`
+})
+finalScene.add(new T.Mesh(new T.PlaneGeometry(2,2),post))
+function draw(t){
+ if(mode||!film){renderer.shadowMap.enabled=false;renderer.render(scene,cam);return}
+ renderer.shadowMap.enabled=true
+ drift(t)
+ const w=canvas.width,h=canvas.height
+ if(!w||!h)return
+ if(frameStart&&t-frameStart>54&&t-frameStart<300)lateFrames++
+ else lateFrames=Math.max(0,lateFrames-1)
+ frameStart=t
+ if(lateFrames>15){renderLimit=Math.max(520000,renderLimit*.72);lateFrames=0}
+ const factor=Math.min(1,Math.sqrt(renderLimit/(w*h)))
+ frameBuffer.setSize(Math.max(1,Math.round(w*factor)),Math.max(1,Math.round(h*factor)))
+ post.uniforms.focus.value=Math.hypot(cam.position.z,cam.position.y-1.57)
+ post.uniforms.stepSize.value.set(h/w,1)
+ post.uniforms.aperture.value=cam.zoom
+ renderer.setRenderTarget(frameBuffer);renderer.render(scene,cam);renderer.setRenderTarget(null);renderer.render(finalScene,ortho)
+}
+
+
 let shape=new T.Shape;for(let j=0;j<10;j++){let r=j%2?.22:.397,a=j*pi/5;shape[j?'lineTo':'moveTo'](Math.sin(a)*r,Math.cos(a)*r)}shape.closePath()
 let starGeo=new T.ExtrudeGeometry(shape,{depth:.12,bevelThickness:.048,bevelSize:.046,bevelSegments:3});root=world;
 round(5,(a,b,j)=>{let m=o('#ffbd12',a*3.5,.65,b*3.5,1,1,1,0,starGeo,-.53);stars.push(m)})
@@ -419,8 +621,8 @@ function list(t){tab=t;$('#grid').replaceChildren();$('nav').replaceChildren();[
 for(let i=ranges[t][0];i<ranges[t][1];i++){let b=document.createElement('button');b.innerHTML='<span class="avatar" style="background-position:'+((i%N)*12.5)+'% '+(Math.floor(i/N)*12.5)+'%"></span>'+(done.has(i)?'★ ':'')+names[i];b.dataset.id=i;b.className=i===selected?'active':'';b.onclick=()=>select(i);$('#grid').append(b)}}
 function select(i){if(actor){actor.children[0].rotation.set(0,0,0);scene.remove(actor)};selected=i;actor=catalog[i];scene.add(actor);actor.rotation.set(0,.15,0);$('#name').textContent=names[i];try{localStorage.siaIslandFriend=i}catch{}for(let b of $('#grid').children)b.classList.toggle('active',+b.dataset.id===i);reset(false)}
 function reset(play){
- greeting=-1e5;burstAt=-1e5;zoomed=false;$('#zoom').textContent='+ 확대';$('#zoom').hidden=play;$('#hello').hidden=play;
- actor.children[0].rotation.set(0,0,0);mode=play;stage.visible=!play;shade.visible=play;spin=false;won=false;score=0;jump=0;target.set(0,0,0);actor.position.set(0,play?0:.375,0);actor.rotation.y=.1;stars.forEach(s=>s.visible=play);$('#record').textContent='🏅 '+done.size+' / 76';$('#win').hidden=true;$('#play').textContent=play?'캐릭터 보기':'별 모으기 ▶';$('#rotate').textContent=play?'다시 시작':'↻ 회전';$('#rotate').setAttribute('aria-label',play?'다시 시작':'회전');$('#hint').textContent=play?'별을 누르거나 방향키로 움직여요':guide;$('#count').textContent=play?'★ 0 / 5':done.has(selected)?'🏅 성공':'No. '+String(selected+1).padStart(2,'0');resize()}
+ greeting=-1e5;burstAt=-1e5;zoomed=false;$("#look").hidden=play;$('#zoom').textContent='+ 확대';$('#zoom').hidden=play;$('#hello').hidden=play;
+ actor.children[0].rotation.set(0,0,0);mode=play;scene.fog.near=play?75:8.6;scene.fog.far=play?110:22;stage.visible=!play;shade.visible=play;spin=false;won=false;score=0;jump=0;target.set(0,0,0);actor.position.set(0,play?0:.375,0);actor.rotation.y=.1;stars.forEach(s=>s.visible=play);$('#record').textContent='🏅 '+done.size+' / 76';$('#win').hidden=true;$('#play').textContent=play?'캐릭터 보기':'별 모으기 ▶';$('#rotate').textContent=play?'다시 시작':'↻ 회전';$('#rotate').setAttribute('aria-label',play?'다시 시작':'회전');$('#hint').textContent=play?'별을 누르거나 방향키로 움직여요':guide;$('#count').textContent=play?'★ 0 / 5':done.has(selected)?'🏅 성공':'No. '+String(selected+1).padStart(2,'0');resize()}
 $('#play').onclick=()=>reset(!mode);$('#rotate').onclick=()=>mode?reset(true):spin=!spin;$('#jump').onclick=()=>jump=performance.now();$('#again').onclick=()=>reset(true);$('#next').onclick=()=>{let i=(selected+1)%76;if(i>=ranges[tab][1]||i<ranges[tab][0])list(0);select(i);$('#grid .active').scrollIntoView({block:'nearest'})}
 const ray=new T.Raycaster,plane=new T.Plane(new T.Vector3(0,1,0),0)
 function aim(e){let r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),cam);ray.ray.intersectPlane(plane,target);for(let s of stars)if(s.visible&&Math.hypot(s.position.x-target.x,s.position.z-target.z)<1.9){target.set(s.position.x,0,s.position.z);break}target.clampLength(0,4.84)}
@@ -492,7 +694,11 @@ function animateActor(t,moving){
  shoulders.forEach((mesh,j)=>{mesh.rotation.x=(j?-1:1)*run*.61;mesh.rotation.z=(j?1:-1)*(.056*idle+hop*1.08)})
  }else{
  const rig=model.userData.rig
- for(const [g,k] of rig.blink)g.scale.y=k*eyes
+ for(const [g,k] of rig.blink){
+ g.scale.y=k*eyes
+ const iris=g.userData.pupil
+ if(iris){iris.position.x=.014*Math.sin(.0019*t+selected)*Math.pow(.5+.5*Math.sin(.0027*t),2);iris.position.y=.022+hop*.008+.005*Math.cos(.00134*t)}
+ }
  for(const {mesh,side,y,depth,x} of rig.walk){mesh.position.y=y+.095*Math.max(0,run*side);mesh.position.z=depth+.153*side*run;mesh.rotation.x=x-.24*side*run}
  for(const {mesh,side,x,y,z,depth} of rig.arms){mesh.position.y=y;mesh.position.z=depth;mesh.rotation.x=x-.56*side*run;mesh.rotation.z=z+side*(idle*.072+hop*.996)}
  for(const {mesh,side,depth} of rig.flap){mesh.position.z=depth+.024*Math.sin(a*.75);mesh.rotation.y=side*.34*Math.cos(a*.75)}
@@ -510,8 +716,8 @@ let dx=target.x-p.x,dz=target.z-p.z,l=Math.hypot(dx,dz);if(l>.015){moving=true;l
 shade.position.set(p.x,.014,p.z);stars.forEach((s,j)=>{s.position.y=.66+.11*Math.sin(t*.005+j);s.rotation.y=.37*Math.sin(t*.004+j);if(s.visible&&Math.hypot(p.x-s.position.x,p.z-s.position.z)<.86){s.visible=false;pop(t);$('#count').textContent='★ '+(++score)+' / 5';jump=t;if(score===5){won=true;done.add(selected);try{localStorage.siaIslandMedals=JSON.stringify([...done])}catch{}$('#win').hidden=false;$('#record').textContent='🏅 '+done.size+' / 76';$('#hint').textContent='성공!';actor.rotation.y=0;let btn=$('#grid .active');if(btn)btn.lastChild.textContent='★ '+names[selected]}}})}
 if(spin)actor.rotation.y+=dt*1.5;animateActor(t,moving);perform(t);
 const rise=Math.max(0,actor.position.y-(mode?0:.375))
-shadow.material.opacity=Math.max(.24,1-.83*rise)
+shadow.material.opacity=Math.max(.24,1.25-1.02*rise)
 shadow.scale.setScalar(1+.19*rise)
-renderer.render(scene,cam);requestAnimationFrame(frame)}requestAnimationFrame(frame)
+draw(t);requestAnimationFrame(frame)}requestAnimationFrame(frame)
 }catch(e){console.error(e);$('#name').textContent='불러오기 실패';$('#hint').textContent='새로고침 후 다시 시도해 주세요';$('#play').textContent='새로고침';$('#play').onclick=()=>location.reload()}
 </script></html>
