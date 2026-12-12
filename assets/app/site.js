@@ -104,12 +104,12 @@ const ITEMS = [
     "id": "sia-park",
     "type": "game",
     "title": "시아의 어린이 놀이동산",
-    "desc": "작은 3D 동산을 돌려 보세요. 공룡알 키우기부터 피아노, 퍼즐, 코리요 그림놀이까지 26가지 놀이가 기다려요.",
+    "desc": "작은 3D 동산을 돌려 보세요. 별빛 코스터, 회전목마부터 공룡알 키우기, 로봇 코딩까지 36가지 놀이가 기다려요.",
     "repo": "hs_tacoo",
     "mark": "SIA PARK",
     "color": "orange",
     "tag": "어린이 · 3D",
-    "url": "https://tkooya-09.github.io/hs_tacoo/park.html"
+    "url": "https://tkooya-09.github.io/hs_tacoo/park.html?v=36"
   },
   {
     "id": "explore",
