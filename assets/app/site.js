@@ -101,6 +101,16 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/personal-work-platform/"
   },
   {
+    "id": "sia-friends",
+    "type": "game",
+    "title": "코리요와 별빛섬",
+    "desc": "코리요와 상상 친구, 동물, 꼬마 악당까지 76명 중 한 명을 골라요. 섬을 달리며 별 다섯 개를 모아 보세요!",
+    "mark": "STAR ISLAND",
+    "color": "blue",
+    "tag": "3D 캐릭터 · 별 모으기",
+    "url": "https://tkooya-09.github.io/games/friends/"
+  },
+  {
     "id": "sia-park",
     "type": "game",
     "title": "시아의 어린이 놀이동산",
@@ -494,7 +504,7 @@ else link.removeAttribute('aria-current');
 const q=$('search').value.trim().toLowerCase();let list=ITEMS.filter(it=>(current==='all'||current==='favorites'&&favorites.has(it.id)||it.type===current)&&[it.title,it.desc,it.repo,it.tag,...(it.episodes||[])].join(' ').toLowerCase().includes(q));const sortMode=$('sort').value;
 const platformDefault=current==='platform' && (sortMode==='default' || sortMode==='');
 if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
-if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if(current==='game' && (sortMode==='default'||!sortMode)) list.sort((a,b)=>Number(b.id==='sia-park')*2-Number(a.id==='sia-park')*2+Number(b.id==='hwaseong-sia-company')-Number(a.id==='hwaseong-sia-company'));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
+if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if(current==='game' && (sortMode==='default'||!sortMode)) list.sort((a,b)=>3*(Number(b.id==='sia-friends')-Number(a.id==='sia-friends'))+Number(b.id==='sia-park')*2-Number(a.id==='sia-park')*2+Number(b.id==='hwaseong-sia-company')-Number(a.id==='hwaseong-sia-company'));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
 document.querySelectorAll('[data-type]').forEach(b=>{let t=b.dataset.type,n=counts[t];b.innerHTML=labels[t]+(t==='guestbook'?'':`<span class="num">${n}</span>`);b.classList.toggle('on',t===current);b.setAttribute('aria-pressed',String(t===current))})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(t){current=t.dataset.type;history.replaceState(null,'',current==='all'?'#collection':'#'+current);render()}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}if(e.target.id==='reset'){current='all';$('search').value='';render();$('search').focus()}});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
 document.addEventListener('click',event=>{
