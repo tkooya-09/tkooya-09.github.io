@@ -114,12 +114,12 @@ const ITEMS = [
     "id": "sia-park",
     "type": "game",
     "title": "시아의 어린이 놀이동산",
-    "desc": "작은 3D 동산을 돌려 보세요. 별빛 코스터, 회전목마부터 공룡알 키우기, 로봇 코딩까지 36가지 놀이가 기다려요.",
+    "desc": "공룡 한글놀이와 숫자놀이, 회전목마, 로봇 코딩까지 36가지 놀이를 즐겨요.",
     "repo": "hs_tacoo",
     "mark": "SIA PARK",
     "color": "orange",
     "tag": "어린이 · 3D",
-    "url": "https://tkooya-09.github.io/hs_tacoo/park.html?v=36"
+    "url": "https://tkooya-09.github.io/hs_tacoo/park.html?v=house3"
   },
   {
     "id": "explore",
@@ -197,28 +197,6 @@ const ITEMS = [
     "color": "teal",
     "tag": "공공데이터",
     "url": "https://tkooya-09.github.io/public-data_hs/"
-  },
-  {
-    "id": "dino-hangul",
-    "type": "game",
-    "title": "공룡 한글놀이",
-    "desc": "낱말 만들기, 초성 퀴즈, 짝꿍 찾기 등 9가지 놀이로 한글을 익혀요.",
-    "repo": "hs_tacoo",
-    "mark": "PLAY",
-    "color": "orange",
-    "tag": "한글 · 게임",
-    "url": "https://tkooya-09.github.io/hs_tacoo/?v=park1#hangul"
-  },
-  {
-    "id": "dino-numbers",
-    "type": "game",
-    "title": "공룡 숫자놀이",
-    "desc": "공룡과 함께 그림을 세고 빈칸을 채워요. 5·10·20까지 더하기와 빼기도 해 봐요.",
-    "repo": "hs_tacoo",
-    "mark": "PLAY",
-    "color": "orange",
-    "tag": "숫자 · 게임",
-    "url": "https://tkooya-09.github.io/hs_tacoo/?v=park1#numbers"
   },
   {
     "id": "color",
