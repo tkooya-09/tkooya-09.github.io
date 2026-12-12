@@ -147,12 +147,12 @@ const ITEMS = [
     "id": "hwaseong-sia-company",
     "type": "game",
     "title": "SIA 드라이브",
-    "desc": "동탄구·병점구에서 도로명주소를 입력하면 목적지까지 자동으로 운전합니다. 효행구·만세구는 다운로드판에 추가됐습니다.",
+    "desc": "화성시 4개 구의 40개 코스에서 경주하거나, 출발지를 골라 자유롭게 여행하세요.",
     "repo": "hwaseong-sia-company",
     "mark": "SIA DRIVE",
     "color": "teal",
-    "tag": "화성 3D 드라이브 · 자동 탐방",
-    "url": "https://tkooya-09.github.io/hwaseong-sia-company/dongtan.html"
+    "tag": "자동차 경주 · 여행과 탐험",
+    "url": "https://tkooya-09.github.io/hwaseong-sia-company/"
   },
   {
     "id": "tobacco",
