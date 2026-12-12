@@ -178,6 +178,17 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/public-data_hs/"
   },
   {
+    "id": "dino-hangul",
+    "type": "game",
+    "title": "공룡 한글놀이",
+    "desc": "그림을 보고 낱말을 찾고 첫 글자와 끝 글자를 익혀요. 글자 카드를 차례로 눌러 낱말도 만들어요.",
+    "repo": "hs_tacoo",
+    "mark": "PLAY",
+    "color": "orange",
+    "tag": "한글 · 게임",
+    "url": "https://tkooya-09.github.io/hs_tacoo/?v=hangul1#hangul"
+  },
+  {
     "id": "dino-numbers",
     "type": "game",
     "title": "공룡 숫자놀이",
@@ -186,7 +197,7 @@ const ITEMS = [
     "mark": "PLAY",
     "color": "orange",
     "tag": "숫자 · 게임",
-    "url": "https://tkooya-09.github.io/hs_tacoo/?v=7c4e245#numbers"
+    "url": "https://tkooya-09.github.io/hs_tacoo/?v=hangul1#numbers"
   },
   {
     "id": "color",
@@ -197,7 +208,7 @@ const ITEMS = [
     "mark": "PLAY",
     "color": "orange",
     "tag": "놀이 · 게임",
-    "url": "https://tkooya-09.github.io/hs_tacoo/"
+    "url": "https://tkooya-09.github.io/hs_tacoo/?v=hangul1"
   },
   {
     "id": "data-gs",
