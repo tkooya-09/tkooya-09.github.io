@@ -178,6 +178,17 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/public-data_hs/"
   },
   {
+    "id": "dino-numbers",
+    "type": "game",
+    "title": "공룡 숫자놀이",
+    "desc": "공룡과 함께 그림을 세고 빈칸을 채워요. 5·10·20까지 더하기와 빼기도 해 봐요.",
+    "repo": "hs_tacoo",
+    "mark": "PLAY",
+    "color": "orange",
+    "tag": "숫자 · 게임",
+    "url": "https://tkooya-09.github.io/hs_tacoo/?v=7c4e245#numbers"
+  },
+  {
     "id": "color",
     "type": "game",
     "title": "코리요와 화성 색칠나라",
