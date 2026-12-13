@@ -38,6 +38,27 @@ function leaves(p,n,r,h,w){ring(n,(a,j)=>blade(p,a,r,w,h*(.63+.37*sin(j*3.6)),gr
 function bloom(p,n,r,w,c,h,center=gold,sz=.12,offset=0){ring(n,(a,j)=>blade(p,a+offset,r,w,h+(j%2)*.02,Array.isArray(c)?c[j%c.length]:c,h*.24+.032,.53));if(center)orb(p,center,sz,sz*.72,sz)}
 const ink=0x28243c,snow=0xfffbef,pink=0xff929a,orange=0xff8e20,leaf=0x68bb42,teal=0x248f81,brown=0x844425
 const pair=f=>{f(-1);f(1)}
+// Small accents use a separate mesh resolution so the mobile park stays light.
+const accentGeo=new T.SphereGeometry(1,10,7)
+function gem(c,x,y,z,w,h=w,d=w,rz=0,rx=0,ry=0){
+ let m=add(accentGeo,c,V(x,y,z),w,h,d);m.rotation.set(rx,ry,rz,'YXZ');return m
+}
+function pearl(x,y,z,r,iris=0x713f2c){
+ let side=Math.sign(x)
+ gem(0x241d30,x,y,z,r*1.12,r*1.26,r*.75)
+ gem(iris,x,y-r*.14,z+r*.27,r*.99,r*1.035,r*.641)
+ gem(0x181525,x,y+.11*r,z+.49*r,r*.822,r*.94,r*.508)
+ gem(0xffffff,x-.26*r,y+.492*r,z+.93*r,r*.308)
+ gem(0xfff6db,x+.39*r,y-.407*r,z+.853*r,r*.136)
+}
+function brooch(x,y,z,col,r){
+ ring(5,(a,j)=>gem(col,x+r*.58*sin(a),y+r*.58*cos(a),z,r*.356,r*.46,r*.198,-a))
+ gem(gold,x,y,z+.015,.36*r,.36*r,.235*r)
+}
+function plume(c,x,y,z,dx,dy,dz,w){
+ const v=V(dx,dy,dz),m=gem(c,x+dx/2,y+dy/2,z+dz/2,w,v.length()*.566,w*.677)
+ m.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());return m
+}
 function oval(c,x,y,z,w,h=w,d=w,rz=0,rx=0,ry=0){let m=orb(V(x,y,z),c,w,h,d);m.rotation.set(rx,ry,rz,'YXZ');return m}
 function rod(c,r,...pts){
  let p=pts.map(a=>V(...a))
@@ -45,7 +66,7 @@ function rod(c,r,...pts){
  for(let q of p)orb(q,c,r)
 }
 function eyes(x,y,z,r=.09){
- pair(s=>{oval(ink,s*x,y,z,r,r*1.2,r*.68);oval(snow,s*x-r*.22,y+r*.43,z+r*.56,r*.31)})
+ pair(s=>pearl(s*x,y,z,r,r>.1?0x9e4a1e:0x65402c))
 }
 function dino(i){
  root=new T.Group
@@ -63,7 +84,7 @@ function dino(i){
  limb='tail'
  for(let j=1;j<=9;j++){
  let t=j/9,q=V(.193*t*t,y+(two?.13:-.41)*sin(t*2)+.08*sin(t*6),-depth*.55-tail*t)
- section(p,q,w*(.68-.63*(t-1/9)),w*(.68-.63*t),c);p=q;tip=q
+ section(p,q,w*(.68-.63*(t-1/9)),w*(.68-.63*t),j>2&&j%(2+i%3)===0?shade:c);p=q;tip=q
  if(plates&&j>=5&&j<=7)pair(s=>spike(q.x+s*.134,q.y+.184,q.z,.078,.52,ivory,-.488,-s*.62))
  }
  if(is(28,29,48))oval(shade,tip.x,tip.y,tip.z,.32,.217,.304)
@@ -87,31 +108,37 @@ function dino(i){
  }
  for(let j=-2;j<3;j++)oval(shade,s*(w*Math.sqrt(1-(j*.231/depth)**2)-.045),y+.18,j*.231,.058,.096+.022*(j%2),.073)
  })
- let H=long?[3.49,1.88,2.03,2.84,3.04,2.15,2.61,2.06,1.884,2.85][i-40]:two?(rap?2.09:1.773):duck?1.713:plates?.84:armor?.78:1.17
+ let H=long?[3.49,1.88,2.03,2.84,3.04,2.15,2.61,2.06,1.884,2.85][i-40]:two?(rap?(i===15?2.39:i===14?2.3:1.968):1.773):duck?1.713:plates?.84:armor?.78:1.17
  let Z=long?[1.19,2.64,1.92,1.7,2.91,1.61,1.46,1.514,1.68,2.23][i-40]:plates?1.384:duck?1.263:1.038
- let R=long?.271:armor||plates?.288:rap?.301:frill?.472:duck?.357:.468
+ let R=long?[.285,.232,.3,.266,.221,.274,.319,.257,.293,.271][i-40]:armor||plates?.288:rap?[.289,.303,.354,.322,.273,.24,.261][i-10]:frill?.472:duck?.357:[.508,.464,.423,.444,.411,.363,.389,.349,.356,.49][i%10]
  p=V(0,y,.418)
  for(let j=1;j<=7;j++){
  let t=j/7,q=V(0,y+(H-y)*t,.418+(Z-.418)*t-.115*sin(pi*t))
  section(p,q,R*(1.05-(j-1)*.063),R*(1.05-j*.063),c);p=q
+ if(long&&j<7)pair(s=>gem([shade,ivory,trim][i%3],q.x+s*R*(1.017-j*.063),q.y,q.z,.036,R*(i%2?.16:.27),R*.22,.023,-.41))
  if(i===45&&j<7)pair(s=>spike(s*.098,q.y+.246,q.z,.048,.59,trim,-.53,-s*.17))
  }
  limb='head';root.userData.pivot=Z
  oval(c,0,H,Z,R,R*.963,R)
- let length=R*(is(5,6,7)?1.53:frill?.69:duck?1.085:.92),sz=Z+R*.662+length*.401
+ let length=R*(is(5,6,7)?1.68:frill?.69:duck?1.085:is(13,14,16,19)?.61:i===9?1.24:.92),sz=Z+R*.662+length*.401
  oval(ink,0,H-R*.362,sz,R*.756,R*.203,length*.982)
  oval(ivory,0,H-R*.54,sz,R*.76,R*.228,length)
  oval(duck?gold:c,0,H-R*.096,sz,R*.834,R*.386,length*1.027)
  pair(s=>{
  let ex=s*R*.707
- oval(ink,ex,H+R*.214,Z+R*.647,R*.197,R*.226,R*.186)
- oval(snow,ex+.023,H+R*.29,Z+R*.78,R*.067)
+  gem(ivory,ex,H+R*.209,Z+R*.61,R*.235,R*.279,R*.238)
+ pearl(s*R*.79,H+R*.22,Z+R*.665,R*.198,[brown,teal,0x634298,0x9d5829][i%4])
+ gem(snow,s*R*.981,H+R*.296,Z+R*.724,R*.055)
+ gem(shade,s*R*.698,H+R*.483,Z+R*.54,R*.127,R*.071,R*.247,-s*.206,i<10?.25:-.19,-s*.68)
+ gem(two?trim:pink,s*R*.934,H-R*.126,Z+R*.31,R*.057,R*.097,R*.179,0,0,-s*.3)
+ for(let a=0;a<1+i%3;a++)gem(ivory,s*R*.97,H+R*(.094+.08*(a%2)),Z+R*(.184-.164*a),R*.051)
+
  oval(shade,s*R*.387,H+R*.095,sz+length*.75,R*.074,R*.056,R*.082)
  if(i<13||is(17,18,19))for(let j=0;j<5;j++)spike(s*R*.702*Math.sqrt(1-(j*.207)**2),H-R*.36,sz+length*j*.2,R*.082,R*.221,snow,pi)
  if(i===3||i===2)spike(s*.311,H+.368,Z+.061,.122,i===3?.47:.272,ivory,0,-s*.594)
- if(i===8)oval(trim,s*.188,H+.466,Z+.09,.07,.254,.337)
+ if(i===8)oval(trim,s*.188,H+.426,Z+.09,.07,.254,.337)
  })
- if(i===4||i===19)spike(0,H+.212,i===4?sz+.13:Z,.117,.304,ivory,.24)
+ if(i===4||i===19)spike(0,H+(i===4?.19:.515),i===4?sz+.13:Z,.117,.304,ivory,.24)
  if(frill){
  oval(shade,0,H+.287,Z-.247,.773,.683,.143,0,-.287)
  oval(trim,0,H+.31,Z-.157,.701,.594,.146,0,-.287)
@@ -127,15 +154,39 @@ function dino(i){
  if(i===37)ring(10,a=>spike(.314*sin(a),H+.281,Z+.307*cos(a),.052,.165))
  limb=''
  if(plates||is(5,18,39)){
- for(let j=0;j<11;j++){let t=j/10,h=(i===5?.977:i===26?.683:i===18?.296:.557)*(.2+.8*sin(pi*t)),z=.696-2.056*t,b=y+w*Math.sqrt(Math.max(0,1-(z/depth)**2))*.83
+ for(let j=0;j<11;j++){let t=j/10,h=(i===5?.977:i===26?.683:i===18?.296:.557)*(.2+.8*sin(pi*t)),z=depth*(.844-1.779*t),b=y+w*Math.sqrt(Math.max(0,1-(z/depth)**2))*.83
  if(plates){if(i===26||i===27&&j>5)pair(s=>spike(s*.14,b+h*.32,z,.098,h+.145,trim,-.32,-s*.34))
  else oval(j%2?trim:orange,j%2?.081:-.081,b+h*.345,z,.081,h*.74,.161,0,-.218)}
- else oval(trim,0,b+h*.299,z,.079,h*.787,.193)
+ else oval(i===5&&j%2?orange:trim,0,b+h*.299,z,.079,h*.787,.193)
  }}
  if(armor||i===47)for(let j=-3;j<=3;j++)for(let k=-2;k<=2;k++){
  let x=k*.221,z=j*.211,h=y+w*.936*Math.sqrt(Math.max(.03,1-(x/w)**2-(z/depth)**2))
  oval(shade,x,h,z,.157,.115,.158)
  if(Math.abs(k)===2&&i!==47)spike(x*1.34,h+.111,z,.095,i===31?.593:.286,ivory,-.16,-k*.537)}
+  limb='head'
+ if(rap||is(1,7,35,38,43,49)){
+ let n=rap?3+2*(i%3):3
+ for(let j=0;j<n;j++){
+ let a=j-(n-1)/2
+ plume(j%2?shade:trim,a*.099*R,H+R*.697,Z-R*.366,a*R*.245,R*((rap?.82:.46)-Math.abs(a)*.104),-R*(.68+.17*(i%4)),R*.159)
+ }}
+ if(frill)for(let j=-3;j<=3;j++){
+ let a=j*.389
+ gem(j%2?ivory:shade,.564*sin(a),H+.31+.464*cos(a),Z-.022-.13*cos(a),.073,.106,.04,-a,-.24)
+ }
+ if(is(0,2,6,9,28,29,30,31,40,46,48))for(let j=-1;j<=1;j++)gem(j===0?trim:shade,j*R*.287,H+R*.874,Z+R*.133,R*.136,R*(.24-.071*Math.abs(j)),R*.26)
+ if(i===32)gem(shade,0,H+.632,Z-.833,.113,.116,.144)
+ if(i===8)pair(s=>gem(0xff7147,s*.229,H+.487,Z+.09,.042,.19,.255))
+ limb=''
+ if(armor||i===47)for(let j=-2;j<=2;j++)for(let k=-1;k<=1;k++){
+ let x=k*.221,z=j*.211,h=y+w*.936*Math.sqrt(1-(x/w)**2-(z/depth)**2)
+ gem((j+k)%2?c:trim,x,h+.092,z,.111,.065,.107)}
+ if(!armor&&!plates&&!is(5,18,39,47)){
+ for(let j=0;j<4+i%3;j++){
+ let a=(j-2.5)*.219
+ gem(j%2?shade:trim,0,y+w*.929*Math.sqrt(1-a*a),a*depth,.078,(rap?.093:.125)+.055*cos(j),.128)
+ }}
+
  if(i===36)pair(s=>spike(s*.54,.535,.758,.058,.275))
  return root
 }
@@ -144,7 +195,7 @@ function bake(i){
  let parts=[];let src=dino(i),P=[],N=[],C=[],I=[];src.updateMatrixWorld(true)
  src.traverse(m=>{if(!m.isMesh)return
  let g=m.geometry,v=g.attributes.position,n=g.attributes.normal,c=m.material.color,k=P.length/3,nm=new T.Matrix3().getNormalMatrix(m.matrixWorld),t=V()
- for(let j=0;j<v.count;j++){t.fromBufferAttribute(v,j).applyMatrix4(m.matrixWorld).toArray(P,P.length);t.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(N,N.length);C.push(c.r,c.g,c.b)}
+ for(let j=0;j<v.count;j++){t.fromBufferAttribute(v,j).applyMatrix4(m.matrixWorld).toArray(P,P.length);t.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(N,N.length);let light=.84+.16*t.y+.045*t.z;C.push(c.r*light,c.g*light,c.b*(.96*light+.04))}
  let part=m.userData.joint||m.parent.userData.joint
  if(part){
  let x=m.matrixWorld.elements[12],y=m.matrixWorld.elements[13],z=m.matrixWorld.elements[14]
@@ -268,4 +319,5 @@ async function init(){
 await init()
 }catch(e){console.error(e);$('h2').textContent='3D 화면을 열 수 없어요';$('#notice').textContent='WebGL을 지원하는 브라우저로 열어 주세요.'}
 </script></html>
+
 
