@@ -8,18 +8,24 @@ header,section,nav,.row,.tools,footer,#brand{display:flex;align-items:center;gap
 @media(max-height:530px){body{grid-template-rows:44px 1fr}aside{top:44px;padding:6px;gap:5px}footer{padding:5px 10px;flex-wrap:nowrap}footer .row{width:auto;flex-wrap:nowrap}#note{display:none}.label{top:6px}h1{font-size:18px}.tools{bottom:3px;padding:2px}#info{font-size:11px}}
 nav a.make{display:inline-block;background:#e4efff;color:#154fb9;font-weight:700;border-radius:9px;padding:9px}
 @media(max-width:520px){#brand{font-size:14px}#brand svg{display:none}header{padding:0 6px}nav{gap:4px}nav a.make{padding:7px 5px}#help{font-size:11px;padding:2px}#brand{font-size:12px}}
+article{grid-template-rows:minmax(0,1fr) auto auto}
+#steps{justify-content:center;gap:8px;padding:8px;background:#f5f8fd;border-top:1px solid var(--line)}
+#steps button{min-height:46px;width:min(29%,145px);padding:6px;font-size:15px;touch-action:manipulation}
+#modelCount{width:min(35%,145px);text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-height:530px){#steps{padding:2px}#steps button{min-height:38px}footer>div:first-child{display:none}footer{justify-content:center}}
 </style></head>
 <body><header><div id="brand"><svg viewBox="0 0 32 34" fill="#195bea"><path d="M16 1 31 9 16 17 1 9Z"/><path fill="#65acff" d="M1 11 15 19V33L1 25Z"/><path fill="#173da6" d="M31 11 17 19V33L31 25Z"/></svg>SIA 3D 디자인 자료실</div><nav><a class="make" href="/hwaseong-sia-company/sculta/">한글 제작소</a><a href="/#platform">AI 작업실</a><button id="help">이용 안내</button><button class="primary" id="browse">목록</button></nav></header>
 <main><aside><input type="search" id="search" placeholder="이름·지역·모형 번호 검색" aria-label="자료 검색"><section><select id="category" aria-label="자료 분류"></select><button id="favorites">☆ 보관함</button></section>
 <div class="row"><span id="results"></span><button id="all" style="font-size:12px;padding:2px 9px;min-height:28px">전체 목록</button></div>
-<button hidden id="pack" class="primary">보관함 GLB 묶음 저장</button><div id="list"></div><section id="pages"><button id="prev">이전</button><span id="page"></span><button id="next">다음</button></section></aside>
+<button hidden id="pack" class="primary">보관함 GLB 묶음 저장</button><div id="list"></div><section id="pages"><button id="prev">이전 쪽</button><span id="page"></span><button id="next">다음 쪽</button></section></aside>
 <article><div id="stage"><canvas aria-label="모형을 드래그해서 회전하고 휠이나 두 손가락으로 확대하세요"></canvas>
 <div class="label"><div id="kind">SIA DRIVE</div><h1 id="name">3D 모형 준비 중</h1></div><button id="quick" aria-label="보관함에 저장">☆</button>
 <div class="tools"><button class="large" id="out" aria-label="축소">−</button><button class="large" id="in" aria-label="확대">＋</button><button id="front">정면</button><button id="top">위쪽</button><button id="spin">자동 회전</button><button id="home">원위치</button></div>
 <div id="notice">자료를 불러오고 있습니다</div></div>
+<section id="steps" aria-label="모형 넘겨보기"><button id="modelPrev" disabled>‹ 이전</button><span id="modelCount" role="status"></span><button id="modelNext" class="primary" disabled>다음 ›</button></section>
 <footer><div><div id="info"></div><div id="note"></div></div><div class="row"><button id="campus" hidden>주변 포함</button><button id="link">링크 복사</button><button id="png">PNG</button><button id="download" class="primary" disabled>GLB 다운로드 ↓</button></div></footer></article></main>
-<dialog><b>필요한 모형을 찾고 다시 사용하기</b><p>이름으로 찾거나 분류를 선택하세요. 별표를 누르면 지금 사용하는 브라우저에 목록이 저장됩니다. 보관함에서는 저장한 모형의 기본형을 ZIP으로 함께 받습니다. 모형을 끌어 돌리고 휠이나 두 손가락으로 확대하세요. 오른쪽 버튼이나 두 손가락으로 화면을 옮길 수 있습니다.</p>
+<dialog><b>필요한 모형을 찾고 다시 사용하기</b><p>이름으로 찾거나 분류를 선택하세요. 화면 아래 이전·다음 버튼이나 키보드 좌우 방향키로 검색 결과를 하나씩 볼 수 있습니다. 별표를 누르면 지금 사용하는 브라우저에 목록이 저장됩니다. 보관함에서는 저장한 모형의 기본형을 ZIP으로 함께 받습니다. 모형을 끌어 돌리고 휠이나 두 손가락으로 확대하세요. 오른쪽 버튼이나 두 손가락으로 화면을 옮길 수 있습니다.</p>
 <p>GLB는 다른 3D 도구에 가져갈 수 있는 파일입니다. 장소와 소품은 정적 모형으로 저장되며 물결, 조명 효과, 이동 동작은 포함되지 않습니다. PNG는 현재 각도의 투명 배경 이미지입니다.</p>
 <p>시설 외관과 높이는 게임용으로 재구성했으며 실제 설계도와 다를 수 있습니다. 건축 모형은 지역별 자료가 겹칠 수 있습니다. 외부에 배포할 때는 원본의 표기와 이용 조건을 확인해 주세요.</p>
 <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자 · ODbL</a><br><a href="https://doi.org/10.5281/zenodo.19059275" target="_blank" rel="noopener">Seo 외 · CC BY 4.0</a> · 건물 윤곽 단순화 및 높이 추정<br><a href="/hwaseong-sia-company/data/public-architecture.md">공공건축 참고 자료</a> · <a href="/hwaseong-sia-company/data/schools.md">학교 자료</a></p><form method="dialog"><button class="primary">닫기</button></form></dialog>
-<script type="module" src="/design/view.js?v=arch2"></script></body></html>
+<script type="module" src="/design/view.js?v=step3"></script></body></html>
