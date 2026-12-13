@@ -7,7 +7,7 @@ main{height:min(810px,calc(100dvh - 96px))}section,aside{border-radius:30px;over
 @media(max-height:540px){header{height:40px}main{height:calc(100dvh - 46px)}aside{padding:6px}article{top:1%}h2{font-size:20px;margin:0}footer button,nav button,input{padding:6px;font-size:12px}nav{margin:4px 0}#grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:540px){header{gap:3px}header h1{font-size:15px}header a,#progress{font-size:11px}}#dim{font-size:12px;color:#21594e}#ages:not([hidden]){display:flex;background:#ffffffeb;padding:3px;border-radius:25px;width:max-content;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(4% + 49px);box-shadow:0 3px 13px #1245}#ages button{font-size:13px;padding:8px 15px;color:#285749}#ages .on{background:#207453;color:white}article{top:2%}h2{font-size:clamp(19px,3vw,28px);margin:0}@media(max-height:620px){#ages:not([hidden]){bottom:calc(3% + 36px)}#ages button{padding:5px 10px}#dim,article small{font-size:10px}h2{font-size:16px}}</style>
 <header><a href="../">‹ 친구들</a><h1>별빛섬 식물원</h1><a href="../fauna/">🦋 생물도감</a><a href="../eco/">공원</a><span id="progress">관찰 0 / 50</span></header>
-<main><section><canvas aria-label="손으로 돌려 보는 3D 식물"></canvas><article><small id="kind">3D 식물 도감</small><h2>꽃을 피우는 중…</h2><div id="dim"></div></article><div id="ages" hidden aria-label="성장 단계"></div><div id="notice" role="status"></div><button id="prev" aria-label="이전 식물">‹</button><button id="next" aria-label="다음 식물">›</button><footer><button id="spin">↻ 회전</button><button id="zoom">＋ 확대</button><button id="save">↓ 3D 저장</button></footer></section>
+<main><section><canvas aria-label="손으로 돌려 보는 3D 식물"></canvas><article><small id="kind">3D 식물 도감</small><h2>꽃을 피우는 중…</h2><div id="dim"></div></article><div id="ages" hidden aria-label="성장 단계"></div><div id="notice" role="status"></div><button id="prev" aria-label="이전 식물">‹</button><button id="next" aria-label="다음 식물">›</button><footer><select id="botSeason" aria-label="계절 보기" style="border:0;background:#fff7db;color:#235641;border-radius:12px;padding:4px;font-weight:bold"><option>봄</option><option>여름</option><option>가을</option><option>겨울</option></select><button id="spin">↻ 회전</button><button id="zoom">＋ 확대</button><button id="save">↓ 3D 저장</button></footer></section>
 <aside><input type="search" placeholder="식물 이름 검색" aria-label="식물 이름 검색"><nav></nav><div id="grid"></div></aside></main>
 <script type="module">
 const $=s=>document.querySelector(s)
@@ -167,8 +167,11 @@ function plant(i){
  branch(V(0,Math.min(h-.48,1.8),0),p,i===47?.137:.085,bark)
  ring(11,(b,k)=>{
  let a=b+j*1.7,dy=.28*sin(4*a),q=at(p,a,.446,dy*(i===47?.48:1)),color=palette[(k+j)%3]
- if(k%3===0)add(bead,color,q,.183,.146,.204)
- for(let side of [-1,1])blade(q,a+.43*side,.203+.052*cos(k),.078,i===42?-.29:.133*side,color,.053,.84)
+ if(k%3===0)branch(p,q,.024,bark);if(k%3===0)add(bead,color,q,.183,.146,.204).userData.crown=true
+ for(let side of [-1,1]){
+ let bladelet=blade(q,a+.43*side,.226+.052*cos(k),.081,i===42?-.29:.133*side,color,.053,.84)
+ bladelet.userData.crown=true
+ }
  })
  orb(p,palette[j%3],.526,i===47?.3:.49,.526).userData.crown=true
  if(i===35)ring(7,(b,k)=>bloom(at(p,b,.47,.22),5,.112,.055,cream,.045,gold,.027))
@@ -183,26 +186,30 @@ function plant(i){
 }
 // Bake each plant into a single indexed mesh with linear vertex colours.
 function bake(i){
- let src=plant(i),P=[],N=[],C=[],I=[];src.updateMatrixWorld(true)
+ let src=plant(i),P=[],N=[],C=[],I=[],ribs=[],stems=[];src.updateMatrixWorld(true)
  src.traverse(m=>{if(!m.isMesh)return
  let g=m.geometry,v=g.attributes.position,n=g.attributes.normal,c=m.material.color,k=P.length/3,nm=new T.Matrix3().getNormalMatrix(m.matrixWorld),t=V()
- for(let j=0;j<v.count;j++){t.fromBufferAttribute(v,j).applyMatrix4(m.matrixWorld).toArray(P,P.length);t.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(N,N.length);let shade=.89+.115*n.getY(j)+.04*cos(t.x*3+t.z)
+ let start=I.length,kind=(m.userData.bark||g===twig||g===cyl||i===43&&c.r<.14&&c.g<.08)?0:c.g>c.r&&c.g>c.b||m.userData.crown?1:2
+ for(let j=0;j<v.count;j++){if(m.userData.leaf)ribs.push((j%5-2)/2,Math.floor(j/5)/10,1);else if(m.userData.bark)ribs.push(j%19/18,v.getY(j),2);else ribs.push(0,0,0)
+ t.fromBufferAttribute(v,j).applyMatrix4(m.matrixWorld).toArray(P,P.length);t.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(N,N.length);let shade=.89+.115*n.getY(j)+.04*cos(t.x*3+t.z)
  if(m.userData.leaf){
  let u=j%5,v=Math.floor(j/5)/10;shade=(.59+.6*v)*(u===2?1.32:u===0||u===4?1.09:.92)
  }else if(m.userData.bark)shade=.82+.17*cos(j%19*2.79+t.y)+.085*sin(11*t.y+j%19)
  else if(m.userData.crown)shade=.81+.235*n.getY(j)+.094*sin(t.x*19+t.y*15)*cos(t.z*21)
  C.push(c.r*shade,c.g*shade,c.b*shade)}
- for(let x of g.index.array)I.push(x+k)})
+ for(let x of g.index.array)I.push(x+k);stems.push([k*3,P.length,start,I.length,kind,stems.length])})
  let g=new T.BufferGeometry
  for(let [key,data] of [['position',P],['normal',N],['color',C]])g.setAttribute(key,new T.Float32BufferAttribute(data,3))
  g.setIndex(I);g.computeBoundingBox();let b=g.boundingBox,d=b.getSize(V()),mid=b.getCenter(V()),s=2.32/Math.max(d.x,d.y,d.z)
  g.translate(-mid.x,-b.min.y,-mid.z);g.scale(s,s,s);g.computeBoundingBox()
- return new T.Mesh(g,mat)
+ g.setAttribute('botany',new T.Float32BufferAttribute(ribs,3))
+ g.userData={stems,original:g.attributes.color.array.slice(),full:g.index.array.slice()}
+ return new T.Mesh(g,botanyMat)
 }
 function glb(g,name){
  let info=measure(category,current,age),factor=info.meters/span(g,info.axis)
 
- let b=g.boundingBox,arrays=[g.attributes.position.array,g.attributes.normal.array,g.attributes.color.array,new Uint32Array(g.index.array)],offset=0
+ let b=g.boundingBox,arrays=[g.attributes.position.array,g.attributes.normal.array,g.attributes.color.array,new Uint32Array(g.index.array.subarray(0,g.drawRange.count))],offset=0
  let views=arrays.map((a,j)=>{let v={buffer:0,byteOffset:offset,byteLength:a.byteLength,target:j===3?34963:34962};offset+=a.byteLength;return v})
  let accessors=arrays.map((a,j)=>({bufferView:j,componentType:j===3?5125:5126,count:j===3?a.length:a.length/3,type:j===3?'SCALAR':'VEC3'}))
  Object.assign(accessors[0],{min:b.min.toArray(),max:b.max.toArray()})
@@ -211,6 +218,71 @@ function glb(g,name){
  return new Blob([new Uint32Array([0x46546c67,2,len+28+offset,len,0x4e4f534a]),json,pad,new Uint32Array([offset,0x004e4942]),...arrays],{type:'model/gltf-binary'})
 }
 const canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true}),scene=new T.Scene,cam=new T.OrthographicCamera(-2,2,2,-2,.1,60),mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.66})
+const botanyMat=mat.clone()
+botanyMat.customProgramCacheKey=()=>'leafRibs3'
+botanyMat.onBeforeCompile=sh=>{
+ sh.vertexShader='attribute vec3 botany;varying vec3 rib;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrib=botany;')
+ sh.fragmentShader='varying vec3 rib;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+ if(rib.z>1.5){
+ float fissure=sin(rib.x*113.+2.8*sin(rib.y*19.+rib.x*8.)+1.2*sin(rib.y*42.));
+ diffuseColor.rgb*=.89+.14*fissure+.085*sin(rib.x*251.+sin(31.*rib.y)*4.);
+ }else if(rib.z>.5){
+ float a=abs(rib.x),r=rib.y-a*.18-.035*a*a;
+ float spine=1.-smoothstep(.008,.049,a);
+ float vein=(1.-smoothstep(.01,.085,abs(fract(r*8.)-.5)))*(1.-a);
+ diffuseColor.rgb*=.95+.34*spine+.22*vein+.045*sin(rib.y*65.+a*6.);
+ }`)
+}
+function turnPlant(m,i,s){
+ const g=m.geometry,attr=g.attributes.color,data=attr.array,parts=g.userData.stems
+ if(!parts)return
+ const orig=g.userData.original,ever=[36,41,44,49].includes(i),tmp=new T.Color()
+ const dec=i>=35&&!ever
+ let w=0
+ if(i<20){
+ const pos=g.attributes.position,origPos=g.userData.originalPositions||(g.userData.originalPositions=pos.array.slice())
+ pos.array.set(origPos)
+ let scale=[.93,1,.83,.58][s]
+ for(const [lo,hi,,,kind] of parts){
+ if(kind!==2)continue
+ const blade=g.attributes.botany.getZ(lo/3)===1
+ if(!blade)continue
+ for(let j=lo;j<hi;j+=3){
+ const x=origPos[j]-origPos[lo],z=origPos[j+2]-origPos[lo+2]
+ pos.array[j]=origPos[lo]+x*scale;pos.array[j+2]=origPos[lo+2]+z*scale
+ pos.array[j+1]+=Math.hypot(x,z)*(.45-scale*.45)
+ }
+ }
+ pos.needsUpdate=true
+ }
+ for(const [lo,hi,start,end,kind,phase] of parts){
+ let hide=s===3&&dec&&kind!==0
+ if(i===35&&s!==0&&kind===2)hide=true
+ if(i<20&&kind===2&&s!==3&&s!==([1,0,0,0,2,0,1,1,1,1,0,1,0,0,1,0,2,0,1,0][i])&&phase%3===0&&g.attributes.botany.getZ(lo/3)===1)hide=true
+ if(!hide){g.index.array.set(g.userData.full.subarray(start,end),w);w+=end-start}
+ if(!kind)continue
+ let tone=null,amount=0
+ if(kind===1){
+ if(s===0){tone=i===35?0xffb3ca:0x9ad552;amount=i===35?.89:.24}
+ if(s===1){tone=[0x288241,0x529847,0x95c944,0x54ab61][phase%4];amount=i===35?.98:.45}
+ if(s===2){tone=(dec||i<35)?[0xef5f21,0xfcb62a,0xb7441e,0xffdd50][phase%4]:0x186448;amount=ever?.34:.79}
+ if(s===3){tone=ever?0x38746b:0x9cae94;amount=.58}
+ }else{
+ if(s===0){tone=0xff9ea4;amount=.09}
+ if(s===1){tone=0xffc62d;amount=.095}
+ if(s===2){tone=0xd95318;amount=.35}
+ if(s===3){tone=0xe8f6ff;amount=.84}
+ }
+ tmp.setHex(tone||0)
+ for(let j=lo;j<hi;j+=3){
+ let f=amount*Math.min(1,Math.max(orig[j],orig[j+1],orig[j+2])*1.6)
+ data[j]=orig[j]*(1-f)+tmp.r*f;data[j+1]=orig[j+1]*(1-f)+tmp.g*f;data[j+2]=orig[j+2]*(1-f)+tmp.b*f
+ }
+ }
+ g.setDrawRange(0,w);g.index.needsUpdate=true;attr.needsUpdate=true
+}
+
+
 let sun=new T.DirectionalLight(0xfff3df,2.15);sun.position.set(-4,7,4);scene.add(sun,new T.HemisphereLight(0xfffcf7,0xe6e4d5,1.75))
 let current=0,active,cat=0,visible=[],spin=false,zoom=1,yaw=.29,angle=.38,drag=null,seen=new Set,ready=false
 try{seen=new Set(JSON.parse(localStorage.islandGardenSeen||'[]').filter(x=>names[x]))}catch{}
@@ -237,6 +309,9 @@ function draw(){if(!ready)return;frameCamera(canvas.clientWidth/canvas.clientHei
 function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw()}
 const category=0
 let age=2
+const plantMenu=$('#botSeason')
+plantMenu.selectedIndex=Math.min(3,Math.max(0,Number(new URLSearchParams(location.search).get('season'))||0))
+plantMenu.onchange=()=>{turnPlant(active,current,plantMenu.selectedIndex);draw()}
 function choose(i,scroll=true,stage=2){
  age=grows(category,i)?stage:2
  $('#dim').textContent=measure(category,i,age).label
@@ -244,7 +319,7 @@ function choose(i,scroll=true,stage=2){
  if(!panel.hidden)ageNames.forEach((label,n)=>{let btn=document.createElement('button');btn.textContent=label;btn.dataset.age=n;btn.className=age===n?'on':'';btn.setAttribute('aria-pressed',String(n===age));btn.onclick=()=>choose(i,false,n);panel.append(btn)})
 
  if(active){scene.remove(active);active.geometry.dispose()}
- active=bake(i);young(active.geometry,category,i,age);active.scale.setScalar([.63,.82,1][age]);scene.add(active);current=i;angle=i<20?.72:i<35?.46:.28;yaw=.25;zoom=1;$('article').hidden=false;$('#zoom').textContent='＋ 확대'
+ active=bake(i);turnPlant(active,i,plantMenu.selectedIndex);young(active.geometry,category,i,age);active.scale.setScalar([.63,.82,1][age]);scene.add(active);current=i;angle=i<20?.72:i<35?.46:.28;yaw=.25;zoom=1;$('article').hidden=false;$('#zoom').textContent='＋ 확대'
  $('#kind').textContent=cats[group(i)]+'  ·  No. '+String(i+1).padStart(2,'0');$('h2').textContent=names[i];seen.add(i)
  try{localStorage.islandGardenSeen=JSON.stringify([...seen])}catch{}
  $('#progress').textContent='관찰 '+seen.size+' / 50'
