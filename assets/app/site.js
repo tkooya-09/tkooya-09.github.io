@@ -2,6 +2,41 @@
 // 새 플랫폼에는 작업실 등록일(addedOn, YYYY-MM-DD)을 기록합니다.
 const ITEMS = [
   {
+    "id": "data-go-kr", "type": "platform", "addedOn": "2026-12-13",
+    "title": "공공데이터포털 · 공공데이터·오픈API",
+    "desc": "행정안전부·한국지능정보사회진흥원이 운영하는 공공데이터 개방 창구입니다. 바이브코딩 플랫폼에 쓸 파일 데이터와 오픈API를 찾고 활용신청할 수 있습니다.",
+    "mark": "공공데이터", "color": "blue",
+    "tag": "업무 도움 · 공공데이터 · 오픈API", "url": "https://www.data.go.kr/"
+  },
+  {
+    "id": "data-gg", "type": "platform", "addedOn": "2026-12-13",
+    "title": "경기데이터드림 · 경기도 공공데이터",
+    "desc": "경기도와 도내 시·군의 공공데이터를 모은 포털입니다. 화성시 관련 데이터를 찾아 대학생 경진대회 과제나 도시 문제 분석 자료로 활용할 수 있습니다.",
+    "mark": "경기 데이터", "color": "teal",
+    "tag": "업무 도움 · 경기·화성 데이터", "url": "https://data.gg.go.kr/"
+  },
+  {
+    "id": "aihub", "type": "platform", "addedOn": "2026-12-13",
+    "title": "AI 허브 · 인공지능 학습데이터",
+    "desc": "한국지능정보사회진흥원의 인공지능 학습데이터 통합 플랫폼입니다. AI화성 챌린지 참가자와 교육생에게 안내할 학습데이터와 활용 사례를 찾을 수 있습니다.",
+    "mark": "AI HUB", "color": "violet",
+    "tag": "업무 도움 · AI 학습데이터", "url": "https://www.aihub.or.kr/"
+  },
+  {
+    "id": "elis", "type": "platform", "addedOn": "2026-12-13",
+    "title": "자치법규정보시스템 · 전국 조례·규칙",
+    "desc": "전국 지방자치단체의 조례·규칙을 검색하는 행정안전부 시스템입니다. 다른 지자체의 인공지능 조례를 찾아 화성시 조례 검토와 비교표 작성에 활용할 수 있습니다.",
+    "mark": "ELIS", "color": "navy",
+    "tag": "업무 도움 · 조례 비교", "url": "https://www.elis.go.kr/"
+  },
+  {
+    "id": "law-go-kr", "type": "platform", "addedOn": "2026-12-13",
+    "title": "국가법령정보센터 · 법령 최신본 확인",
+    "desc": "법제처가 운영하는 법령·행정규칙·판례 검색 서비스입니다. 「인공지능 기본법」 등 관련 법령의 최신 개정 내용과 시행일을 보고서 작성 전에 확인할 수 있습니다.",
+    "mark": "법령", "color": "green",
+    "tag": "업무 도움 · 법령·시행일", "url": "https://www.law.go.kr/"
+  },
+  {
     "id": "sia-sculta-studio", "type": "platform",
     "title": "SIA 3D 한글 제작소",
     "desc": "건물·자동차·동물·식물·가구 등 10,000개 모형을 정밀 모드로 살펴보고 GLB로 저장하세요.",
