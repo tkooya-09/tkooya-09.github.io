@@ -27,11 +27,17 @@ header{gap:5px}#garden{background:#dcf5db;color:#195d46;border-radius:14px;paddi
 #speciesList a{background:white;padding:8px;border-radius:10px;color:#275548;font-size:13px}
 #zoneDialog small{display:block;font-size:12px;margin:6px 0;color:#50667b}
 @media(max-width:420px){#zoneSmall{left:4px;font-size:11px;padding:7px}#top:has(~ #zoneSmall:not([hidden])){justify-content:flex-end;padding-right:7px}#win button{font-size:12px;padding:7px}}
+section:has(#zoneSmall:not([hidden])) #hint{width:fit-content;max-width:96%;padding:3px 10px;left:50%;transform:translateX(-50%);border-radius:15px;background:#fffD;color:#173759!important;text-shadow:none!important;white-space:nowrap}
+#zoneDialog #biomeTabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#biomeTabs button{color:#234538;background:#e1f3e9}#biomeTabs button[aria-pressed=true]{background:#165c51;color:white}
+#biomeTitle{color:#41625a;font-size:13px}#zoneSmall{font-size:12px;max-width:46%;white-space:nowrap}
+#zoneDialog #zoneBack,#zoneDialog #zoneForward{padding:8px 6px}#zoneDialog #zoneNo{white-space:nowrap}
+@media(max-width:360px){#zoneSmall{font-size:10px;padding:7px 4px}#top:has(~ #zoneSmall:not([hidden])) #name{display:none}}
 </style><header><a href="/#game">‹ 시아작업실</a><h1>별빛섬의 친구들</h1><a id="garden" href="./garden/">🌿 식물원</a><a id="fauna" href="./fauna/">🦋 생물도감</a><span id=record>🏅 0 / 79</span></header>
 <main><section><canvas></canvas><div id=top><b id=name>불러오는 중…</b><b id=count>★ 0 / 5</b></div><div id=hint>손으로 돌려 보세요</div><button id=zoneSmall hidden>🌿 섬</button><button id=look>☀ 햇살</button><button id=zoom>+ 확대</button><div id=actions><button id=hello>인사</button><button id=rotate aria-label="회전">↻ 회전</button><button id=play>별 모으기 ▶</button><button id=jump>점프</button></div><div id=win hidden>🌟 별 다섯 개를 모았어요!<br><button id=newIsland>다음 섬</button> <button id=again>다시 놀기</button> <button id=next>다음 친구</button></div></section>
-<aside><div style="display:flex;justify-content:space-evenly;padding:4px 0 9px;gap:6px;font-size:13px"><a href="./dino/" style="flex:1;text-align:center;background:#fff0ce;color:#8d4e26;border-radius:14px;padding:7px 1px">🦖 공룡도감</a><button id=zoneShow>🌿 500섬</button><a href="./eco/" style="flex:1;text-align:center;background:#ddf5db;color:#245939;border-radius:14px;padding:7px 1px">🌿 생태공원</a></div><nav></nav><div id=grid></div></aside></main>
+<aside><div style="display:flex;justify-content:space-evenly;padding:4px 0 9px;gap:6px;font-size:13px"><a href="./dino/" style="flex:1;text-align:center;background:#fff0ce;color:#8d4e26;border-radius:14px;padding:7px 1px">🦖 공룡도감</a><button id=zoneShow>🏝️ 500섬</button><a href="./eco/" style="flex:1;text-align:center;background:#ddf5db;color:#245939;border-radius:14px;padding:7px 1px">🌿 생태공원</a></div><nav></nav><div id=grid></div></aside></main>
 <dialog id=zoneDialog aria-label="별빛섬 자연 탐험"><div><h2>별빛섬 자연 탐험</h2><button id=zoneClose>닫기</button></div>
-<div><span id=albumCount></span><span id=seenHere></span></div>
+<div id=biomeTabs></div><div id=biomeTitle></div><div><span id=albumCount></span><span id=seenHere></span></div>
 <div><button id=zoneBack>‹ 이전 섬</button><b id=zoneNo></b><button id=zoneForward>다음 섬 ›</button></div>
 <div>섬 번호<input id=zoneIndex type=number min=1 max=500 value=1 required aria-label="섬 번호"><button id=zoneGo>탐험 시작</button></div>
 <small>동물 2,500개 · 식물 2,500개 중 만나고 싶은 모형을 골라요.</small>
@@ -520,7 +526,7 @@ const atlas=canvas.toDataURL('image/webp',.92)
 $('aside').style.setProperty('--faces','url('+atlas+')')
 renderer.setScissorTest(false);renderer.setSize(128,128,false)
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))
-scene.add(world,stage);root=world
+scene.add(world,stage);const oldTerrain=new T.Group;world.add(oldTerrain);root=oldTerrain
 o('#72dbad',0,-.54,0,6,.5,6,0,cyl);o('#a0e67b',0,-.16,0,5.88,.15,5.88,0,cyl)
 round(22,(a,b,j)=>{let x=a*5.42,z=b*5.42;if(b<.48&&j%2){o(D,x,.49,z,.14,.65,.14);o(j%3?'#36bd8a':'#8ada49',x,1.16,z,.56,.86,.56);o('#abec5a',x-.09,1.63,z,.37,.53,.37)}else{o('#65c967',x,.15,z,.52,.21,.38);round(5,(a,b)=>o([P,W,Y][j%3],x+a*.108,.371+b*.093,z,.08));o(Y,x,.371,z+.049,.08)}})
 for(let j=0;j<75;j++){let a=j*2.4,r=1.6+(j%19)*.19;o(j%3?'#c0ef88':'#80d972',r*Math.cos(a),0,r*Math.sin(a),.12,.018,.055)}
@@ -741,8 +747,8 @@ function animateActor(t,moving){
 }
 
 try{
- const {habitat}=await import('./wildlife.js?v=hd2')
- nature=habitat(T,world,reset,()=>mode)
+ const {habitat}=await import('./wildlife.js?v=biome3')
+ nature=habitat(T,world,reset,()=>mode,oldTerrain)
  nature.start(mode)
  if(new URLSearchParams(location.search).has('island'))reset(true)
 }catch(err){console.warn(err);$('#zoneShow').hidden=true;$('#newIsland').hidden=true}
