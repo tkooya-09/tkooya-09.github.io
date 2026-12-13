@@ -1,21 +1,39 @@
 import * as T from '/hwaseong-sia-company/src/game/three.module.js';
-import {list} from './catalog.js';
-import {buildings} from './outlines.js';
+import {list} from './catalog.js?v=arch2';
+import {buildings} from './outlines.js?v=arch2';
 import {glb} from './glb.js';
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),stage=$('stage'),select=$('category');
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.setPixelRatio(Math.min(2,devicePixelRatio));
 const camera=new T.PerspectiveCamera(39,1,.01,1000),scene=new T.Scene();
 const sun=new T.DirectionalLight(0xfff3e4,2.05),rim=new T.DirectionalLight(0xc5defa,.76);
 sun.position.set(-4,7,4);rim.position.set(4,1,-3);
 scene.add(sun,rim,new T.HemisphereLight(0xf3f8ff,0xeadacb,1.72));
+scene.add(sun.target);
+const shadow=new T.Mesh(new T.PlaneGeometry(),new T.ShadowMaterial({opacity:.19,transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;shadow.receiveShadow=true;shadow.visible=false;scene.add(shadow);
+sun.shadow.mapSize.setScalar(innerWidth<650?1024:2048);
+let heading=0;
+function lighting(active){
+ shadow.visible=active&&!initial;sun.castShadow=active;
+ if(!active){sun.position.set(-4,7,4);sun.target.position.set(0,0,0);return}
+ root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ const r=initial?54:dimensions.length()*.64;
+ shadow.scale.set(r*9,r*9,1);shadow.position.y=-.008;
+ sun.target.position.copy(center);
+ sun.position.set(-.75,1.24,.84).applyAxisAngle(new T.Vector3(0,1,0),heading).multiplyScalar(2*r).add(center);
+ Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.1,far:6*r});
+ sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00013;sun.shadow.normalBias=r*.00077;
+ renderer.shadowMap.needsUpdate=true;
+}
 const ids=new Map(list.map(s=>[s.id,s])),key='sia-3d-shelf-v1',areas=['동탄','병점','서부'];
 let pinned=new Set(),fav=false,page=0,filtered=[],current,root,version=0,full=false,spin=false,dirty=true;
 try{pinned=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 const query=new URLSearchParams(location.search),start=query.get('id')||'cityhall';
 let waiting=3,failed=0;
 select.add(new Option('전체 자료',''));
-for(const c of [...new Set(list.map(s=>s.cat)),...areas])select.add(new Option(c+(areas.includes(c)?' 건물 기본형':''),c));
+for(const c of [...new Set(list.map(s=>s.cat)),...areas])select.add(new Option(c+(areas.includes(c)?' 건축 모형':''),c));
 function tell(text){$('notice').hidden=!text;$('notice').textContent=text}
 const compact=x=>x.replaceAll(/\s/g,'').toLowerCase();
 function filter(reset=true){
@@ -59,9 +77,14 @@ function fit(){
  const aspect=stage.clientWidth/stage.clientHeight;
  dist=initial?initial[0]*(sightScale())/(.87*Math.min(1.22,aspect)):Math.max(dimensions.x*.91+dimensions.z*.4,dimensions.z*.93,dimensions.y*aspect*1.43)*1.76/aspect+dimensions.z*.38;
  if(!initial)dist=Math.max(dist,dimensions.length()*1.13);
+ if(!initial&&(current.campus||areas.includes(current.cat))){
+  const theta=heading+.43,c=Math.abs(Math.cos(theta)),s=Math.abs(Math.sin(theta));
+  const w=c*dimensions.x+s*dimensions.z,d=c*dimensions.z+s*dimensions.x;
+  dist=Math.max(w*1.72/aspect,(dimensions.y*.94+d*.33)*2.08)+d*.33;
+ }
  dirty=true;
 }
-function home(){target.copy(center);angle=initial?.[2]??.46;elev=initial?.[1]??.34;scale=1;fit()}
+function home(){target.copy(center);angle=initial?.[2]??(heading+.43);elev=initial?.[1]??.34;scale=1;fit()}
 function dispose(obj){
  obj.removeFromParent();
  obj.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose();if(o.isInstancedMesh)o.dispose()}});
@@ -87,10 +110,10 @@ async function openModel(s,whole=false){
   }else{
    const group=new T.Group();group.add(root);group.position.set(-center.x,-bounds.min.y,-center.z);root=group;center.set(0,dimensions.y/2,0);
   }
-  scene.add(root);home();
+  heading=obj.userData?.front??0;scene.add(root);lighting(s.campus||areas.includes(s.cat));home();
   const url=new URL(location.href);url.search='';url.searchParams.set('id',s.id);if(full)url.searchParams.set('full','1');history.replaceState(null,'',url);
   $('info').textContent=(s.url?'원본 GLB':initial?'장소 전체 · 정적 GLB':'개별 모형 · 정적 GLB')+'   /   '+s.id;
-  $('note').textContent=s.area?'이 지역은 공통 광장 모형과 지명 표지로 표현했습니다.':areas.includes(s.cat)?'건물의 외곽선과 높이를 이용한 기본형입니다. 창문·색상은 예시입니다.':s.school?'학교별 이름과 공통 설계를 활용한 모형입니다. 주변 포함을 누르면 운동장도 보입니다.':initial?'장면을 돌려 보거나 확대하세요. 동작과 물결 효과는 저장되지 않습니다.':'드래그로 회전 · 휠로 확대 · 오른쪽 버튼이나 두 손가락으로 이동';
+  $('note').textContent=s.area?'이 지역은 공통 광장 모형과 지명 표지로 표현했습니다.':areas.includes(s.cat)?'지도 외곽선을 바탕으로 창호와 입구, 지붕을 재구성했습니다. 실제 외관과 다를 수 있습니다.':s.school?'학교별 이름과 공통 설계를 활용한 모형입니다. 주변 포함을 누르면 운동장도 보입니다.':initial?'장면을 돌려 보거나 확대하세요. 동작과 물결 효과는 저장되지 않습니다.':'드래그로 회전 · 휠로 확대 · 오른쪽 버튼이나 두 손가락으로 이동';
   $('download').disabled=$('png').disabled=false;tell('');
  }catch(err){console.error(err);tell('모형을 열지 못했습니다. 목록에서 다시 선택해 주세요.')}
 }
@@ -107,7 +130,7 @@ function zoom(d){scale=T.MathUtils.clamp(scale*d,.08,24);dirty=true}
 $('in').onclick=()=>zoom(1.27);$('out').onclick=()=>zoom(1/1.27);
 $('home').onclick=()=>{if(spin)$('spin').click();home()};
 $('top').onclick=()=>{angle=0;elev=1.5707;dirty=true};
-$('front').onclick=()=>{angle=elev=0;dirty=true};
+$('front').onclick=()=>{angle=heading;elev=0;dirty=true};
 $('spin').onclick=()=>{spin=!spin;$('spin').classList.toggle('active',spin);$('spin').textContent=spin?'회전 정지':'자동 회전'};
 const pointers=new Map();
 canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016))};

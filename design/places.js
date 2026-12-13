@@ -1,3 +1,4 @@
+import {publicDetail} from './detail.js';
 // Geometry adapted from SIA Drive scenery.js, c056828. No driving or interaction runtime.
 import {buildHall,halls} from '/hwaseong-sia-company/src/hall-models.js?v=civic3';
 import {finish} from '/hwaseong-sia-company/src/surface-light.js';
@@ -172,9 +173,10 @@ export function makeSite(s,full=false){
  }
 
  }else if(full||s.id==='stadium'||s.area)plaza(s);
- else if(halls.has(id))scene.add(buildHall(id));
+ else if(halls.has(id))scene.add(publicDetail(buildHall(id),s,true));
  else architecture(s,{box,line,ball,disk,roof,textSign});
  flush();for(const fn of anim)fn(1.4);
+ if(!views[id]&&!halls.has(id)&&!s.area&&id!=="stadium")publicDetail(scene,s);
  return {root:scene,view:views[id]};
 }
 export function objectPart(id){
@@ -597,7 +599,7 @@ function plaza(s){
  }
  if(halls.has(s.id)){
   const [,,,w,d,,detail]=halls.get(s.id),stadium=s.id==='manse-office';
-  const model=buildHall(s.id),scale=tech ? .85 : (stadium?54:38)/w;
+  const model=publicDetail(buildHall(s.id),s,true),scale=tech ? .85 : (stadium?54:38)/w;
   model.scale.setScalar(scale);model.position.z=-d*scale/2;
   scene.add(model);
   // A low stone wayfinder beside the path, clear of the entrance and parked cars.

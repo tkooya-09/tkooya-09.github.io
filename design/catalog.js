@@ -5,7 +5,7 @@ import {createInteriorKit} from '/hwaseong-sia-company/src/interior-kit.js';
 import {crossingPeople} from '/hwaseong-sia-company/src/crossing-people.js';
 import {stationFrontage} from '/hwaseong-sia-company/src/station-frontage.js';
 import {model,names} from '/games/blocks/models.js';
-import {places,makeSite,objectPart} from './places.js';
+import {places,makeSite,objectPart} from './places.js?v=arch2';
 import {vehicle} from './fleet.js';
 export const list=places.map((s,i)=>({
  ...s,cat:i<12?'관광지':s.school||s.kind==='대학'?'학교':s.area?'지역 광장':s.kind?'공공시설':'관공서',
