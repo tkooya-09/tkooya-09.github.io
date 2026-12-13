@@ -2,6 +2,13 @@
 // 새 플랫폼에는 작업실 등록일(addedOn, YYYY-MM-DD)을 기록합니다.
 const ITEMS = [
   {
+    "id": "sia-sculta-studio", "type": "platform",
+    "title": "SIA 3D 한글 제작소",
+    "desc": "한글로 건물과 도시시설물을 만들고 1,000개 모형을 유형별로 내려받으세요.",
+    "addedOn": "2026-12-13", "mark": "SCULTA", "color": "blue",
+    "tag": "한글 제작 · 1,000종 · GLB", "url": "https://tkooya-09.github.io/hwaseong-sia-company/sculta/"
+  },
+  {
     "id": "sia-3d-design",
     "type": "platform",
     "title": "SIA 3D 디자인 자료실",
