@@ -112,6 +112,16 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/personal-work-platform/"
   },
   {
+    "id": "sia-fauna",
+    "type": "game",
+    "title": "별빛섬 생물도감",
+    "desc": "호랑나비와 장수풍뎅이부터 판다와 돌고래까지 곤충 25종과 동물 25종을 돌려 보고 3D 모델로 저장해요.",
+    "mark": "FAUNA",
+    "color": "blue",
+    "tag": "곤충·동물 도감 · 50종",
+    "url": "https://tkooya-09.github.io/games/friends/fauna/"
+  },
+  {
     "id": "sia-garden",
     "type": "game",
     "title": "별빛섬 식물원",
