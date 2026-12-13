@@ -1253,7 +1253,10 @@ const shadowBlot=new T.MeshBasicMaterial({color:0x124131,map:softTex,transparent
 let shadeSpots=[]
 function shade(x,z,r){shadeSpots.push([x,z,r])}
 const pine=new T.ConeGeometry(1,1,8),twig=new T.CylinderGeometry(.76,1,1,8),leafMesh=new T.DodecahedronGeometry(1,0)
+const grove=[]
 function tree(x,z,h,type){
+ const start=terrain.children.length,stand={x,z,h,pieces:[],hidden:false}
+ grove.push(stand)
  shade(x,z,h*.95)
  shape(0x805235,x,h*.33,z,.086*h,.67*h,.086*h,twig)
  if(type===1){
@@ -1267,6 +1270,7 @@ function tree(x,z,h,type){
  shape(palette[k===6?2:k%2],x+L*cos(a),y,z+L*sin(a),r,r*.92,r,leafMesh)
  }
  }
+ for(let k=start;k<terrain.children.length;k++)terrain.children[k].userData.stand=stand
 }
 for(let j=0;j<150;j++){
  let x=rnd()*83-41.5,z=rnd()*55-27.5
@@ -1347,7 +1351,7 @@ for(let geo of [sphere,box,disk,pine,leafMesh,twig,gemGeo])for(let material of m
  let all=terrain.children.filter(m=>m.geometry===geo&&m.material===material)
  if(!all.length)continue
  let batch=new T.InstancedMesh(geo,material,all.length)
- all.forEach((m,j)=>{m.updateMatrix();batch.setMatrixAt(j,m.matrix);terrain.remove(m)});scene.add(batch)
+ all.forEach((m,j)=>{m.updateMatrix();batch.setMatrixAt(j,m.matrix);if(m.userData.stand)m.userData.stand.pieces.push([batch,j,m.matrix.clone()]);terrain.remove(m)});scene.add(batch)
 }
 let items=[],paths=['garden','fauna','dino'],types=['식물','생물','공룡'],perZone=zones.map(()=>[]),shadowMat=new T.MeshBasicMaterial({color:0x25442d,transparent:true,map:softTex,opacity:.52,depthWrite:false})
 for(let [type,library] of [flora,fauna,dinos].entries())for(let [i,name] of library.names.entries()){
@@ -1797,6 +1801,22 @@ canvas.onpointerup=e=>{
  drag=null}
 canvas.onpointercancel=()=>drag=null
 onresize=()=>{renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<.72?63:55;cam.updateProjectionMatrix()};onresize()
+const folded=new T.Matrix4().makeScale(0,0,0)
+function sightline(){
+ const v=focus?.m.position
+ for(let tree of grove){
+ let hide=false
+ if(v){
+ let dx=cam.position.x-v.x,dz=cam.position.z-v.z,x=tree.x-v.x,z=tree.z-v.z
+ let u=Math.max(0,Math.min(1,(x*dx+z*dz)/Math.max(.001,dx*dx+dz*dz)))
+ let r=tree.h*.49+(1-u)*Math.max(focus.pack&&!closeView?1.5:.64,focus.m.scale.x)
+ hide=(x-u*dx)**2+(z-u*dz)**2<r*r&&cam.position.y*u<tree.h*1.36+.4
+ }
+ if(hide===tree.hidden)continue
+ tree.hidden=hide
+ for(const [batch,j,mat] of tree.pieces){batch.setMatrixAt(j,hide?folded:mat);batch.instanceMatrix.needsUpdate=true}
+ }
+}
 let t=0;function loop(ms){
  requestAnimationFrame(loop);if(ms-last<31)return
  let dt=Math.min(.08,(ms-last)/1000);last=ms
@@ -1847,7 +1867,7 @@ let t=0;function loop(ms){
  for(let other of items)if(other!==o&&other.m.visible){
  let delta=other.m.position.clone().sub(target);delta.y+=other.h*.5
  let along=delta.dot(axis)
- if((closeView&&along<=.15&&along>-6&&delta.clone().addScaledVector(axis,-along).length()<1.47*(other.m.scale.x+m.scale.x))||(delta.length()<(o.pack?3.15:1.52)&&other.child)||along>.15&&along<dist+1&&delta.addScaledVector(axis,-along).length()<other.m.scale.x*1.18+.33*m.scale.x){other.m.visible=other.shadow.visible=false;family(other,t,dt)}
+ if((o.pack&&other.type===1&&along>0&&along<dist+1&&delta.clone().addScaledVector(axis,-along).length()<other.m.scale.x*1.4+1.8)||(closeView&&along<=.15&&along>-6&&delta.clone().addScaledVector(axis,-along).length()<1.47*(other.m.scale.x+m.scale.x))||(delta.length()<(o.pack?3.15:1.52)&&other.child)||along>.15&&along<dist+1&&delta.addScaledVector(axis,-along).length()<other.m.scale.x*1.18+.33*m.scale.x){other.m.visible=other.shadow.visible=false;family(other,t,dt)}
  }
  }else{
  if(!landmark)label(nearest);zone=nearest.zone
@@ -1855,7 +1875,7 @@ let t=0;function loop(ms){
  else{cam.position.set(pos.x,touring?2.34:1.61,pos.z);cam.lookAt(pos.x-sin(yaw)*cos(pitch),cam.position.y-sin(pitch),pos.z-cos(yaw)*cos(pitch))}
  }
  if(!$('nav').children[zone].classList.contains('on')){for(let b of $('nav').children)b.classList.remove('on');$('nav').children[zone].classList.add('on');$('nav').children[zone].scrollIntoView({block:'nearest',inline:'nearest'})}
- herdFrame(dt,t);falling(t);rideFrame(dt,!!(touring||dx||dz));atmosphere(t);renderer.render(scene,cam)
+ sightline();herdFrame(dt,t);falling(t);rideFrame(dt,!!(touring||dx||dz));atmosphere(t);renderer.render(scene,cam)
 }
 try{await makeRide()}catch(error){console.error(error);$('#ride').disabled=true;$('#ride').textContent='탑승 준비 실패'}
  $('#loading').hidden=true;place(0);$('#hint').hidden=true;requestAnimationFrame(loop)
