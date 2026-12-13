@@ -1272,9 +1272,9 @@ function family(o,t,dt){
  if(S===1){
  f.visible=true
  let nibble=.5+.5*sin(t*3.4),reach=Math.min(.99,m.geometry.boundingBox.max.z*m.scale.x)
- f.position.copy(m.position).add(V((reach+.04)*sin(a),.107+nibble*(o.h*.41-.13),(reach+.04)*cos(a)))
+ f.position.copy(m.position).add(V((reach+.04)*sin(a),.058+nibble*o.h*.19,(reach+.04)*cos(a)))
  if(swim)f.position.y+=.125
- f.scale.setScalar(.4+.65*(23-q)/9)
+ f.scale.setScalar(Math.min(1,m.scale.x)*(.21+.46*(23-q)/9))
  m.position.y+=.006+.008*sin(t*5)
  }
  let offset=o.r>6?1.03:.94
