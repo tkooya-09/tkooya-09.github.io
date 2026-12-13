@@ -93,12 +93,13 @@ function gem(c,x,y,z,w,h=w,d=w,rz=0,rx=0,ry=0){
  let m=add(accentGeo,c,V(x,y,z),w,h,d);m.rotation.set(rx,ry,rz,'YXZ');return m
 }
 function pearl(x,y,z,r,iris=0x713f2c){
- let side=Math.sign(x)
+ let side=Math.sign(x),start=root.children.length
  gem(0x241d30,x,y,z,r*1.12,r*1.26,r*.75)
  gem(iris,x,y-r*.14,z+r*.27,r*.99,r*1.035,r*.641)
  gem(0x181525,x,y+.11*r,z+.49*r,r*.822,r*.94,r*.508)
  gem(0xffffff,x-.26*r,y+.492*r,z+.93*r,r*.308)
  gem(0xfff6db,x+.39*r,y-.407*r,z+.853*r,r*.136)
+ if(!limb)for(let m of root.children.slice(start)){m.userData.joint="blink";m.userData.eyeY=y}
 }
 function brooch(x,y,z,col,r){
  ring(5,(a,j)=>gem(col,x+r*.58*sin(a),y+r*.58*cos(a),z,r*.356,r*.46,r*.198,-a))
@@ -384,6 +385,16 @@ function mammal(i){
  else if(i===13)oval(ink,0,y-.068,1.109,.115,.183,.106)
  else{pair(s=>oval(cream,s*.119,y-.143,1.053,.193,.154,.132));oval(i===0||i===1?pink:ink,0,y-.075,1.187,.096,.074,.057)}
  mammalStyle(i,c,y)
+ const light=new T.Color(c).lerp(new T.Color(cream),.28).getHex()
+ if([0,1,2,4,5,6,10,11,14].includes(i))pair(s=>{
+ for(let j=0;j<3;j++)gem(0x874933,s*(.101+.048*(j%2)),y-.092-.05*Math.floor(j/2),1.169-.016*(j%2),.012)
+ for(let j=0;j<3;j++)plume(j===1?light:c,s*.442,y-.052-j*.082,.822,s*(.199-.04*j),-.093-j*.025,-.08,.073)
+ })
+ if([0,2,3,6,10,11,14].includes(i))for(let j=-1;j<2;j++)plume(j===1?c:light,.095*j,y+.462,.599,.088+j*.039,.184-.041*Math.abs(j),-.172,.083)
+ if(i===0||i===2||i===3||i===11||i===14)pair(s=>{
+ for(let j=-1;j<2;j++){limb='leg'+s+',1';gem(i===3?0x51415a:0xe5ccb2,s*.336+j*.084,.081,.51-.024*Math.abs(j),.044,.04,.036)}
+ limb=''
+ })
  if([7,11,13].includes(i))oval(c,0,.78,-1.066,.115)
  else if(i===12)rod(pink,.043,[0,.81,-1.034],[.127,.952,-1.181],[.01,1.04,-1.235],[-.1,.96,-1.197])
  else if(i===14){for(let j=0;j<11;j++){let a=j*.306;oval(j<4?brown:c,.44*sin(a),1.11-.496*cos(a),-1.143-.151*sin(a),.238+.009*j,.293,.307)}gem(cream,.207,1.692,-1.074,.118,.12,.26)}
@@ -435,6 +446,7 @@ function bake(i){
  if(part){
  let x=m.matrixWorld.elements[12],y=m.matrixWorld.elements[13],z=m.matrixWorld.elements[14]
  if(part.startsWith('leg')){let j=part.split(',');z=j[1]?Number(j[1])*.49-.22:0;y=.67}
+ if(part==='blink')y=m.userData.eyeY;
  if(part==='wing'){x=Math.sign(x)*.125;y=.736;z=.03}
  if(part==='fin'){x*=.52}
  if(part==='tail'){z=-.68;x=0}
@@ -456,14 +468,17 @@ function motion(mesh,t,enabled=true){
  let g=mesh.geometry,u=g.userData,p=g.attributes.position,a=p.array,b=u.rest
  if(!b)return
  if(!enabled){a.set(b);p.needsUpdate=true;mesh.position.y=0;return}
- let q=t*(u.air?8:4.5),swing=Math.sin(q)
+ let q=t*(u.air?8:u.water?3.25:4.5),swing=Math.sin(q),blink=Math.min(1,.055+Math.abs(t%3.71-1.63)*8)
  mesh.position.y=u.air?.23+.097*Math.sin(t*3):u.water?.054*sin(t*2):.037*Math.abs(swing)
  for(let [l,m,k,x,y,z] of u.parts){
+ if(k==='blink'){
+ for(let j=l+1;j<m;j+=3)a[j]=y+(b[j]-y)*blink
+ continue}
  let side=x<0?-1:1,ang=0,axis=0,up=0,forward=0
  if(k.startsWith('leg')){let dir=side*(k.endsWith(',-1')?-1:1);ang=.32*swing*dir;up=.128*Math.max(0,cos(q)*dir)}
  if(k.startsWith('arm'))ang=.25*side*swing
  if(k==='wing'){axis=2;ang=side*(u.air?.44:.188)*swing}
- if(k==='tail'){axis=1;ang=.154*swing}
+ if(k==='tail'){axis=u.water?0:1;ang=(u.water?.29:.22)*swing+.047*sin(t*7)}
  if(k==='head'){axis=1;ang=.108*sin(t*1.7)}
  if(k==='fin'){axis=2;ang=.25*side*swing}
  if(k==='bug'){let dir=side*(z<-.05||z>.23?1:-1);forward=.09*dir*swing;up=.066*Math.max(0,cos(q)*dir)}

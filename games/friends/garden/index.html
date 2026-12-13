@@ -78,13 +78,20 @@ function blade(p,a,len,width,rise,c,bend=.12,tip=.72){
  let key=[len,width,rise,bend,tip].join(),geo=blades.get(key)
  if(!geo){let pos=[],idx=[]
  for(let j=0;j<=10;j++){let t=j/10,s=Math.sin(pi*t),w=width*(.009+Math.pow(s,tip))
- for(let k=-2;k<=2;k++){let u=k/2;pos.push(w*u,rise*t+bend*s+.24*w*u*u,len*t);let b=j*5+k+2;if(j&&k>-2)idx.push(b-6,b-1,b,b-6,b,b-5)}}
+ for(let k=-2;k<=2;k++){let u=k/2;pos.push(w*u,rise*t+bend*s+.24*w*u*u+(k===0?.084*w:0)+s*.016*u*sin(t*13),len*t);let b=j*5+k+2;if(j&&k>-2)idx.push(b-6,b-1,b,b-6,b,b-5)}}
  geo=new T.BufferGeometry;geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();blades.set(key,geo)}
- let m=add(geo,c,p);m.rotation.y=a;return m
+ let m=add(geo,c,p);m.rotation.y=a;m.userData.leaf=true;return m
 }
 const greens=[0x318854,0x69b94b,0x98cd4c],cream=0xfff9ec,gold=0xffbc25,wood=0x955236
 function leaves(p,n,r,h,w){ring(n,(a,j)=>blade(p,a,r,w,h*(.63+.37*sin(j*3.6)),greens[j%3],r*.28,1))}
 function bloom(p,n,r,w,c,h,center=gold,sz=.12,offset=0){ring(n,(a,j)=>blade(p,a+offset,r,w,h+(j%2)*.02,Array.isArray(c)?c[j%c.length]:c,h*.24+.032,.53));if(center)orb(p,center,sz,sz*.72,sz)}
+const twig=new T.CylinderGeometry(.35,1,1,7)
+function branch(a,b,r,c){
+ const m=add(twig,c,a.clone().lerp(b,.5),r,a.distanceTo(b),r)
+ m.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())
+ return m
+}
+const bead=new T.SphereGeometry(1,7,5)
 function plant(i){
  root=new T.Group;seed=98+i*177;let O=V(0,0,0),P=V(0,1.42,0)
  if(i<20){
@@ -109,6 +116,21 @@ function plant(i){
  case 18:bloom(P,7,.65,.26,0xff2990,.25);bloom(at(P,0,0,.08),6,.38,.14,0xff88b6,.27,gold,.11);break
  }
  }
+ if([3,4,5,6,7,10,14,15,18].includes(i)){
+ const size=i===3?.21:i===14?.083:.128,h=i===5?.37:i===14?.514:.124
+ ring(15,(a,j)=>{
+ const q=at(P,j*2.4,size*Math.sqrt((j+1)/15),h+.028*cos(4*a))
+ if(i===5||i===14)branch(P,q,.011,0xffdd6c)
+ add(bead,j%3?0xffc12c:0xffe977,q,.027,.04,.026)
+ })}
+ if(i<20&&![6,7,8,9,13,19].includes(i)){
+ ring(5,(a,j)=>blade(at(P,0,0,-.045),a+.27,.245,.073,-.128,greens[j%3],.035))
+ if([1,2,3,4,10,11,12,14,16].includes(i)){
+ let q=V(-.43,1.025,.127)
+ branch(V(0,.5,0),q,.026,greens[0])
+ add(bead,[0,0xfc6486,0xd83551,cream,0xffabc6,0,0,0,0,0,0xeb402c,cream,0xff6892,0,0xffb4cc,0,0xffae2f][i],q,.084,.13,.083)
+ ring(4,a=>blade(at(q,0,0,-.11),a,.092,.046,.155,greens[0],-.026))
+ }}
  if(i>=20&&i<35)switch(i){
  case 20:case 21:ring(7,(a,j)=>{let p=radial(a,.42,.53+rand()*.8);line(O,p,.022);for(let k=0;k<8;k++){let q=at(p,a,k*.1,.17*sin(k*.44));if(k)line(at(p,a,(k-1)*.1,.17*sin((k-1)*.44)),q,.012);for(let s of [-1,1])blade(q,a+s*1.14,.34-.029*k,i===20?.092:.036,.045,greens[j%2],.05)}});break
  case 22:case 24:for(let j=0;j<4;j++)ring(9,(a,k)=>{let p=V(0,.06*j,0),r=.91-.19*j,h=(i===22?.55:.2)+.23*j;if(i===22)blade(p,a+j,r,.14,h,greens[j%3],-.12,1.3);else{let b=at(p,a+j,r,h),m=orb(p.clone().lerp(b,.5),[0x388b7d,0x63b49e,0xa4d4a6,0xc2dd91][j],.16,p.distanceTo(b)*.62,.13);m.quaternion.setFromUnitVectors(V(0,1,0),b.sub(p).normalize())}});break
@@ -121,9 +143,19 @@ function plant(i){
  }
  if(i>=35){
  let bark=i===43?0xf6edde:wood
- line(O,V(0,1.93,0),i===47?.39:.126,bark)
+ let R=i===47?.39:.136
+ const trunk=new T.CylinderGeometry(R*.64,R,1.96,18,16),v=trunk.attributes.position
+ for(let n=0;n<v.count;n++){
+ let y=v.getY(n)+.98,a=n%19*Math.PI/9,f=1+.046*sin(8*a+y)+.029*cos(5*a-y*3)+.29*Math.exp(-y*7)
+ v.setX(n,v.getX(n)*f);v.setZ(n,v.getZ(n)*f)}
+ trunk.computeVertexNormals();add(trunk,bark,V(0,.98,0)).userData.bark=true
+ ring(8,(a,j)=>branch(radial(a,R*.52,.27+.11*sin(j*4)),radial(a,R*(1.85+.53*cos(a*3)),.014),R*.51,bark))
  if([36,44,49].includes(i)){
  for(let j=0;j<4;j++){let r=1.02-.172*j,h=.99+.46*j;add(cone,[0x135e44,0x1f8250,0x39a85c,0x69bf58][j],V(0,h,0),r,1.32,r)
+ ring(13,(a,k)=>{let b=a+j*.51
+ let p=radial(b,r*.48,h-.134)
+ branch(p,at(p,b,r*.51,-.31),.036,0x4b6133)
+ for(let f=-1;f<=1;f++)blade(p,b+f*.23,r*.64,r*.143,-.312+.076*f,[0x0c6047,0x237d47,0x48a862,0x77ba52][j],.058)})
  if(i===36)ring(12,(a,k)=>orb(radial(a,r*.69,h-.37),greens[j%2],.21,.26,.23))
  if(i===49)ring(10,(a,k)=>orb(radial(a+j,r*.84,h-.45),[gold,0xff4867,cream,0x61d9ef][k%4],.076))}
  if(i===49)ring(5,a=>orb(V(.12*sin(a),3.075+.12*cos(a),0),gold,.067,.167,.058).rotation.z=-a)
@@ -132,13 +164,18 @@ function plant(i){
  if(i===43)for(let j=0;j<9;j++)orb(radial(j*2.35,.106,.14+j*.18),0x523d34,.078,.026,.079)
  const palette=({35:[0xff99bb,0xffc5dd,0xffe3ea],37:[0xffb31c,0xffd941,0xffe883],38:[0xd03821,0xff6f23,0xff4427],42:[0x80c94a,0xb1d842,0x589e49],43:[0x99c953,0xc9dd55,0x77ad43]})[i]||greens
  ring(12,(a,j)=>{let h=1.45+j*.103,r=(1-j/15)*(i===47?1.23:.82),p=radial(j*2.4,r,h);if(i===47)p.y=2.23+.1*(j%3)
- line(V(0,Math.min(h-.48,1.8),0),p,i===47?.11:.065,bark)
- orb(p,palette[j%3],.54,i===47?.3:.51,.54)
+ branch(V(0,Math.min(h-.48,1.8),0),p,i===47?.137:.085,bark)
+ ring(11,(b,k)=>{
+ let a=b+j*1.7,dy=.28*sin(4*a),q=at(p,a,.446,dy*(i===47?.48:1)),color=palette[(k+j)%3]
+ if(k%3===0)add(bead,color,q,.183,.146,.204)
+ for(let side of [-1,1])blade(q,a+.43*side,.203+.052*cos(k),.078,i===42?-.29:.133*side,color,.053,.84)
+ })
+ orb(p,palette[j%3],.526,i===47?.3:.49,.526).userData.crown=true
  if(i===35)ring(7,(b,k)=>bloom(at(p,b,.47,.22),5,.112,.055,cream,.045,gold,.027))
  if(i===42)ring(5,(b,k)=>{let q=at(p,b,.46,0);for(let v=0;v<6;v++)orb(at(q,b,.08*sin(v*.73),-v*.18),palette[k%3],.068,.165,.068)})
  if(i===37||i===38)ring(8,(b,k)=>{let q=at(p,b,.5,.1);bloom(q,i===38?5:3,.18,.05,palette[k%3],.09,0)})
  let fruit=({39:0xe52437,40:0xff8a11,45:0xffdc22,46:0xff9e91})[i]
- if(fruit)ring(4,b=>{let q=at(p,b+a,.51,-.126);orb(q,fruit,.123,i===45?.179:.134,.123);blade(at(q,0,0,.115),b,.167,.055,.086,0x237140)})
+ if(fruit)ring(4,b=>{let q=at(p,b+a,.51,-.126);branch(at(q,0,0,.11),at(q,b+a,-.086,.23),.017,wood);orb(q,fruit,.123,i===45?.179:.134,.123);blade(at(q,0,0,.115),b,.167,.055,.086,0x237140)})
  })
  }
  }
@@ -149,7 +186,12 @@ function bake(i){
  let src=plant(i),P=[],N=[],C=[],I=[];src.updateMatrixWorld(true)
  src.traverse(m=>{if(!m.isMesh)return
  let g=m.geometry,v=g.attributes.position,n=g.attributes.normal,c=m.material.color,k=P.length/3,nm=new T.Matrix3().getNormalMatrix(m.matrixWorld),t=V()
- for(let j=0;j<v.count;j++){t.fromBufferAttribute(v,j).applyMatrix4(m.matrixWorld).toArray(P,P.length);t.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(N,N.length);C.push(c.r,c.g,c.b)}
+ for(let j=0;j<v.count;j++){t.fromBufferAttribute(v,j).applyMatrix4(m.matrixWorld).toArray(P,P.length);t.fromBufferAttribute(n,j).applyMatrix3(nm).normalize().toArray(N,N.length);let shade=.89+.115*n.getY(j)+.04*cos(t.x*3+t.z)
+ if(m.userData.leaf){
+ let u=j%5,v=Math.floor(j/5)/10;shade=(.59+.6*v)*(u===2?1.32:u===0||u===4?1.09:.92)
+ }else if(m.userData.bark)shade=.82+.17*cos(j%19*2.79+t.y)+.085*sin(11*t.y+j%19)
+ else if(m.userData.crown)shade=.81+.235*n.getY(j)+.094*sin(t.x*19+t.y*15)*cos(t.z*21)
+ C.push(c.r*shade,c.g*shade,c.b*shade)}
  for(let x of g.index.array)I.push(x+k)})
  let g=new T.BufferGeometry
  for(let [key,data] of [['position',P],['normal',N],['color',C]])g.setAttribute(key,new T.Float32BufferAttribute(data,3))
