@@ -101,6 +101,16 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/personal-work-platform/"
   },
   {
+    "id": "sia-garden",
+    "type": "game",
+    "title": "별빛섬 식물원",
+    "desc": "해바라기부터 벚나무까지 식물 50종을 돌려 보고 3D 모델로 저장해요.",
+    "mark": "GARDEN",
+    "color": "green",
+    "tag": "3D 식물 도감 · 50종",
+    "url": "https://tkooya-09.github.io/games/friends/garden/"
+  },
+  {
     "id": "sia-friends",
     "type": "game",
     "title": "별빛섬의 친구들",
