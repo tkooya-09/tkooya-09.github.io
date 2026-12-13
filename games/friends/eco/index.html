@@ -232,12 +232,22 @@ body.highway #roadBoard{top:168px}
 @media(max-width:720px){#expedition{gap:3px}#expedition button{padding:9px 11px}#roadBoard{top:auto;bottom:224px;left:auto;right:12px}body.highway #roadBoard{top:156px;left:11px;bottom:auto;right:auto}#worldDialog button{font-size:12px}}
 @media(max-height:550px){#miniRoad{width:105px;bottom:86px}body.highway #tripTitle{flex:auto;max-width:max-content}body.highway #roadBoard{top:101px}#expedition{bottom:6px}#meters{bottom:108px}#roadBoard{bottom:88px;right:112px}}
 </style>
+<style>
+#worldDialog #newPaths{margin-top:9px}#newPaths button{background:#ffdb84;color:#244135}#newPaths #visitReef{background:#b7edf9}#newPaths #visitFalls{background:#c0ecda}
+#denControl{position:fixed;z-index:6;top:132px;left:12px;display:flex;gap:5px;flex-wrap:wrap;max-width:95vw}
+#denControl button{font-size:12px;background:#163f38ed;color:white;padding:11px 13px;border-radius:14px}
+#denControl #fillBowl{background:#ffdb84;color:#263a26}
+#denControl[hidden],body.onTrip #denControl,body.inside #denControl{display:none}
+@media(max-height:530px){#denControl{top:112px}}
+</style>
+<div id="denControl" hidden><button id="priorHome">‹ 이전</button><button id="fillBowl"></button><button id="nextHome">다음 ›</button><button id="exitHome">산책</button></div>
 <dialog id="worldDialog">
 <div><b>별빛섬 전체 지도</b><button id="closeWorld">닫기 ✕</button></div>
 <article id="bigMap"></article>
+<section id="newPaths"><button id="visitHomes">동물 마을</button><button id="visitFalls">은빛 폭포</button><button id="visitReef">산호초 잠수</button></section>
 <div class="mainBtns"><button id="landTrain" style="background:#a7392d">관광열차 타기<br><small style="color:#fff;margin:1px">바깥길 · 자연 탐험</small></button><button id="wildBus" style="background:#24594a">사파리 버스 타기<br><small style="color:#fff;margin:1px">안쪽길 · 동물 관찰</small></button></div>
 <div class="mainBtns"><button id="depart">자동차로 자유 운전</button><button id="circuit">한 바퀴 자동 운행</button></div>
-<small>열차와 버스는 각각 10곳에 정차하며 계속 순환해요. 아래 목적지를 누르면 자동차로 이동해요.</small>
+<small>열차와 버스는 각각 13곳에 정차하며 계속 순환해요. 아래 목적지를 누르면 자동차로 이동해요.</small>
 <section id="roadStops"></section>
 <button id="stats"></button>
 <div class="mainBtns"><button id="oldAtlas">중앙 공원 안내</button><button id="showResidents">동물 가족 기록</button></div></dialog>
@@ -1316,7 +1326,7 @@ for(let [i,[x,z]] of centers.entries()){
 circle(0x92eff2,-26,.05,-13,4.97);circle(0x4fc9e4,-26,.06,-13,4.62)
 
 for(let j=0;j<80;j++){
- let a=tau*j/80,x=89*sin(a),z=78*cos(a)
+ let a=tau*j/80,x=16+105*sin(a),z=85*cos(a)
  shape(j%2?0x68b5a2:0x66ae84,x,-1,z,5,4+random()*9,6)
  if(j%3===0)for(let k=-1;k<=1;k++)shape(0xfffef3,x*.8+k*2,10+j%7,z*.8,3,k?1:2,2)
 }
@@ -1335,7 +1345,7 @@ for(let j=0;j<300;j++){
  shape(j%3?0x74b64d:0xffec90,x,.024,z,.088,.092,.09)
 }
 
-const places=[['물안개 폭포',-26,-14.95,0,-.148],['반짝강 나무다리',-13,5,0,.22],['달빛 호수',-26,-5,0,.225],['수정 동굴',13,-14,0,.055],['동굴 속 보석',13,-23,0,.15]]
+const places=[['물안개 폭포',-26,-14.95,0,-.148],['반짝강 나무다리',-13,5,0,.22],['달빛 호수',-26,-5,0,.225],['수정 동굴',13,-14,0,.055],['동굴 속 보석',13,-23,0,.15],['은빛 폭포',61,-42.3,0,-.204],['동물 마을',57.36,26.35,0,.2],['수련 연못',59,55,0,.336]]
 const water=0x3fbde4,foam=0xeaffff,stone=[0x657488,0x768898,0x576579,0x87969c]
 function rock(x,y,z,r,h,d){return shape(stone[Math.floor(random()*4)],x,y,z,r,h,d)}
 function pool(x,z,r){circle(0xffeac4,x,.047,z,r+.42);circle(0x8ae3ea,x,.056,z,r+.22);circle(water,x,.063,z,r)}
@@ -1464,9 +1474,13 @@ const rippleMaterial=new T.ShaderMaterial({
  vec2 q=p.xz;float t=uTime;
  float a=sin(q.y*14.+1.4*sin(q.x*3.+t)+t*2.5)+sin(5.*q.x-10.*q.y+t*1.7)+.6*sin(21.*q.y-2.*t+cos(q.x*7.));
  float b=sin(2.42*q.x+q.y*4.7+t*.87)*.07;
- float d=length(q-vec2(-26.,-26.));
+ float d=min(length(q-vec2(-26.,-26.)),length((q-vec2(61.,-51.))*vec2(.54,1.)));
+ float stream=1.-smoothstep(1.38,1.8,abs(q.y));
+ float wake=sin((q.x+2.25*t)*1.77+2.32*sin(q.y*3.45+t*.51));
+ a+=stream*wake*.65+sin(q.x*1.4+q.y*2.4+t*.71)*.23;
  float f=clamp(.36+.09*a+b+.16*sin(q.x*1.8+q.y*.65),0.,1.);
  vec3 c=mix(vec3(.035,.49,.57),vec3(.26,.9,.85),f);
+ c=mix(c,vec3(.76,.98,.92),.21*stream*smoothstep(.93,1.,wake));
  c+=vec3(.13,.24,.27)*max(0.,cos(3.*q.y+.67*sin(q.x*4.7)+t*.6))*.33;
  c=mix(c,vec3(.96,1.,.94),.84*smoothstep(1.86,2.52,a));
  float rings=smoothstep(.68,.99,sin(d*9.-t*4.+.49*a))*(1.-smoothstep(1.,4.,d));
@@ -2026,6 +2040,7 @@ $('#grow').onclick=()=>{
 $('#life').onclick=()=>{atlas.hidden=true;
  let o=lifeTarget;if(!o?.child)return
  $('#title').textContent=o.journey?'도착 후 할 행동 선택':localName(o)+'의 하루 · '+o.generation+'번째 가족';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
+ let houseBtn=document.createElement('button');houseBtn.textContent=o.i<45?'동물 마을 · 집 보기':'산호초 잠수';houseBtn.onclick=()=>o.i<45?showCabin(o.i-25):openReef(o);$('#list').append(houseBtn)
  ;['산책','먹이 먹기','잠자기','새끼 만나기','가족 이동',o.home.label+' 짓기','새끼 돌보기','독립 연습','먹이 찾기','물 마시기','먹이 경쟁'].forEach((n,j)=>{let b=document.createElement('button');if(j===9&&o.i>=45||j===10&&!items.some(p=>p!==o&&p.child&&members(p)&&p.age===2&&!p.journey&&foodKey(o)===foodKey(p)))return
  b.textContent=n;b.onclick=()=>{detach(o);o.retry=0;o.napReturn=0;if(o.journey){o.demo=[3,4,6,7].includes(j);o.deferred=j;dialog.close();return}
  if(j===9){o.thirst=93;nextPool(o);look(o);return}
@@ -2131,7 +2146,7 @@ $('#gallery').onclick=()=>{if(photos.length)showPhoto(0);else{$('#hint').textCon
 $('#back').onclick=()=>album.close()
 
 function label(o){$('#book').hidden=false;showLife(o)}
-function stop(){landmark=null;touring=false;$('#tour').classList.remove('on');$('#tour').textContent='자동 산책';focus=null}
+function stop(){if(typeof homeView!=='undefined'&&homeView){homeView=null;$('#denControl').hidden=true;$('#who').dataset.id=''}landmark=null;touring=false;$('#tour').classList.remove('on');$('#tour').textContent='자동 산책';focus=null}
 function look(o){if(trip>=0)endTrip();if(!members(o))changeLand(-1);callAnimal(o);
  stop();toggleRide(false);focus=o;careFrame();zone=o.zone;label(o);over=false;$('#view').textContent='위에서 보기';pitch=!o.type&&o.i<20?.91:o.type===1&&o.i<25?.43:.23
  yaw=(o.child?o.phase+o.progress+Math.PI/2:o.m.rotation.y)+(o.type===2?.98:o.type===0?.42:o.home&&o.clock>=23&&o.clock<51?.18:.59);$('#hint').hidden=true;dialog.close()
@@ -2182,10 +2197,10 @@ $('#map').onclick=openWorld;$('#map').textContent='전체 지도';const original
  $('#title').textContent=region>=0?'기존 공원 지도':'구역 지도 · 🔸 현재 위치';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
  for(let j of [3,4,5,0,1,2]){let b=document.createElement('button');b.textContent=zones[j]+' · '+perZone[j].length+'종';b.style.background='#'+colors[j].toString(16);b.hidden=true;b.onclick=()=>go(j);$('#list').append(b)}
  let explore=document.createElement('button');explore.textContent='서식지 6곳';explore.onclick=()=>{dialog.close();$('#travel').click()};$('#list').append(explore)
- places.forEach(([n],k)=>{let b=document.createElement('button');b.style.background=k<3?'#b7edf9':'#e3d8ff';b.dataset.place=["💦","🌉","🪷","⛰️","💎"][k];b.textContent=n;b.onclick=()=>place(k);$('#list').append(b)})
+ places.forEach(([n],k)=>{let b=document.createElement('button');b.style.background=k<3?'#b7edf9':'#e3d8ff';b.dataset.place=["💦","🌉","🪷","⛰️","💎","🌊","🏡","🪷"][k];b.textContent=n;b.onclick=()=>k===6?showCabin(0):place(k);$('#list').append(b)})
  dialog.showModal()
 }
-$('#tour').onclick=()=>{if(touring){stop();return}landmark=null;focus=null;touring=true;elapsed=0;over=false;$('#view').textContent='위에서 보기';$('#tour').classList.add('on');$('#tour').textContent='산책 멈춤';$('#hint').hidden=true}
+$('#tour').onclick=()=>{if(homeView)stop();if(touring){stop();return}landmark=null;focus=null;touring=true;elapsed=0;over=false;$('#view').textContent='위에서 보기';$('#tour').classList.add('on');$('#tour').textContent='산책 멈춤';$('#hint').hidden=true}
 $('#view').onclick=()=>{stop();over=!over;$('#view').textContent=over?'눈높이':'위에서 보기';pitch=.23}
 const stick=$('#stick')
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stop();stick.onpointermove(e)}
@@ -2363,17 +2378,17 @@ async function callAnimal(o){
 let movingVoice=null
 function locateVoice(){
  if(!movingVoice||!audible)return
- let {o,pan,level}=movingVoice,local=room>=0||focus===o,delta=o.m.position.clone().sub(cam.position),range=delta.length()
+ let {o,pan,level}=movingVoice,local=room>=0||focus===o||homeView?.o===o,delta=o.m.position.clone().sub(cam.position),range=delta.length()
  let side=delta.normalize().dot(V(1,0,0).applyQuaternion(cam.quaternion))
  pan.pan.setTargetAtTime(local?0:side*.87,ctx.currentTime,.09)
  level.gain.setTargetAtTime(local?.87:o.m.visible?.78/(1+.088*range*range):0,ctx.currentTime,.09)
 }
 async function soundscape(o){
  if(!audible)return
- let key=room===0?'drip':room===1?'birds':room===2?'birds':diving?'drip':skyMode===2?'rain':skyMode===4?'wind':region===2?'sea':region===5?'wind':lightMode===4?'crickets':region>=0?lands[region][4]:pos.x<-20&&pos.z<-13?'drip':zone===3?'sea':'birds'
+ let key=room===0?'drip':room===1?'birds':room===2?'birds':diving?'drip':skyMode===2?'rain':skyMode===4?'wind':region===2?'sea':region===5?'wind':lightMode===4?'crickets':region>=0?lands[region][4]:(pos.x<-20&&pos.z<-13||pos.x>43&&pos.z<-34)?'drip':zone===3?'sea':'birds'
  locateVoice()
  if(t>voiceAt){
- if(o?.child&&(focus===o||room>=0))callAnimal(o)
+ if(homeView)callAnimal(homeView.o);else if(o?.child&&(focus===o||room>=0))callAnimal(o)
  else if(room<0&&!focus){
  let best=72,close
  for(let a of tracked){if(!a.m.visible)continue;let d=a.m.position.distanceToSquared(pos);if(d<best){best=d;close=a}}
@@ -2553,6 +2568,27 @@ function buildReef(){
  if(i%3===1)for(let j=0;j<9;j++)part(0,c,x+rand()-.5,h*.33,z+rand()-.5,.16,h*.57*rand()+.24,.15,.21,x,rand()-.5)
  if(i%3===2)for(let j=0;j<9;j++)part(0,j%2?0x12a786:0x83c767,x+rand()-.5,h*.63,z+rand()-.5,.19,h*(.55+rand()*.69),.056,.23,j,rand()-.5)
  }
+ for(let j=0;j<15;j++){
+ let a=Math.PI*j/14
+ part(1,j%2?0x436571:0x457583,-3.2+1.46*cos(a),1.45*sin(a),-1.2,.49,.46,.93,.18,a)
+}
+part(1,0x193b46,-3.2,0,-1.86,1.35,1.26,.66)
+for(let j=0;j<42;j++){
+ let a=j*2.4,r=3.95+(j%8)*.86,x=r*sin(a),z=r*cos(a),c=[0xf37058,0xfc92cc,0xffbb46,0x945bdb][j%4]
+ if(j%3===0){
+ for(let k=0;k<6;k++){let w=.87-.1*k;part(0,k%2?c:0xfab089,x+.23*sin(k),.14+k*.166,z+.25*cos(k),w,.08,w*.75,.12,k*.61,.12)}
+ }else if(j%3===1){
+ for(let k=0;k<25;k++){
+ let a=k*2.4,r=.16+.29*(k%6)/6,h=.44+.38*(.5+.5*sin(k*7))
+ part(0,c,x+r*sin(a),h*.56,z+r*cos(a),.069,h*.74,.057,.16*sin(a),0,-.24*sin(a))
+ part(0,0xffeb9f,x+r*sin(a)+.12*sin(a),h*1.27,z+r*cos(a)+.09*sin(a),.058,.076,.056)
+ }
+ }else{
+ for(let k=0;k<12;k++){let f=k*tau/12
+ part(0,c,x+.51*sin(f),.37,z+.51*cos(f),.274,.61,.218,.46,f,.11)
+ part(0,0x542746,x+.51*sin(f),.91,z+.51*cos(f)+.19,.097,.055,.082,.38,f)
+ }}
+ }
  for(let i=0;i<325;i++){let x=rand()*25-12,z=rand()*23-12;part(1,0xc9b393,x,-.04,z,.16,.088,.14,0,x)}
  for(let [i,g] of [new T.SphereGeometry(1,9,7),new T.DodecahedronGeometry(1)].entries()){
  let m=new T.InstancedMesh(g,new T.MeshStandardMaterial({roughness:.68}),pool[i].length)
@@ -2565,11 +2601,7 @@ function buildReef(){
  let s=new T.Mesh(new T.CylinderGeometry(.07+rand()*.48,.81,11,10,1,true),new T.MeshBasicMaterial({color:0x8deee8,transparent:true,opacity:.042,depthWrite:false,blending:T.AdditiveBlending}))
  s.rotation.z=-.38;s.position.set(rand()*24-12,4,rand()*20-13);rays.add(s)
  }
- let school=[]
- for(let i=0;i<28;i++){
- let s=new T.Group;root.add(s);school.push(s)
- for(let j=0;j<2;j++){let m=new T.Mesh(sphere,new T.MeshStandardMaterial({color:j?0xffbd32:i%2?0xffdf66:0x72dbfa}));m.scale.set(j?.015:.05,j?.078:.082,j?.069:.162);m.position.z=j?-.17:0;s.add(m)}
- }
+ let school=makeShoals(root)
  seaFX={bubbles,rays,school,tmp}
  return root
 }
@@ -2596,7 +2628,7 @@ function blue(t){
  tmp.rotation.set(0,0,0);tmp.scale.setScalar(.012+.009*(j%5));tmp.updateMatrix();bubbles.setMatrixAt(j,tmp.matrix)
  }
  bubbles.instanceMatrix.needsUpdate=true
- school.forEach((s,i)=>{let a=t*.21+i*.13,r=6+.46*(i%6);s.position.set(r*sin(a),4.8+.28*(i%6)+.31*sin(i+t),r*cos(a));s.rotation.y=a+Math.PI/2+.14*sin(t*8+i)})
+ school.swim(t)
  cam.position.y=T.MathUtils.clamp(cam.position.y,.45,7.75)
  if(focus)cam.lookAt(focus.m.position.x,focus.m.position.y+focus.h*.48,focus.m.position.z)
  $('#metres').textContent=(8-cam.position.y).toFixed(1)+' m'
@@ -3097,13 +3129,14 @@ function roomTick(dt){
 
 const hub=$('#worldDialog'),records=$('#census')
 let highway=false,route=[],targetStop=null,arrival=null,parked=null,loopRide=false,navMsg='',routeNote='',guideAt=0,nearby=null,headingHome=false
-const roadSegments=[[-46,32,46,32],[46,32,46,-32],[46,-32,-46,-32],[-46,-32,-46,32],[-13,32,-13,-32]]
+const roadSegments=[[-46,32,78,32],[78,32,78,-32],[78,-32,-46,-32],[-46,-32,-46,32],[-13,32,-13,-32]]
 const satellite=[[-30,-47],[0,-47],[30,-47],[-61,0],[0,47],[30,47],[-30,47]]
 const stops=satellite.map(([x,z],i)=>({name:lands[i][0],x:i===3?-46:x,z:i===3?0:Math.sign(z)*32,k:i,tint:lands[i][3]}))
 for(let [i,[x,z]] of centers.entries())stops.push({name:zones[i],x,z:Math.sign(z)*32,zone:i,tint:'#e2efcc'})
-for(let j=0;j<3;j++)stops.push({name:rooms[j],x:46,z:(j-1)*14,hall:j,tint:'#c4e9ea'})
-for(let [i,[x,z]] of [[-46,20],[14,32],[-13,6],[46,25]].entries())stops.push({name:['숲 쉼터','햇살 쉼터','강변 쉼터','바람 쉼터'][i],x,z,rest:true,tint:'#fbe4b6'})
-const roadNodes=[[-46,32],[-13,32],[46,32],[46,-32],[-13,-32],[-46,-32]]
+for(let j=0;j<3;j++)stops.push({name:rooms[j],x:78,z:(j-1)*14,hall:j,tint:'#c4e9ea'})
+for(let [i,[x,z]] of [[-46,20],[14,32],[-13,6],[78,25]].entries())stops.push({name:['숲 쉼터','햇살 쉼터','강변 쉼터','바람 쉼터'][i],x,z,rest:true,tint:'#fbe4b6'})
+stops.push({name:'은빛 폭포',x:61,z:-32,place:5,tint:'#a2e2fa'},{name:'동물 마을',x:55,z:32,place:6,tint:'#ffdd92'},{name:'수련 연못',x:66,z:32,place:7,tint:'#b3eac5'})
+const roadNodes=[[-46,32],[-13,32],[78,32],[78,-32],[-13,-32],[-46,-32]]
 const legs=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]
 const dist2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
 function projection([x,z],[a,b],[c,d]){
@@ -3130,15 +3163,15 @@ function directions(from,to){
  return path.filter((a,j)=>dist2(j?path[j-1]:from,a)>.005)
 }
 function roadMap(small){
- let p=(x,z)=>[x*2.58+189,z*2.32+137],out='<svg viewBox="0 0 378 274" role="img" aria-label="순환도로와 중앙 연결 도로">'
+ let p=(x,z)=>[x*2.045+156,z*2.32+137],out='<svg viewBox="0 0 378 274" role="img" aria-label="순환도로와 중앙 연결 도로">'
  for(let [a,b,c,d] of roadSegments)out+='<line x1="'+p(a,b)[0]+'" y1="'+p(a,b)[1]+'" x2="'+p(c,d)[0]+'" y2="'+p(c,d)[1]+'" stroke="'+(small?'#d1e9d4':'#496c5b')+'" stroke-width="'+(small?8:6)+'" stroke-linecap="round"/>'
  let offset=region<0?[pos.x,pos.z]:[...satellite[region]]
  if(highway&&route.length)out+='<polyline points="'+[offset,...route].map(v=>p(...v).join(',')).join(' ')+'" fill="none" stroke="#fbb342" stroke-width="'+(small?6:4)+'" />'
  stops.forEach((s,i)=>{
- let [x,z]=p(...(i<7?satellite[i]:s.zone!==undefined?centers[s.zone]:s.hall!==undefined?[61,s.z]:[s.x,s.z]))
+ let [x,z]=p(...(i<7?satellite[i]:s.zone!==undefined?centers[s.zone]:s.hall!==undefined?[92,s.z]:s.place===5?[61,-47]:s.place===6?[55,16]:s.place===7?[63,47]:[s.x,s.z]))
  if(small){out+='<circle cx="'+x+'" cy="'+z+'" r="'+(s===targetStop?11:6)+'" fill="'+(s===targetStop?'#ffd253':s.tint)+'"/>';return}
- let w=s.rest?16:s.zone!==undefined?57:s.hall!==undefined?61:51
- out+='<g data-site="'+i+'"><rect x="'+(x-w/2)+'" y="'+(z-10)+'" width="'+w+'" height="20" rx="6" fill="'+s.tint+'" stroke="#477460"/><text x="'+x+'" y="'+(z+4)+'" font-size="'+(s.hall!==undefined?9:10.5)+'" text-anchor="middle" font-weight="bold" fill="#153f34">'+(s.rest?'休':s.name)+'</text></g>'
+ let w=s.rest?16:s.zone!==undefined?50:s.hall!==undefined?56:49
+ out+='<g data-site="'+i+'"><rect x="'+(x-w/2)+'" y="'+(z-10)+'" width="'+w+'" height="20" rx="6" fill="'+s.tint+'" stroke="#477460"/><text x="'+x+'" y="'+(z+4)+'" font-size="'+(s.hall!==undefined?8.65:9.5)+'" text-anchor="middle" font-weight="bold" fill="#153f34">'+(s.rest?'休':s.name)+'</text></g>'
  })
  for(let v of services){let coord=v.sample(v.u),[u,w]=p(coord.x,coord.z)
  out+='<rect x="'+(u-7)+'" y="'+(w-7)+'" width="14" height="14" rx="4" stroke="white" stroke-width="1.7" fill="'+(v.train?'#a7392d':'#24594a')+'"/>'}
@@ -3223,6 +3256,7 @@ function driveWorld(dt,dx,dz){
 function placeAction(s){
  if(!s)return
  if(highway)exitHighway()
+ if(s.place!==undefined){if(s.place===6)showCabin(0);else{toggleRide(false);place(s.place)}return}
  if(s.hall!==undefined){openRoom(s.hall);return}
  if(s.zone!==undefined){go(s.zone);return}
  if(s.k!==undefined){
@@ -3277,7 +3311,128 @@ function buildGround(){
  slab(0xe3c590,(x+X)*.5,.069,(z+Z)*.5,d,.045,w,a)
  for(let i=0;i<d;i+=.92)slab(i%2?0xead5a6:0xf5e0b7,x+dx*i/d,.096,z+dz*i/d,.854,.028,w-.14,a)
  }
- slab(grass,0,-.182,0,152,.271,130)
+ slab(grass,16,-.182,0,184,.271,130)
+// Eastern observation gardens. Residents share the simulation and their original geometry.
+slab(0x87b862,58,-.081,0,38,.153,56)
+for(let z of [-15,-4,4,15,26])path(40,z,74,z,1.56)
+for(let x of [40.6,54,67.6,74.3])path(x,-27,x,27,1.37)
+for(let x of [40.6,54,67.6]){
+ for(let j=-6;j<=6;j++)slab(0xab7346,x,.164,j*.385,2.02,.115,.35)
+ for(let u of [-1,1])fence(x+u*1.02,-2.45,x+u*1.02,2.45)
+}
+for(let j=0;j<110;j++){
+ let x=43+(j%55)*.57,z=(j<55?-1:1)*(1.99+.14*cos(j*3))
+ if([54,67.6].some(cx=>Math.abs(x-cx)<1.22))continue
+ form(4,j%2?0x716c63:0x8b877c,x,.04,z,.25+.09*sin(j),.14+.11*cos(j),.242,j)
+ if(j%4===1)for(let k=0;k<5;k++)form(2,0x88a744,x+.12*sin(k*4),.21,z+.21*cos(k),.026,.62+.31*cos(k+j),.025,0,.24*sin(k))
+}
+for(let j=0;j<20;j++){
+ let o=tracked[j],x=44+j%5*6.68,z=[-22,-11,8,19][Math.floor(j/5)],i=j+25
+ let bank=0x698449,pine=0x395a39,cedar=0x875530,sand=0xe1bd7c
+ let {title,food}=hutInfo[j],big=[32,33,34].includes(i),bird=i>=40
+ let mat=[0x80ae58,0x89b763,0x97bc70,0x7faa55][j%4]
+ slab(mat,x,.016,z+.74,6.56,.046,9.24)
+ fence(x-3.29,z-3.8,x-3.29,z+5.22)
+ fence(x-3.24,z-3.82,x+3.25,z-3.82)
+ fence(x-3.26,z+5.22,x+3.26,z+5.22,2.4)
+ sign(o.name,x+2.12,z+4.62,'#28573f')
+ form(1,0xc9aa69,x,.034,z+1.24,2.28,.029,2.17)
+ for(let h=0;h<7;h++){
+ let a=h*2.4
+ form(4,h%2?pine:bank,x+2.47+.21*sin(a),.47,z+h*.77-3,.52,.39+.34*Math.abs(sin(a)),.54)
+ }
+ let tx=x-2.12,tz=z-1.97
+ form(2,cedar,tx,1.59,tz,.21,3.18,.21)
+ for(let h=0;h<6;h++)form(4,h%2?0x41723b:0x639c43,tx+.69*sin(h*4),3.1+h*.19,tz+.67*cos(h*4),1.08,.98,1.14)
+ if([25,29,30,31,36,41].includes(i)){
+ let burrow=i===25||i===29,ice=i===41,wide=burrow?1.08:1.73,high=burrow?1.26:2.49
+ for(let h=0;h<12;h++){
+ let a=h*Math.PI/11
+ form(4,ice?0xd2edee:burrow?0x97623c:h%2?0x727e7a:0x636864,x+cos(a)*wide,.08+sin(a)*high,z-.35,.41+.14*(h%2),.48,.88,h*.6)
+ }
+ form(1,0x342c26,x,.03,z-.88,wide,high,.41)
+ for(let h=0;h<6;h++)form(4,ice?0xe8fffd:0x7aa041,x+wide*(h-2.5)*.32,high+.33-.073*(h-2.5)**2,z-.6,.49,.3,.67)
+ if(i===41){form(1,0x7ecbdc,x-1,.066,z+2.09,.94,.031,.61)}
+ }else if(bird||i===39||i===38){
+ let high=i===42||i===40?.21:i===38?1.06:1.63
+ if(high>.3){
+ form(2,cedar,x,.87,z,.184,1.75,.184)
+ slab(cedar,x,high-.09,z,2.18,.16,1.87)
+ if(i===38||i===39)for(let h=0;h<5;h++)form(2,cedar,x-.89+h*.44,.67,z+.59,.075,1.44,.075,0,.18)
+ }
+ form(1,sand,x,high,z,.87,.18,.79)
+ for(let h=0;h<54;h++){
+ let a=tau*h/18+.19*Math.floor(h/18),r=.78+.033*Math.floor(h/18)
+ slab(h%2?0xbd853d:0x936234,x+sin(a)*r,high+.112*Math.floor(h/18)+.044*sin(a*3),z+cos(a)*r,.52,.078,.106,a,.096*cos(a*8))
+ }
+ if(bird)for(let h=-1;h<=1;h++)form(1,0xfff0d5,x+h*.25,high+.283,z+.11*cos(h*3),.124,.182,.118)
+ if(i===42){form(1,0x54b7bd,x-1.49,.065,z+1.41,.94,.038,.84)}
+ if(i===38||i===43||i===44)for(let h=0;h<3;h++)slab(cedar,x-.64,1.6+.55*h,z-.84,2.61,.16,.18,h*.37)
+ }else{
+ let w=big?2.18:1.44,h=big?i===33?4.88:3.34:1.97
+ for(let u of [-1,1])for(let v of [-1,1])form(2,cedar,x+u*w*.9,h*.5,z+v*1.14,.129,h,.129)
+ for(let k=0;k<8;k++)slab(k%2?cedar:wood,x,.15+.253*k,z-1.14,w*1.83,.235,.128)
+ for(let u of [-1,1])slab(i===28?pine:i===26||i===27?0xb35131:0xd99e4b,x+u*w*.54,h,z,w*1.29,.225,3.03,0,-u*.34)
+ if(i===28)for(let q=0;q<8;q++)form(2,0x74a539,x+1.8,.95,z+.16*q,.052,2+.64*sin(q),.052,0,.14*sin(q*4))
+ }
+ for(let k=0;k<24;k++)slab(k%3?0xe6bd69:0xc89548,x+.69*sin(k*4),.102+.022*(k%4),z+.42+.41*cos(k*5),.49,.046,.053,k*.61)
+ // Feed troughs have slatted sides and a separate changing food layer.
+ let fx=x+1.27,fz=z+2.57,fy=i===33?1.68:big?.76:bird?.31:.38
+ for(let s of [-1,1]){
+ slab(dark,fx+s*.48,fy*.5,fz,.094,fy,.46)
+ slab(wood,fx,fy,fz+s*.31,1.34,.27,.078)
+ slab(cedar,fx+s*.634,fy,fz,.08,.27,.61)
+ }
+ slab(dark,fx,fy-.116,fz,1.27,.077,.64)
+ let pile=new T.InstancedMesh(food==="고기"?nestStone:sphere,new T.MeshStandardMaterial(),15)
+ for(let k=0;k<15;k++){
+ pivot.position.set((k%5-2)*.216,.071+.081*sin(k*1.67)**2,(Math.floor(k/5)-1)*.167)
+ pivot.rotation.set(.2,k*.37,.19*sin(k));if(food==='잎사귀'){pivot.rotation.x=.46*sin(k);pivot.scale.set(.115,.045,.215)}
+ else if(food==='곡물')pivot.scale.set(.071,.055,.099)
+ else if(food==='물고기')pivot.scale.set(.088,.071,.209)
+ else pivot.scale.set(.121,.103,.145);pivot.updateMatrix();pile.setMatrixAt(k,pivot.matrix)
+ pile.setColorAt(k,new T.Color(hutInfo[j].tint).multiplyScalar(.68+.39*(k%4)/3))
+ }
+ pile.position.set(fx,fy,fz);scene.add(pile)
+ let resident=new T.Mesh(o.m.geometry,o.m.material);resident.userData.entry=o;scene.add(resident)
+ let shade=new T.Mesh(disk,shadowMat);shade.rotation.x=-Math.PI/2;scene.add(shade)
+ cabins.push({x,z,o,resident,pile,shade,fed:-100,title,food})
+}
+sign('동물 마을',58.4,27.1)
+sign('은빛 폭포',63.65,-37)
+path(61,-35,61,-40,2.64)
+for(let j=0;j<19;j++)slab(j%2?0xc08a49:0xd29d62,61,.16,-40.23-j*.24,6.7,.19,.214)
+for(let a of [-1,1])fence(61+a*3.33,-40.15,61+a*3.33,-44.64)
+fence(57.66,-44.62,64.34,-44.62)
+for(let j=0;j<25;j++){
+ let dx=j-12,h=10.2-6*Math.abs(dx/12)+1.36*sin(j*1.61)
+ form(4,j%2?0x5c6a67:0x708482,61+dx,h*.48,-54.86+.026*dx*dx,1.95,h*.63,2.64,.34*j)
+ form(4,0x43774d,61+dx,h,-54.86+.026*dx*dx,1.71,1.17,1.97)
+}
+for(let h=0;h<62;h++){
+ let a=h*tau/62
+ if(Math.abs(sin(a))<.38)continue
+ form(4,h%2?0x697969:0x978f81,61+9.17*sin(a),.25,-47+7.32*cos(a),1.27,.55+.51*sin(a*4)**2,1.32)
+}
+for(let j=0;j<96;j++){
+ let a=j*2.4,r=11+(j%17)*.64,x=61+sin(a)*r,z=-48+cos(a)*r
+ if(z>-38||z<-60||x<43)continue
+ form(2,cedarTone(),x,1.36,z,.189,2.82,.19);for(let k=0;k<3;k++)form(3,k%2?0x367954:0x256c51,x,2.04+k*.98,z,1.33-.19*k,2.12-.19*k,1.33-.19*k)
+}
+function cedarTone(){return 0x775032}
+for(let j=0;j<94;j++){
+ let x=45+(j*37%53)*.81,z=38+(j*43%41)*.49
+ if(Math.abs(x-59)<3||Math.hypot(x-59,z-48)<8.7)continue
+ form(2,wood,x,1.13,z,.16,2.32,.16);form(4,j%2?0x448962:0x7eaa52,x,2.86,z,1.81,1.8,1.73)
+}
+path(59,35,59,42,2.51)
+for(let h=0;h<30;h++){
+ let a=tau*h/30
+ slab(wood,59+7.19*sin(a),.18,48+7.19*cos(a),1.66,.18,1.73,a)
+ form(2,dark,59+8*sin(a),.56,48+8*cos(a),.075,1.12,.075)
+}
+sign('수련 연못',61.6,38)
+
  for(let [x,z,X,Z] of roadSegments){
  let w=Math.abs(X-x),d=Math.abs(Z-z),a=(x+X)/2,b=(z+Z)/2
  slab(0x63665e,a,.006,b,w+6,.28,d+6)
@@ -3287,7 +3442,7 @@ function buildGround(){
  }
  for(let k=2;k<w+d-1;k+=3.36)slab(0xffd77e,x+Math.sign(X-x)*k,.155,z+Math.sign(Z-z)*k,w?1.67:.113,.016,d?1.67:.113)
  }
- for(let x of [-46,-13,46])for(let z of [-32,32])slab(0x71756b,x,.169,z,5.87,.018,5.87)
+ for(let x of [-46,-13,78])for(let z of [-32,32])slab(0x71756b,x,.169,z,5.87,.018,5.87)
  for(let s of [-1,1])fence(-13+3.48*s,-3,-13+3.48*s,3)
  for(let [j,[x,z]] of centers.entries()){
  let side=Math.sign(z),front=z+11.55*side
@@ -3314,21 +3469,21 @@ function buildGround(){
  }
  }
  for(let [i,n] of rooms.entries()){
- let z=(i-1)*14,x=57,c=[0x086c93,0x127361,0xc27139][i]
+ let z=(i-1)*14,x=89,c=[0x086c93,0x127361,0xc27139][i]
  slab(0xffefd0,x,1.95,z,7.9,3.9,10)
  slab(c,x,4.21,z,8.7,.56,10.74)
- slab(c,52.59,3.38,z,2.41,.19,6.452)
+ slab(c,84.59,3.38,z,2.41,.19,6.452)
  for(let s of [-1,1]){
- form(2,white,51.54,1.74,z+s*2.97,.16,3.49,.16)
- slab(0x3a8087,53,1.7,z+s*3.33,.11,1.85,2.41)
- slab(c,52.89,.681,z+s*3.33,.3,.2,2.65)
- slab(0x246068,53,1.35,z+s*.74,.13,2.69,1.42)
+ form(2,white,83.53999999999999,1.74,z+s*2.97,.16,3.49,.16)
+ slab(0x3a8087,85.0,1.7,z+s*3.33,.11,1.85,2.41)
+ slab(c,84.89,.681,z+s*3.33,.3,.2,2.65)
+ slab(0x246068,85.0,1.35,z+s*.74,.13,2.69,1.42)
  }
- path(49,z,53,z,3.45)
- placard(n,51.45,z,3.89,'#174c54',4.75)
+ path(81.0,z,85.0,z,3.45)
+ placard(n,83.45,z,3.89,'#174c54',4.75)
  if(i===1){slab(c,x,5.49,z,.35,2.4,.77);slab(c,x,5.49,z,.35,.77,2.34)}
- if(i===0){form(1,0x4fc2dc,56,5.2,z,.63,.73,1.61);form(1,0xf09c38,56,5.19,z+1.49,.35,.84,.53)}
- if(i===2)for(let j=-1;j<=1;j++)form(1,0x47864b,56,5.11,z+j,.71,1.01,.72)
+ if(i===0){form(1,0x4fc2dc,88.0,5.2,z,.63,.73,1.61);form(1,0xf09c38,88.0,5.19,z+1.49,.35,.84,.53)}
+ if(i===2)for(let j=-1;j<=1;j++)form(1,0x47864b,88.0,5.11,z+j,.71,1.01,.72)
  }
  for(let [n,s] of stops.filter(s=>s.rest).entries()){
  let dx=n===0?-1:n===1?0:n===2?1:1,dz=n===1?1:0
@@ -3347,9 +3502,14 @@ function buildGround(){
  }
  sign(s.name,x-dx*2.74+dz*1.73,z-dz*2.74-dx*1.73,'#78452b')
  }
+ for(let j=0;j<63;j++){
+ let a=j*2.4,x=59+(3+j%9*.38)*sin(a),z=48+(3+j%9*.38)*cos(a)
+ form(1,j%3?0x368c57:0x96be5c,x,.108,z,.269,.022,.223)
+ if(j%3===0)for(let k=0;k<7;k++)form(1,k%2?0xfba1bc:0xffd6ed,x+.11*sin(k*.89),.201,z+.11*cos(k*.89),.063,.117,.065,k,.54)
+ }
  for(let j=0;j<58;j++){
  let a=tau*j/58
- form(4,j%2?0x608677:0x64886a,92*sin(a),1,79*cos(a),12,7+6*sin(5*j),11)
+ form(4,j%2?0x608677:0x64886a,16+108*sin(a),1,87*cos(a),12,7+6*sin(5*j),11)
  }
  for(let i=0;i<parts.length;i++){
  let batch=new T.InstancedMesh(primitives[i],new T.MeshStandardMaterial({roughness:.88}),parts[i].length)
@@ -3542,19 +3702,19 @@ function coach(train,cab){
  scene.add(root);return root
 }
 function line(train){
- let radius=train?6.27:3.62,arc=radius*Math.PI/2,len=4*arc+2*(82+54),direction=train?1:-1
+ let radius=train?6.27:3.62,arc=radius*Math.PI/2,len=4*arc+2*(114+54),direction=train?1:-1
  function sample(u){
  u=((u%len)+len)%len
  let x=-41,z=-27-radius,a=0
- for(let l of [82,54,82,54]){
+ for(let l of [114,54,114,54]){
  let r=Math.min(l,u);x+=r*cos(a);z+=r*sin(a);u-=r;if(u<1e-6)break
  let b=a+Math.min(u,arc)/radius;x+=radius*(sin(b)-sin(a));z+=radius*(cos(a)-cos(b));a=b;u-=arc;if(u<1e-6)break
  }
  return {x,z,y:Math.PI/2-a+(train?0:Math.PI)}
  }
- let ids=train?[0,1,2,13,14,15,5,4,6,3]:[7,8,9,16,10,11,12,15,14,13]
+ let ids=train?[0,1,2,13,14,15,5,4,6,3,20,21,22]:[7,8,9,16,10,11,12,15,14,13,20,21,22]
  let calls=ids.map(id=>{
- let s=stops[id],u=s.z===-32?s.x+41:s.x===46?82+arc+s.z+27:s.z===32?136+2*arc+41-s.x:218+3*arc+27-s.z
+ let s=stops[id],u=s.z===-32?s.x+41:s.x===78?114+arc+s.z+27:s.z===32?168+2*arc+73-s.x:282+3*arc+27-s.z
  return {u,s}
  }).sort((a,b)=>direction*(a.u-b.u))
  let cars=train?[coach(true,true),coach(true,false),coach(true,false)]:[coach(false,false)]
@@ -3736,6 +3896,158 @@ function supper(o){
  if(o===focus||!focus&&m.position.distanceToSquared(pos)<13)rustle(swim?510:bird?1660:1040,.176,.148)
  }
 }
+// Four shoals, each made up of a body, tail, fins and eyes in a shared mesh.
+function makeShoals(root){
+ const pieces=[],seedBody=new T.SphereGeometry(1,10,7),tip=new T.ConeGeometry(1,1,3),d=new T.Object3D
+ function shapePart(g,c,x,y,z,w,h,l,rx=0,rz=0){
+ d.position.set(x,y,z);d.scale.set(w,h,l);d.rotation.set(rx,0,rz);d.updateMatrix()
+ pieces.push([g,c,d.matrix.clone()])
+ }
+ shapePart(seedBody,0xffffff,0,0,0,.069,.139,.255)
+ for(let u of [-1,1]){
+ shapePart(tip,0xfab53e,0,u*.054,-.272,.028,.16,.097,u*.84)
+ shapePart(seedBody,0x142943,u*.054,.028,.149,.017,.028,.029)
+ shapePart(seedBody,0xe0f4ff,u*.066,.037,.159,.008,.009,.008)
+ shapePart(seedBody,0x82bdea,u*.079,-.031,-.016,.012,.045,.107,.44,u*.57)
+ }
+ shapePart(tip,0xffc251,0,.118,-.038,.019,.125,.114,-.64)
+ let P=[],C=[],N=[],I=[]
+ for(let [g,c,m] of pieces){
+ let offset=P.length/3,b=g.clone().applyMatrix4(m),col=new T.Color(c)
+ for(let i=0;i<b.attributes.position.count;i++){
+ let a=V().fromBufferAttribute(b.attributes.position,i);P.push(a.x,a.y,a.z)
+ let v=c===0xffffff&&a.y>-.06&&Math.abs(cos(a.z*23))<.33?.42:1
+ C.push(col.r*v,col.g*v,col.b*v);N.push(...V().fromBufferAttribute(b.attributes.normal,i).toArray())
+ }
+ for(let i of b.index.array)I.push(i+offset)
+ }
+ let geo=new T.BufferGeometry()
+ for(let [key,arr] of [['position',P],['normal',N],['color',C]])geo.setAttribute(key,new T.Float32BufferAttribute(arr,3))
+ geo.setIndex(I)
+ let material=new T.MeshStandardMaterial({vertexColors:true,roughness:.47})
+ material.onBeforeCompile=s=>{
+ s.uniforms.fishTime=time
+ s.vertexShader='uniform float fishTime;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ transformed.x+=.074*sin(fishTime*10.0+position.z*11.0+instanceMatrix[3].z*1.4)*smoothstep(.0,.30,-position.z);`)
+ }
+ let fish=new T.InstancedMesh(geo,material,96);fish.frustumCulled=false;root.add(fish)
+ for(let i=0;i<96;i++)fish.setColorAt(i,new T.Color([0xffd867,0x67ddff,0xff9863,0xa4fbdc][Math.floor(i/24)]))
+ function swim(t){
+ for(let i=0;i<96;i++){
+ let school=Math.floor(i/24),j=i%24,u=t*(.218+school*.027)+school*1.62-j*.031
+ let r=3.4+.86*(j%4)+.54*sin(j*4+u*2)
+ let x=r*sin(u)+1.27*sin(u*2.2),z=r*cos(u)+.58*cos(u*3)
+ let y=1.37+school*1.28+.27*sin(j*.76+t)+.13*(j%6)+.26*sin(u*2)
+ if(school===1){x=2.67*sin(.55*t-.17*j);z=2.68+.5*cos(.53*t-j*.45)+.25*(j%4);y=2.36+.18*(j%5)+.22*sin(t+j)}
+ let dx=x-(cam.position.x-200),dz=z-cam.position.z,dist=Math.hypot(dx,dz)
+ if(dist<1.71){x+=dx*(1.71-dist)/Math.max(.1,dist);z+=dz*(1.71-dist)/Math.max(.1,dist)}
+ d.position.set(x,y,z);d.rotation.set(.093*cos(t+j),Math.atan2(r*cos(u)+2.79*cos(u*2.2),-r*sin(u)-1.74*sin(u*3)),.12*sin(t+j),'YXZ')
+ if(school===1)d.rotation.y=Math.atan2(1.47*cos(.55*t-.17*j),-.265*sin(.53*t-j*.45));d.scale.setScalar(.68+.12*(j%5));d.updateMatrix();fish.setMatrixAt(i,d.matrix)
+ }
+ fish.instanceMatrix.needsUpdate=true
+ }
+ return {fish,swim}
+}
+const cabins=[],hutInfo=['토끼굴','나무집','통나무집','대나무 쉼터','여우굴','바위 동굴','사자 바위굴','그늘막','높은 지붕 쉼터','외양간','건초 쉼터','곰 동굴','볏짚 집','유칼립투스 나무','나무 둥지','볏짚 둥지','얼음 동굴','물가 둥지','열대 나무 둥지','숲속 둥지'].map((title,j)=>{
+ let k=[0,2,2,0,2,2,2,0,0,0,0,2,1,0,1,1,3,1,1,2][j]
+ return {title,food:['잎사귀','곡물','고기','물고기'][k],tint:[0x6dbe38,0xf2b540,0xca5742,0x69bfdf][k]}
+})
+var homeView=null
+function showCabin(j){
+ if(trip>=0)endTrip()
+ if(region>=0)changeLand(-1)
+ stop();toggleRide(false);dialog.close();hub.close()
+ let b=cabins[(j+20)%20];homeView=b
+ over=false;landmark=b.o.name+' · '+b.title;$('#view').textContent='위에서 보기'
+ pos.set(b.x,0,b.z+4.94);yaw=0;pitch=b.o.i===33?.18:.276
+ $('#who').dataset.id='';$('#who').innerHTML='<small>동물 마을　'+(b.o.i-24)+' / 20</small>'+landmark
+ $('#book').hidden=$('#grow').hidden=$('#life').hidden=true;$('#denControl').hidden=false
+ $('#fillBowl').textContent=b.food+' 채우기'
+}
+$('#priorHome').onclick=()=>showCabin(cabins.indexOf(homeView)-1)
+$('#nextHome').onclick=()=>showCabin(cabins.indexOf(homeView)+1)
+$('#exitHome').onclick=()=>stop()
+$('#fillBowl').onclick=()=>{
+ let b=homeView;if(!b||t-b.fed<5)return
+ b.fed=t;b.o.hunger=Math.max(0,b.o.hunger-23);b.o.meals=Math.min(4,b.o.meals+1);callAnimal(b.o)
+}
+function openReef(o){
+ if(trip>=0)endTrip()
+ hub.close();dialog.close();changeLand(2);diveMode(true);pitch=.27;depth=4.65;pos.z=7.3;if(o?.child)look(o)
+}
+$('#visitHomes').onclick=()=>showCabin(0)
+$('#visitReef').onclick=openReef
+$('#visitFalls').onclick=()=>{hub.close();if(trip>=0)endTrip();toggleRide(false);place(5)}
+function estate(t){
+ for(let b of cabins){
+ let {x,z,o,resident:m,pile,shade}=b,seen=region<0&&Math.hypot(x-pos.x,z-pos.z)<24
+ m.visible=shade.visible=pile.visible=seen
+ if(!seen)continue
+ if(!o.m.visible&&Math.hypot(x-pos.x,z-pos.z)<12){o.m.geometry.userData.stride=t*3.9;motion(m,t+b.o.i,t-b.fed>5||t-b.fed<1.8)}
+ let age=t-b.fed,k=T.MathUtils.smoothstep(age,0,1.85)*(1-T.MathUtils.smoothstep(age,4,5.6))
+ let a=.69*t+o.i
+ let ax=.79*sin(a),az=1.52+.49*cos(a)
+ let size=Math.min(o.m.scale.x,1.45/o.m.geometry.boundingBox.max.z, (o.i===33?3.46:2.29)/o.m.geometry.boundingBox.max.y)
+ m.geometry=o.m.geometry;m.scale.setScalar(size)
+ let nose=m.geometry.boundingBox.max.z*size
+ let eatX=1.27-.6*nose,eatZ=2.57-.8*nose
+ m.position.set(x+ax+(eatX-ax)*k,.077+.038*(1-k)*Math.abs(sin(t*5)),z+az+(eatZ-az)*k)
+ let angle=Math.atan2(.71*cos(a),-.41*sin(a))
+ if(age<1.85)angle=Math.atan2(eatX-ax,eatZ-az)
+ m.rotation.set(k*(.18+.12*cos(t*6)),angle+Math.atan2(sin(.645-angle),cos(.645-angle))*k,0,'YXZ')
+ shade.position.set(m.position.x,.076,m.position.z);shade.scale.set(.91*size,1.19*size,1)
+ pile.count=age<5?15-Math.floor(T.MathUtils.smoothstep(age,1.8,5)*12):3
+ if(homeView===b){
+ $('#fillBowl').disabled=age<5;$('#fillBowl').textContent=age<1.82?'다가오는 중':age<5?'먹는 중':b.food+' 채우기'
+ }
+ }
+ if(homeView&&Math.hypot(pos.x-homeView.x,pos.z-homeView.z-4.94)>.56)stop()
+}
+function villageWater(){
+ surface(61,-47.6,8.27,0,true,.094);surface(59,48,6.65,0,true,.085)
+ surface(58.75,0,31.6,3.44,false,.078)
+ for(let j=0;j<3;j++){
+ let x=[58.36,61,63.94][j],h=[6.81,10.02,7.88][j],w=[1.32,3.51,1.78][j]
+ let m=new T.Mesh(new T.PlaneGeometry(w,h,29,23),cascade);m.position.set(x,h/2,-52.24+.32*j);scene.add(m)
+ }
+ const flow=new T.InstancedMesh(sphere,new T.MeshBasicMaterial({color:0xe4ffff,transparent:true,opacity:.79,depthWrite:false}),270)
+ flow.frustumCulled=false;scene.add(flow)
+ const fog=new T.InstancedMesh(mist.geometry,mist.material,56);fog.frustumCulled=false;scene.add(fog)
+ let d=new T.Object3D
+ return t=>{
+ fog.visible=flow.visible=region<0&&pos.x>16
+ if(!flow.visible)return
+ for(let j=0;j<270;j++){
+ let u=(j*.617+t*(j<178?.71:.118))%1
+ if(j<178){
+ let x=61+sin(j*2.9)*3.36
+ d.position.set(x+.57*sin(j)*u,.14+(1+j%7*.237)*4*u*(1-u),-51.24+u*(1.36+j%5*.51))
+ d.scale.setScalar((.027+.014*(j%7))*(1-.69*u))
+ }else{
+ d.position.set(74-52*u,.103,1.41*sin(j*21+u*3));d.scale.set(.084+.041*(j%9),.009,.021)
+ }
+ d.updateMatrix();flow.setMatrixAt(j,d.matrix)
+ }
+ for(let j=0;j<56;j++){
+ let u=(j*.381+t*.39)%1
+ d.position.set(61+3.31*cos(7*j)+u*sin(t),.49+u*2.61,-51+2.2*u);d.scale.set(3.8*sin(u*Math.PI),2.34*sin(u*Math.PI),1);d.quaternion.copy(cam.quaternion);d.updateMatrix();fog.setMatrixAt(j,d.matrix)
+ }
+ d.rotation.set(0,0,0);flow.instanceMatrix.needsUpdate=fog.instanceMatrix.needsUpdate=true
+ }
+}
+const fallsTick=villageWater()
+function eastLens(){
+ if(homeView){
+ let b=homeView,h=b.o.i===33?1.74:.92
+ let range=Math.max(5.3,Math.min(9.4,3.77/cam.aspect))
+ let elev=T.MathUtils.clamp(pitch+.12,.06,1.04)
+ cam.position.set(b.x+sin(yaw)*range*cos(elev),h+range*sin(elev),b.z+1.34+cos(yaw)*range*cos(elev))
+ cam.lookAt(b.x,h,b.z+1.34)
+ for(let sp of signSprites)if(sp.position.x>40)sp.visible=false
+ }else if(landmark==='은빛 폭포'){
+ cam.position.set(61,3.26,-37.1);cam.lookAt(61-sin(yaw),3.26-Math.tan(pitch+.19),-37.1-cos(yaw))
+ }
+}
 let t=0;buildGround();restoreCensus();function loop(ms){
  requestAnimationFrame(loop);if(ms-last<31)return
  let dt=Math.min(.16,(ms-last)/1000);last=ms
@@ -3745,7 +4057,7 @@ let t=0;buildGround();restoreCensus();function loop(ms){
  advancePopulation(dt);transitFrame(dt);if(onboard){}else if(highway)driveWorld(dt,dx,dz);else if(manual)driveFrame(dt,dx,dz);else if(merging)rejoin(dt);else if(trip>=2)rideTrack(dt);else if(touring&&region>=0){elapsed+=dt;let a=elapsed*.17;pos.set(200+7.7*sin(a),0,7.7*cos(a));yaw=a;pitch=.25}else if(touring){
  elapsed+=dt;let order=[0,1,2,5,4,3],a=elapsed*.49,k=Math.floor(a/tau)%6,next=order[(k+1)%6],r=a%tau,u=Math.max(0,(r-4.5)/(tau-4.5));u=u*u*(3-2*u)
  let [cx,cz]=centers[order[k]], [nx,nz]=centers[next];pos.set(cx+(nx-cx)*u+5.9*sin(a),0,cz+(nz-cz)*u+5.9*cos(a));yaw=a+.26;pitch=.34
- }else if(dx||dz){let speed=dt*(trip>=0?2.9:riding?8.4:5.5)/Math.max(1,Math.hypot(dx,dz));if(region>=0){pos.x=T.MathUtils.clamp(pos.x+speed*(dx*cos(yaw)+dz*sin(yaw)),192,208);pos.z=T.MathUtils.clamp(pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw)),-8,8)}else{pos.x=Math.min(72,Math.max(-72,pos.x+speed*(dx*cos(yaw)+dz*sin(yaw))));pos.z=Math.min(60,Math.max(-60,pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw))))}}
+ }else if(dx||dz){let speed=dt*(trip>=0?2.9:riding?8.4:5.5)/Math.max(1,Math.hypot(dx,dz));if(region>=0){pos.x=T.MathUtils.clamp(pos.x+speed*(dx*cos(yaw)+dz*sin(yaw)),diving?188:192,diving?212:208);pos.z=T.MathUtils.clamp(pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw)),diving?-12:-8,diving?12:8)}else{pos.x=Math.min(104,Math.max(-72,pos.x+speed*(dx*cos(yaw)+dz*sin(yaw))));pos.z=Math.min(60,Math.max(-60,pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw))))}}
  if(!focus&&!touring&&!highway&&pos.z>-30&&pos.z<-19.2&&Math.abs(pos.x-13)<5.2){
  if(Math.abs(pos.x-13)<2.7){pos.x=Math.min(14.55,Math.max(11.45,pos.x));pos.z=Math.max(-27.4,pos.z)}
  else pos.x=13+Math.sign(pos.x-13)*5.21
@@ -3815,7 +4127,7 @@ let t=0;buildGround();restoreCensus();function loop(ms){
  else{cam.position.set(pos.x,diving?8-depth:touring?2.34:1.61,pos.z);cam.lookAt(pos.x-sin(yaw)*cos(pitch),cam.position.y-sin(pitch),pos.z-cos(yaw)*cos(pitch))}
  }
  if(!$('nav').children[zone].classList.contains('on')){for(let b of $('nav').children)b.classList.remove('on');$('nav').children[zone].classList.add('on');$('nav').children[zone].scrollIntoView({block:'nearest',inline:'nearest'})}
- sightline();herdFrame(dt,t);falling(t);rideFrame(dt,!!(touring||dx||dz));atmosphere(t);weatherTick(t);if(diving)blue(t);if(onboard)transitCamera();else if(trip>=0)tripFrame(dt,dx,dz);if(!onboard)nearStop();trailTick(t);groundFrame();for(let o of tracked)showOffspring(o);renderer.render(scene,cam)
+ sightline();herdFrame(dt,t);falling(t);rideFrame(dt,!!(touring||dx||dz));atmosphere(t);weatherTick(t);if(diving)blue(t);if(onboard)transitCamera();else if(trip>=0)tripFrame(dt,dx,dz);if(!onboard)nearStop();trailTick(t);groundFrame();estate(t);eastLens();fallsTick(t);for(let o of tracked)showOffspring(o);renderer.render(scene,cam)
 }
 try{await makeRide()}catch(error){console.error(error);$('#ride').disabled=true;$('#ride').textContent='탑승 준비 실패'}
  $('#loading').hidden=true;place(0);$('#hint').hidden=true;requestAnimationFrame(loop)
