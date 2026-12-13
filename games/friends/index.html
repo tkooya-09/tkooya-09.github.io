@@ -18,9 +18,26 @@ section,aside{border-radius:28px;overflow:hidden;box-shadow:0 7px 25px #44379410
 @media(max-width:330px){#zoom,#look{font-size:11px;padding:8px 4px}}
 @media(min-width:761px) and (orientation:portrait){main{height:calc(100dvh - 80px);flex-direction:column}aside{max-width:none;width:100%;height:36%}#grid{grid-template-columns:repeat(7,1fr)}}
 @media(max-width:355px){#look,#zoom{font-size:11px}#actions{gap:3px}}
-header{gap:5px}#garden{background:#dcf5db;color:#195d46;border-radius:14px;padding:8px 12px;font-size:14px;white-space:nowrap}@media(max-width:510px){header a:first-child{font-size:0}header a:first-child:after{content:"‹ 작업실";font-size:12px}#garden{padding:7px;font-size:12px}header h1{font-size:15px}#record{font-size:11px}}@media(max-width:355px){header a:first-child:after{content:"‹";font-size:20px}}#fauna{color:#14567b;background:#d9f1ff;border-radius:14px;padding:8px 12px;white-space:nowrap;font-size:14px}@media(max-width:570px){header{gap:2px}header a:first-child{font-size:0}header a:first-child:after{content:"‹";font-size:22px}#garden,#fauna{font-size:11px;padding:7px 5px}header h1{font-size:14px}#record{font-size:10px}}@media(max-width:350px){#garden,#fauna{padding:6px 2px}header h1{font-size:12px}}</style><header><a href="/#game">‹ 시아작업실</a><h1>별빛섬의 친구들</h1><a id="garden" href="./garden/">🌿 식물원</a><a id="fauna" href="./fauna/">🦋 생물도감</a><span id=record>🏅 0 / 79</span></header>
-<main><section><canvas></canvas><div id=top><b id=name>불러오는 중…</b><b id=count>★ 0 / 5</b></div><div id=hint>손으로 돌려 보세요</div><button id=look>☀ 햇살</button><button id=zoom>+ 확대</button><div id=actions><button id=hello>인사</button><button id=rotate aria-label="회전">↻ 회전</button><button id=play>별 모으기 ▶</button><button id=jump>점프</button></div><div id=win hidden>🌟 별 다섯 개를 모았어요!<br><button id=again>다시 놀기</button> <button id=next>다음 친구</button></div></section>
-<aside><div style="display:flex;justify-content:space-evenly;padding:4px 0 9px;gap:6px;font-size:13px"><a href="./dino/" style="flex:1;text-align:center;background:#fff0ce;color:#8d4e26;border-radius:14px;padding:7px 1px">🦖 공룡도감</a><a href="./eco/" style="flex:1;text-align:center;background:#ddf5db;color:#245939;border-radius:14px;padding:7px 1px">🌿 생태공원</a></div><nav></nav><div id=grid></div></aside></main>
+header{gap:5px}#garden{background:#dcf5db;color:#195d46;border-radius:14px;padding:8px 12px;font-size:14px;white-space:nowrap}@media(max-width:510px){header a:first-child{font-size:0}header a:first-child:after{content:"‹ 작업실";font-size:12px}#garden{padding:7px;font-size:12px}header h1{font-size:15px}#record{font-size:11px}}@media(max-width:355px){header a:first-child:after{content:"‹";font-size:20px}}#fauna{color:#14567b;background:#d9f1ff;border-radius:14px;padding:8px 12px;white-space:nowrap;font-size:14px}@media(max-width:570px){header{gap:2px}header a:first-child{font-size:0}header a:first-child:after{content:"‹";font-size:22px}#garden,#fauna{font-size:11px;padding:7px 5px}header h1{font-size:14px}#record{font-size:10px}}@media(max-width:350px){#garden,#fauna{padding:6px 2px}header h1{font-size:12px}}#zoneShow,#zoneSmall,#zoneDialog button,#newIsland{background:#175f54;color:#fff}#zoneShow{padding:6px;font-size:13px;flex:1;white-space:nowrap}
+#zoneSmall{position:absolute;top:8px;left:8px;font-size:12px;padding:8px;z-index:1}
+#zoneDialog{width:min(410px,94vw);max-height:90dvh;border:0;padding:18px;border-radius:24px;color:#243855;background:#f8fcf9;font:600 14px system-ui}
+#zoneDialog::backdrop{background:#10183680}#zoneDialog div{display:flex;gap:7px;align-items:center;justify-content:space-between;margin-bottom:10px}
+#zoneDialog button,#zoneDialog select,#zoneDialog input{padding:9px;border-radius:12px;min-height:40px;font:inherit}#zoneDialog select,#zoneDialog input{background:white;color:#123e37;border:1px solid #c9dad8;min-width:0;flex:1;width:60px}
+#zoneDialog h2{margin:0;font-size:20px}#zoneDialog #speciesList{display:grid;grid-template-columns:1fr 1fr}
+#speciesList a{background:white;padding:8px;border-radius:10px;color:#275548;font-size:13px}
+#zoneDialog small{display:block;font-size:12px;margin:6px 0;color:#50667b}
+@media(max-width:420px){#zoneSmall{left:4px;font-size:11px;padding:7px}#top:has(~ #zoneSmall:not([hidden])){justify-content:flex-end;padding-right:7px}#win button{font-size:12px;padding:7px}}
+</style><header><a href="/#game">‹ 시아작업실</a><h1>별빛섬의 친구들</h1><a id="garden" href="./garden/">🌿 식물원</a><a id="fauna" href="./fauna/">🦋 생물도감</a><span id=record>🏅 0 / 79</span></header>
+<main><section><canvas></canvas><div id=top><b id=name>불러오는 중…</b><b id=count>★ 0 / 5</b></div><div id=hint>손으로 돌려 보세요</div><button id=zoneSmall hidden>🌿 섬</button><button id=look>☀ 햇살</button><button id=zoom>+ 확대</button><div id=actions><button id=hello>인사</button><button id=rotate aria-label="회전">↻ 회전</button><button id=play>별 모으기 ▶</button><button id=jump>점프</button></div><div id=win hidden>🌟 별 다섯 개를 모았어요!<br><button id=newIsland>다음 섬</button> <button id=again>다시 놀기</button> <button id=next>다음 친구</button></div></section>
+<aside><div style="display:flex;justify-content:space-evenly;padding:4px 0 9px;gap:6px;font-size:13px"><a href="./dino/" style="flex:1;text-align:center;background:#fff0ce;color:#8d4e26;border-radius:14px;padding:7px 1px">🦖 공룡도감</a><button id=zoneShow>🌿 500섬</button><a href="./eco/" style="flex:1;text-align:center;background:#ddf5db;color:#245939;border-radius:14px;padding:7px 1px">🌿 생태공원</a></div><nav></nav><div id=grid></div></aside></main>
+<dialog id=zoneDialog aria-label="별빛섬 자연 탐험"><div><h2>별빛섬 자연 탐험</h2><button id=zoneClose>닫기</button></div>
+<div><span id=albumCount></span><span id=seenHere></span></div>
+<div><button id=zoneBack>‹ 이전 섬</button><b id=zoneNo></b><button id=zoneForward>다음 섬 ›</button></div>
+<div>섬 번호<input id=zoneIndex type=number min=1 max=500 value=1 required aria-label="섬 번호"><button id=zoneGo>탐험 시작</button></div>
+<small>동물 2,500개 · 식물 2,500개 중 만나고 싶은 모형을 골라요.</small>
+<div><select id=chooseSpecies aria-label="종류"></select><input type=number id=variant value=1 min=1 max=100 aria-label="모형 번호" required>번<button id=findHabitat>찾아가기</button></div>
+<small>이 섬에서 만날 친구를 누르면 새 창에서 3D로 볼 수 있어요.</small>
+<div id=speciesList></div><small>다른 섬으로 이동하면 별 모으기를 새로 시작해요.</small></dialog>
 <script type=module>
 const $=s=>document.querySelector(s);
 try{
@@ -631,7 +648,9 @@ const ranges=[[0,79],[1,26],[26,51],[51,76]]
 function list(t){tab=t;$('#grid').replaceChildren();$('nav').replaceChildren();['전체 79','상상 25','동물 25','악당 25'].forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.className=t===j?'active':'';b.onclick=()=>list(j);$('nav').append(b)})
 for(let pos=ranges[t][0];pos<ranges[t][1];pos++){const i=t===0?order[pos]:pos;let b=document.createElement('button');b.innerHTML='<span class="avatar" style="background-position:'+((i%N)*12.5)+'% '+(Math.floor(i/N)*12.5)+'%"></span>'+(done.has(i)?'★ ':'')+names[i];b.dataset.id=i;b.className=i===selected?'active':'';b.onclick=()=>select(i);$('#grid').append(b)}}
 function select(i){if(actor){actor.children[0].rotation.set(0,0,0);scene.remove(actor)};selected=i;actor=catalog[i];scene.add(actor);actor.rotation.set(0,.15,0);$('#name').textContent=names[i];try{localStorage.siaIslandFriend=i}catch{}for(let b of $('#grid').children)b.classList.toggle('active',+b.dataset.id===i);reset(false)}
+let nature;
 function reset(play){
+ nature?.start(play);
  greeting=-1e5;burstAt=-1e5;zoomed=false;$("#look").hidden=play;$('#zoom').textContent='+ 확대';$('#zoom').hidden=play;$('#hello').hidden=play;
  actor.children[0].rotation.set(0,0,0);mode=play;scene.fog.near=play?75:8.6;scene.fog.far=play?110:22;stage.visible=!play;shade.visible=play;spin=false;won=false;score=0;jump=0;target.set(0,0,0);actor.position.set(0,play?0:.375,0);actor.rotation.y=.1;stars.forEach(s=>s.visible=play);$('#record').textContent='🏅 '+done.size+' / 79';$('#win').hidden=true;$('#play').textContent=play?'캐릭터 보기':'별 모으기 ▶';$('#rotate').textContent=play?'다시 시작':'↻ 회전';$('#rotate').setAttribute('aria-label',play?'다시 시작':'회전');$('#hint').textContent=play?'별을 누르거나 방향키로 움직여요':guide;$('#count').textContent=play?'★ 0 / 5':done.has(selected)?'🏅 성공':'No. '+String(selected+1).padStart(2,'0');resize()}
 $('#play').onclick=()=>reset(!mode);$('#rotate').onclick=()=>mode?reset(true):spin=!spin;$('#jump').onclick=()=>jump=performance.now();$('#again').onclick=()=>reset(true);$('#next').onclick=()=>{let i=order[(order.indexOf(selected)+1)%order.length];if(i>=ranges[tab][1]||i<ranges[tab][0])list(0);select(i);$('#grid .active').scrollIntoView({block:'nearest'})}
@@ -721,10 +740,16 @@ function animateActor(t,moving){
  actor.position.y=(mode?0:.375)+(floating?.142+.099*idle:0)+hop*.78+(moving?.085*Math.abs(run):.008*(1+idle))
 }
 
-let last=0;function frame(t){let dt=Math.min(.12,(t-last)/1000);last=t;let p=actor.position,moving=false
+try{
+ const {habitat}=await import('./wildlife.js?v=hd2')
+ nature=habitat(T,world,reset,()=>mode)
+ nature.start(mode)
+ if(new URLSearchParams(location.search).has('island'))reset(true)
+}catch(err){console.warn(err);$('#zoneShow').hidden=true;$('#newIsland').hidden=true}
+let last=0;function frame(t){nature?.tick(t);let dt=Math.min(.12,(t-last)/1000);last=t;let p=actor.position,moving=false
 if(mode&&!won){let x=+keys.has('ArrowRight')-keys.has('ArrowLeft'),z=+keys.has('ArrowDown')-keys.has('ArrowUp');if(x||z)target.set(p.x+x*.25,0,p.z+z*.25).clampLength(0,4.84)
 let dx=target.x-p.x,dz=target.z-p.z,l=Math.hypot(dx,dz);if(l>.015){moving=true;let step=Math.min(1,dt*4.8/l);p.x+=dx*step;p.z+=dz*step;actor.rotation.y=Math.atan2(dx,dz)}else actor.rotation.y*=Math.exp(-dt*7)
-shade.position.set(p.x,.014,p.z);stars.forEach((s,j)=>{s.position.y=.66+.11*Math.sin(t*.005+j);s.rotation.y=.37*Math.sin(t*.004+j);if(s.visible&&Math.hypot(p.x-s.position.x,p.z-s.position.z)<.86){s.visible=false;pop(t);$('#count').textContent='★ '+(++score)+' / 5';jump=t;if(score===5){won=true;done.add(selected);try{localStorage.siaIslandMedals=JSON.stringify([...done])}catch{}$('#win').hidden=false;$('#record').textContent='🏅 '+done.size+' / 79';$('#hint').textContent='성공!';actor.rotation.y=0;let btn=$('#grid .active');if(btn)btn.lastChild.textContent='★ '+names[selected]}}})}
+shade.position.set(p.x,.014,p.z);stars.forEach((s,j)=>{s.position.y=.66+.11*Math.sin(t*.005+j);s.rotation.y=.37*Math.sin(t*.004+j);if(s.visible&&Math.hypot(p.x-s.position.x,p.z-s.position.z)<.86){s.visible=false;nature?.greet(j,t,score===4);pop(t);$('#count').textContent='★ '+(++score)+' / 5';jump=t;if(score===5){won=true;done.add(selected);try{localStorage.siaIslandMedals=JSON.stringify([...done])}catch{}$('#win').hidden=false;$('#record').textContent='🏅 '+done.size+' / 79';$('#hint').textContent='성공!';actor.rotation.y=0;let btn=$('#grid .active');if(btn)btn.lastChild.textContent='★ '+names[selected]}}})}
 if(spin)actor.rotation.y+=dt*1.5;animateActor(t,moving);perform(t);
 const rise=Math.max(0,actor.position.y-(mode?0:.375))
 shadow.material.opacity=Math.max(.24,1.25-1.02*rise)

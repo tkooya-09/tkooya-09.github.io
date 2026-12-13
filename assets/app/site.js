@@ -4,7 +4,7 @@ const ITEMS = [
   {
     "id": "sia-sculta-studio", "type": "platform",
     "title": "SIA 3D 한글 제작소",
-    "desc": "건축물·시설물·자동차·동물·식물·가구 모형 10,000개를 둘러보고 원하는 유형을 내려받으세요.",
+    "desc": "건물·자동차·동물·식물·가구 등 10,000개 모형을 정밀 모드로 살펴보고 GLB로 저장하세요.",
     "addedOn": "2026-12-13", "mark": "SCULTA", "color": "blue",
     "tag": "한글 제작 · 10,000종 · GLB", "url": "https://tkooya-09.github.io/hwaseong-sia-company/sculta/"
   },
@@ -162,7 +162,7 @@ const ITEMS = [
     "id": "sia-friends",
     "type": "game",
     "title": "별빛섬의 친구들",
-    "desc": "코리요·알콩이·달콩이·티렉스를 비롯한 친구 79명 중 한 명을 골라요. 섬을 달리며 별 다섯 개를 모아 보세요!",
+    "desc": "코리요·알콩이·달콩이·티렉스를 비롯한 친구 79명 중 한 명을 골라요. 500개 섬에서 동물과 식물 모형 5,000개를 만나고 별을 모아 보세요!",
     "mark": "STAR ISLAND",
     "color": "blue",
     "tag": "3D 캐릭터 · 별 모으기",
@@ -216,7 +216,7 @@ const ITEMS = [
     "id": "hwaseong-sia-company",
     "type": "game",
     "title": "SIA 드라이브",
-    "desc": "화성시 4개 구의 40개 코스에서 경주하거나, 출발지를 골라 자유롭게 여행하세요.",
+    "desc": "화성시 4개 구의 40개 코스에서 경주하거나 자동차 모형 2,000개가 번갈아 등장하는 도로를 달려 보세요.",
     "repo": "hwaseong-sia-company",
     "mark": "SIA DRIVE",
     "color": "teal",
