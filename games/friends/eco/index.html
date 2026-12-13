@@ -93,6 +93,31 @@ footer{bottom:17px;right:12px;gap:6px}footer button{min-width:0}
 <dialog id="climate"><h3>하늘과 날씨</h3><fieldset id="clockSet"><legend>시간대</legend></fieldset><fieldset id="rainSet"><legend>날씨</legend></fieldset>
 <small>자동으로 두면 공원에서 4분마다 하루가 흐르고 날씨는 계절에 맞춰 45초마다 바뀌어요. 밤에는 더 오래 쉬고, 비바람이 불면 보금자리를 서둘러 지어요.</small><button id="resume">공원으로 돌아가기</button></dialog>
 
+<style>
+#expedition{position:fixed;bottom:165px;left:14px;display:grid;gap:5px;z-index:3}
+#expedition button,#meters{background:#103a34ed;color:white;font-size:12px;padding:11px 13px;border-radius:14px}
+#expedition #travel{background:#ffdf84;color:#163a30}
+#habitats{width:min(430px,94vw);max-height:84dvh;overflow:auto}
+#habitats section{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+#habitats section button{text-align:left;white-space:normal;padding:14px 10px;font-size:16px;color:#123e36}
+#habitats small{display:block;font-size:11px;margin-top:4px;line-height:1.5}
+#habitats details{font-size:12px;line-height:1.7;margin-top:14px}#habitats a{padding:1px;box-shadow:none;text-decoration:underline;background:none;color:#127368;font-size:12px}
+#habitats ul{padding-left:16px}#residents{display:flex;flex-wrap:wrap;gap:5px}#residents button{padding:9px;background:#def2e2}
+#meters{position:fixed;bottom:259px;left:14px;padding:9px 12px;line-height:1.7;pointer-events:none}
+#meters progress{width:65px;accent-color:#fcbe5a}#meters progress:last-of-type{accent-color:#78e2ad}
+#meters small{color:#bbebde}#meters[hidden]{display:none}
+@media(max-width:950px) and (min-width:721px){#expedition{bottom:18px;left:166px}#meters{bottom:106px;left:166px}}
+@media(max-height:510px){#expedition{bottom:8px;left:121px}#expedition button{padding:8px}#meters{left:10px;bottom:112px;font-size:10px}}
+</style>
+<div id="expedition"><button id="soundOn">소리 켜기</button><button id="travel">서식지 6곳 ▴</button></div>
+<div id="meters" hidden></div>
+<dialog id="habitats"><div><b>서식지 탐험</b><button id="closeH">닫기 ✕</button></div>
+<small>가고 싶은 곳을 골라요. 동물을 누르면 하루를 따라갈 수 있어요.</small>
+<section id="dest"></section><div id="residents"></div><button id="backPark" style="width:100%;background:#ffe497;margin-top:12px">기존 공원으로 돌아가기</button>
+<details><summary>자연의 소리 · 녹음 출처와 이용 조건</summary>
+동물 21종과 환경음 6종의 녹음을 발췌해 음량을 조절하고 MP3로 변환했습니다. 각 편집본에는 원본과 같은 이용 조건이 적용됩니다. 북극과 사막의 변형 모델에는 기본 동물의 대표 소리를 사용해요. 돌고래는 합성 효과음, 바다거북·흰동가리·문어는 환경음을 들려줘요.
+<ul><li>토끼 · “Rabbit oinks and squeaks” by kessir via Wikimedia Commons, CC0 1.0 (public domain dedication) <a href="https://commons.wikimedia.org/wiki/File:Rabbit_oinks_and_squeaks.wav">원본</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">이용 조건</a></li><li>고양이 · cat meow II · <a href="https://www.freesound.org/people/tuberatanka/sounds/110010/">tuberatanka</a> · CC0</li><li>강아지 · rose_bark.wav · <a href="https://www.freesound.org/people/nfrae/sounds/100032/">nfrae</a> · CC0</li><li>판다 · <a href="https://commons.wikimedia.org/wiki/File:Giant_panda_twittering.ogg">Wikimedia Commons</a> · Mizunoryu · Public domain</li><li>여우 · <a href="https://commons.wikimedia.org/wiki/File:Bellender_Fuchs.ogg">Wikimedia Commons</a> · Jugrü · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li>호랑이 · “439280 schots angry-tiger” by schots via Wikimedia Commons, CC0 1.0 (public domain dedication) <a href="https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav">원본</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">이용 조건</a></li><li>사자 · Recording by Damien Wallace via iNaturalist (Southern Lion, observation 303066452), CC0 1.0 (public domain dedication) <a href="https://www.inaturalist.org/observations/303066452">원본</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">이용 조건</a></li><li>코끼리 · “Loxodonta africana oral rumble visualized with acoustic camera (25fps) - pone.0048907.s003” by Stoeger A, Heilmann G, Zeppelzauer M, Ganswindt A, Hensman S, Charlton B via Wikimedia Commons, CC BY 2.5 <a href="https://commons.wikimedia.org/wiki/File:Loxodonta_africana_oral_rumble_visualized_with_acoustic_camera_(25fps)_-_pone.0048907.s003.ogv">원본</a> · <a href="https://creativecommons.org/licenses/by/2.5">이용 조건</a></li><li>기린 · “Giraffehum3” by Anton Baotic, Florian Sicks and Angela S. Stoeger via Wikimedia Commons, CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Giraffehum3.oga">원본</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">이용 조건</a></li><li>젖소 · “Single Cow Moo” by MichaeltheFox8621 via Wikimedia Commons, CC BY-SA 4.0 <a href="https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg">원본</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">이용 조건</a></li><li>사슴 · <a href="https://commons.wikimedia.org/wiki/File:Red_Deer_(Cervus_elaphus)_(W1CDR0001424_BD3).ogg">Wikimedia Commons</a> · Lawrence Shove · © The British Library Board · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li>곰 · “Bear growl” by Shizhao via Wikimedia Commons, CC BY 3.0 <a href="https://commons.wikimedia.org/wiki/File:Bear_growl.ogg">원본</a> · <a href="https://creativecommons.org/licenses/by/3.0">이용 조건</a></li><li>돼지 · Pigs in an intensive pigs farming, in Texas, USA. · <a href="https://www.freesound.org/people/felix.blume/sounds/208757/">felix.blume</a> · CC0</li><li>코알라 · “Perception-of-Male-Caller-Identity-in-Koalas-(Phascolarctos-cinereus)-Acoustic-Analysis-and-pone.0020329.s001” by Charlton B, Ellis W, McKinnon A, Brumm J, Nilsson K, Fitch W via Wikimedia Commons, CC BY 2.5 <a href="https://commons.wikimedia.org/wiki/File:Perception-of-Male-Caller-Identity-in-Koalas-(Phascolarctos-cinereus)-Acoustic-Analysis-and-pone.0020329.s001.ogv">원본</a> · <a href="https://creativecommons.org/licenses/by/2.5">이용 조건</a></li><li>다람쥐 · <a href="https://commons.wikimedia.org/wiki/File:Grey_Squirrel_(Sciurus_carolinensis)_(W1CDR0001470_BD12).ogg">Wikimedia Commons</a> · Aubrey John Williams · © The British Library Board · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li>병아리 · <a href="https://commons.wikimedia.org/wiki/File:%E0%A6%AE%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9A%E0%A6%BE%E0%A6%B0_%E0%A6%A1%E0%A6%BE%E0%A6%95.oga">Wikimedia Commons</a> · Md. Tahmid Hossain · CC0</li><li>펭귄 · Recording by steve b via iNaturalist (Emperor Penguin, observation 200575498), CC0 1.0 (public domain dedication) <a href="https://www.inaturalist.org/observations/200575498">원본</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">이용 조건</a></li><li>오리 · Recording © Kyle Eaton via iNaturalist (Mallard, observation 108656201), CC BY 4.0 <a href="https://www.inaturalist.org/observations/108656201">원본</a> · <a href="https://creativecommons.org/licenses/by/4.0/">이용 조건</a></li><li>앵무새 · Recording by thankyou via iNaturalist (Sulphur-crested Cockatoo, observation 33938656), CC0 1.0 (public domain dedication) <a href="https://www.inaturalist.org/observations/33938656">원본</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">이용 조건</a></li><li>부엉이 · <a href="https://commons.wikimedia.org/wiki/File:BuboBuboMariankaSlovakia2012.ogg">Wikimedia Commons</a> · Michal Noga · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li>고래 · “Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s003” by Garland E, Gedamke J, Rekdahl M, Noad M, Garrigue C, Gales N via Wikimedia Commons, CC BY 2.5 <a href="https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s003.oga">원본</a> · <a href="https://creativecommons.org/licenses/by/2.5">이용 조건</a></li><li>비 · Louisiana Rain 1.wav · <a href="https://www.freesound.org/people/uberhuberman/sounds/21189/">uberhuberman</a> · CC0</li><li>파도 · Waves in sea.wav · <a href="https://www.freesound.org/people/Ryding/sounds/125966/">Ryding</a> · CC0</li><li>귀뚜라미 · emmentaler crickets.wav · <a href="https://www.freesound.org/people/Zozzy/sounds/59102/">Zozzy</a> · CC0</li><li>새소리 · bird chirps.wav · <a href="https://www.freesound.org/people/keweldog/sounds/181132/">keweldog</a> · CC0</li><li>바람 · wind3.wav · <a href="https://www.freesound.org/people/eliasheuninck/sounds/29532/">eliasheuninck</a> · CC0</li><li>물방울 · water-drip-rhythm.aif · <a href="https://www.freesound.org/people/alienistcog/sounds/124564/">alienistcog</a> · CC0</li></ul><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> · <a href="https://zoosounds.org/sources/">ZooSounds</a></details></dialog>
+<script src="./park-audio.js"></script>
 <script type=module>
 const $=s=>document.querySelector(s)
 try{
@@ -1426,7 +1451,7 @@ function prepareLife(o){
  if(o.type!==1||o.i<25)return
  let child=fauna.bake(o.i);young(child.geometry,1,o.i,0)
  child.userData.entry=o;child.visible=false;scene.add(child);o.child=child
- let food=new T.Group;scene.add(food);o.food=food
+ let food=new T.Group;scene.add(food);o.food=food;o.hunger=42+o.i%7*5;o.energy=78+o.i%5*4;o.goal=null
  let fish=[26,29,30,31,41,44,45,47,48,49].includes(o.i)
  let c=fish?0x70c8ef:0x85cf3d
  for(let j=-1;j<2;j++){let f=new T.Mesh(sphere,new T.MeshStandardMaterial({color:c}));f.scale.set(.098,.115,.224);f.position.set(.104*j,.024,.03*j);f.rotation.y=j*.62;food.add(f)}
@@ -1573,7 +1598,7 @@ function weatherTick(timeNow){
  const cycle=((timeNow-clockStart)/240+.4)%1,hours=lightChoice?[0,6.15,12,17.85,23][lightChoice]:cycle*24
  const elevation=sin((hours-6)*Math.PI/12),day=T.MathUtils.smoothstep(elevation,-.29,.26),gold=1-T.MathUtils.smoothstep(Math.abs(elevation),0,.37)
  lightMode=lightChoice||(gold>.21?(hours<12?1:3):day>.5?2:4)
- skyMode=skyChoice||[[1,2,1,3],[1,1,2,1],[1,3,1,2],[1,4,3,1]][season][Math.floor(timeNow/45)%4]
+ skyMode=skyChoice||(region===5?4:region===4||region===2?1:0)||[[1,2,1,3],[1,1,2,1],[1,3,1,2],[1,4,3,1]][season][Math.floor(timeNow/45)%4]
  let storm=skyMode===4,rain=skyMode===2,fog=skyMode===3
  airSpeed=(storm?1.48:rain?.88:.39)*(.83+.17*sin(timeNow*1.7))
  coatWind.value=airSpeed;coatClock.value=timeNow
@@ -1588,8 +1613,8 @@ function weatherTick(timeNow){
  hemi.color.setHex(0x94b8fb).lerp(new T.Color(0xfffce6),day)
  hemi.groundColor.setHex(0x647ca2).lerp(new T.Color(0xc4d3dd),day)
  haze.color.copy(fogBase.setHex([0xc8e3d7,0xabe1ed,0xf9d5ad,0xd4e5f2][season])).lerp(mistGray,skyData.cloudy.value).lerp(fogDark,1-day)
- haze.density=fog?.105:storm?.082:rain?.053:.037
- fallen.visible=!storm
+ haze.density=fog?.105:storm?(region===5?.049:.082):rain?.053:.037
+ fallen.visible=!storm&&region<2
  precip.visible=rain||storm
  if(!precip.visible)return
  precip.material.color.setHex(storm?0xf3fbff:0x9fd9ff)
@@ -1644,6 +1669,7 @@ function lifeLabel(o){
 }
 function phaseOf(o,dt){
  if(!o.child||o.age!==2)return 0
+ needs(o,dt);if(o.goal){o.state=0;return 0}
  const q=o.clock,storm=skyMode===2||skyMode===4
  let rate=(.89+(o.i%6)*.042)
  if(q<14&&storm)rate*=1.46
@@ -1686,6 +1712,10 @@ function family(o,t,dt){
  m.rotation.x=S===5?.19+.18*sin(t*6):S===1?.15+.095*sin(t*5):S===6?.13+.11*sin(3*t):0
  m.rotation.z=S===6?-.09+.048*sin(t*3):.13*rest
  if(S===5||S===6)m.rotation.y+=.76+.16*sin(t*2.5)
+ if(o.goal){
+ let [x,z]=region<0?centers[o.zone]:[200,0],a=o.goal,reach=Math.min(.99,m.geometry.boundingBox.max.z*body)+.04
+ f.position.set(x+o.r*sin(a)+reach*cos(a),.16,z+o.r*cos(a)-reach*sin(a));f.visible=true;f.scale.setScalar(.89);f.rotation.y=a
+ }
  if(S===1){
  f.visible=true
  let reach=Math.min(.99,m.geometry.boundingBox.max.z*body)
@@ -1728,7 +1758,7 @@ act.onclick=()=>{
  let o=focus;if(!o||activeCare&&t-activeCare.start<.85)return
  let n=affection[o.id]=Math.min(9999,(Number(affection[o.id])||0)+1)
  try{localStorage.setItem('islandNature1',JSON.stringify(affection))}catch{}
- activeCare={o,start:t}
+ activeCare={o,start:t};callAnimal(o);if(o.child){o.hunger=Math.max(0,o.hunger-34);o.goal=null}
  if(o.child&&o.age===2){if(o.clock>=35){o.gift=3;o.meals++}else if(o.clock<23)o.clock=14.1;else o.clock=Math.min(34.99,o.clock+1);phaseOf(o,0)}
  confetti.material.color.setHex(!o.type?0x52c6ff:o.type===1&&o.i<25?0xffcb36:0xff8656)
  paintCare()
@@ -1765,11 +1795,11 @@ function careFrame(){
 
 function showLife(o){
  let state=o.child&&o.age===2?o.state:-1,key=season+'-'+o.id+'-'+o.age+'-'+state+'-'+(o.egg?.visible||false)
- key+=lifeLabel(o);if(o.pack&&o.age===2)key+=behaviour(o,t)+closeView; if($('#who').dataset.id===key)return
+ key+=String(!!o.goal)+lifeLabel(o);if(o.pack&&o.age===2)key+=behaviour(o,t)+closeView; if($('#who').dataset.id===key)return
  $('#who').dataset.id=key
  let stateName=state<0?'':o.egg.visible?'🥚 부화 준비':state===2?'💤 잠자는 중':state===4?(o.i>=45?'함께 헤엄치기':'함께 산책'):state===0&&o.i>=45?'헤엄치는 중':statusText[state]
  if(o.pack&&o.age===2&&!closeView&&!o.egg.visible&&state!==3&&state!==2)stateName=behaviour(o,t)
- stateName=lifeLabel(o)||stateName;$('#who').innerHTML='<small>'+zones[o.zone]+(stateName?' · '+stateName:'')+'</small>'+o.name+'<br><small>'+measure(o.type,o.i,o.age).label+'</small>'
+ stateName=o.goal?'먹이 찾기':lifeLabel(o)||stateName;$('#who').innerHTML='<small>'+(region<0?zones[o.zone]:lands[region][0])+(stateName?' · '+stateName:'')+'</small>'+localName(o)+'<br><small>'+measure(o.type,o.i,o.age).label+'</small>'
  $('#book').href='../'+paths[o.type]+'/?stage='+o.age+'&season='+season+'#'+o.i
  $('#grow').hidden=!grows(o.type,o.i);$('#grow').textContent=ageNames[o.age]+' ▾'
  $('#life').hidden=!o.child||o.age!==2;lifeTarget=o
@@ -1778,7 +1808,7 @@ function setGrowth(o,age){
  const m=o.m,prev=m.geometry
  if(o.age!==age){
  let g=[flora,fauna,dinos][o.type].bake(o.i).geometry
- young(g,o.type,o.i,age);o.age=age;m.geometry=g;prev.dispose()
+ young(g,o.type,o.i,age);o.age=age;m.geometry=g;prev.dispose();o.goal=null;o.napReturn=0;tint(o)
  let scale=parkScale(g,o.type,o.i,age)
  m.scale.setScalar(scale);o.h=g.boundingBox.max.y*scale;o.shadow.scale.set(scale*1.38,scale*1.17,1)
  m.rotation.x=m.rotation.z=0;o.state=0;o.clock=0;o.meals=0;o.gift=0
@@ -1794,7 +1824,7 @@ $('#grow').onclick=()=>{
 $('#life').onclick=()=>{atlas.hidden=true;
  let o=lifeTarget;if(!o?.child)return
  $('#title').textContent=o.name+'의 하루 · '+o.generation+'번째 가족';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
- ;['산책','먹이 먹기','잠자기','새끼 만나기','가족 이동',o.home.label+' 짓기','새끼 돌보기','독립 연습'].forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{o.gift=0;o.home.fixed=false;o.clock=[0,14,30,35,54,23,41,78][j];phaseOf(o,0);look(o)};$('#list').append(b)})
+ ;['산책','먹이 먹기','잠자기','새끼 만나기','가족 이동',o.home.label+' 짓기','새끼 돌보기','독립 연습','먹이 찾기'].forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{o.goal=null;o.napReturn=0;if(j===8){o.hunger=78;forage(o);look(o);return}o.gift=0;o.home.fixed=false;o.clock=[0,14,30,35,54,23,41,78][j];phaseOf(o,0);look(o)};$('#list').append(b)})
  dialog.showModal()
 }
 async function koriyo(){
@@ -1868,7 +1898,7 @@ $('#ride').onclick=()=>{
  if(!riding){over=false;$('#view').textContent='위에서 보기';pitch=.2}
  toggleRide(!riding)
 }
-function place(k){
+function place(k){if(region>=0)changeLand(-1);
  stop();let [n,x,z,y,p]=places[k];landmark=n;pos.set(x,0,z);yaw=y;pitch=p;over=false;$('#view').textContent='위에서 보기'
  dialog.close();$('#hint').hidden=true;$('#who').dataset.id='';$('#who').innerHTML='<small>자연 탐험</small>'+n;$('#grow').hidden=true;$('#life').hidden=true;$('#book').hidden=true
 }
@@ -1896,11 +1926,11 @@ $('#back').onclick=()=>album.close()
 
 function label(o){$('#book').hidden=false;showLife(o)}
 function stop(){landmark=null;touring=false;$('#tour').classList.remove('on');$('#tour').textContent='자동 산책';focus=null}
-function look(o){
+function look(o){if(!members(o))changeLand(-1);callAnimal(o);
  stop();toggleRide(false);focus=o;careFrame();zone=o.zone;label(o);over=false;$('#view').textContent='위에서 보기';pitch=!o.type&&o.i<20?.91:o.type===1&&o.i<25?.43:.23
  yaw=(o.child?o.phase+o.progress+Math.PI/2:o.m.rotation.y)+(o.type===2?.98:o.type===0?.42:o.home&&o.clock>=23&&o.clock<51?.18:.59);$('#hint').hidden=true;dialog.close()
 }
-function go(i){look(perZone[i].find(o=>o.type===1&&(i!==3||o.i===45))||perZone[i][0])}
+function go(i){if(region>=0)changeLand(-1);look(perZone[i].find(o=>o.type===1&&(i!==3||o.i===45))||perZone[i][0])}
 zones.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>go(j);$('nav').append(b)})
 const atlas=document.createElement('div')
 atlas.id='atlas'
@@ -1925,7 +1955,7 @@ zones.forEach((n,j)=>{
 })
 function mapPosition(){
  let marker=$('#mark');if(!marker){marker=document.createElement('span');marker.id='mark';marker.style.cssText='z-index:2;position:absolute;width:11px;height:11px;background:#ff6743;box-shadow:0 0 0 4px #ff9e397a;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none';atlas.append(marker)}
- marker.style.left=Math.min(98,Math.max(2,50+pos.x*5.33/4.2))+'%';marker.style.top=Math.min(96,Math.max(4,50+pos.z*3.48/1.8))+'%'
+ marker.hidden=region>=0;marker.style.left=Math.min(98,Math.max(2,50+pos.x*5.33/4.2))+'%';marker.style.top=Math.min(96,Math.max(4,50+pos.z*3.48/1.8))+'%'
  let dot=$('#you');dot.style.display='none';dot.setAttribute('cx',Math.min(411,Math.max(9,210+pos.x*5.33)));dot.setAttribute('cy',Math.min(171,Math.max(9,90+pos.z*3.48)))
 }
 
@@ -1943,8 +1973,9 @@ $('#find').onclick=()=>{atlas.hidden=true;
 }
 $('input').oninput=results;$('#close').onclick=()=>dialog.close()
 $('#map').onclick=()=>{atlas.hidden=false;mapPosition();
- $('#title').textContent='구역 지도 · 🔸 현재 위치';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
+ $('#title').textContent=region>=0?'기존 공원 지도':'구역 지도 · 🔸 현재 위치';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
  for(let j of [3,4,5,0,1,2]){let b=document.createElement('button');b.textContent=zones[j]+' · '+perZone[j].length+'종';b.style.background='#'+colors[j].toString(16);b.hidden=true;b.onclick=()=>go(j);$('#list').append(b)}
+ let explore=document.createElement('button');explore.textContent='서식지 6곳';explore.onclick=()=>{dialog.close();$('#travel').click()};$('#list').append(explore)
  places.forEach(([n],k)=>{let b=document.createElement('button');b.style.background=k<3?'#b7edf9':'#e3d8ff';b.dataset.place=["💦","🌉","🪷","⛰️","💎"][k];b.textContent=n;b.onclick=()=>place(k);$('#list').append(b)})
  dialog.showModal()
 }
@@ -1955,7 +1986,7 @@ stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stop();stick.onpoin
 stick.onpointermove=e=>{if(!stick.hasPointerCapture(e.pointerId))return
  let b=stick.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,z=e.clientY-b.y-b.height/2,l=Math.max(32,Math.hypot(x,z));joy=[x/l,z/l];$('#pad').style.transform='translate('+32*joy[0]+'px,'+32*joy[1]+'px)'}
 stick.onlostpointercapture=()=>{joy=[0,0];$('#pad').style.transform=''}
-onkeydown=e=>{if(dialog.open||album.open||climate.open)return;if(/^(Arrow|Key[WASD])/.test(e.code)){e.preventDefault();stop();keys.add(e.code)}}
+onkeydown=e=>{if(dialog.open||album.open||climate.open||hab.open)return;if(/^(Arrow|Key[WASD])/.test(e.code)){e.preventDefault();stop();keys.add(e.code)}}
 onkeyup=e=>keys.delete(e.code);onblur=()=>keys.clear()
 canvas.onpointerdown=e=>{if(touring)stop();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
 canvas.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.009;pitch=Math.min(1.16,Math.max(-.46,drag[3]+(e.clientY-drag[1])*.007))}}
@@ -1990,34 +2021,211 @@ function sightline(){
  for(const [batch,j,mat] of tree.pieces){batch.setMatrixAt(j,hide?folded:mat);batch.instanceMatrix.needsUpdate=true}
  }
 }
+const lands=[
+ ['산','전나무 능선',[35,36,39,44,25],'#d2e8c9','wind'],
+ ['계곡','폭포와 징검돌',[42,35,25,39,3],'#b8ecec','drip'],
+ ['바다','산호와 파도',[49,46,47,48,45],'#bde5f9','sea'],
+ ['열대우림','야자수와 덩굴',[30,43,32,18,0],'#a9e3c0','birds'],
+ ['사막','붉은 바위 협곡',[29,4,7,6],'#ffe0ab','wind'],
+ ['북극','빙산과 눈밭',[36,29,25],'#deeafa','wind']
+]
+const hab=$('#habitats'),scenery=[],members=o=>region<0||o.type===1&&lands[region][2].includes(o.i)
+let region=-1
+function localName(o){return (region===5?({36:'북극곰',29:'북극여우',25:'북극토끼'})[o.i]:region===4&&o.i===29?'사막여우':'')||o.name}
+function tint(o){
+ if(!o.child)return
+ for(let f of o.food.children)f.material.color.setHex([26,29,30,31,41,44,45,47,48,49].includes(o.i)||o.i===36&&region===5?0x70c8ef:0x85cf3d)
+ for(let m of [o.m,o.child]){
+ let g=m.geometry,c=g.attributes.color;if(!c)continue
+ if(g.originalCoat){g.setAttribute('color',g.originalCoat);delete g.originalCoat;c=g.attributes.color}
+ if(members(o)&&localName(o)!==o.name){
+ g.originalCoat=c;let b=c.clone()
+ for(let j=0;j<c.count;j++){let x=c.getX(j),y=c.getY(j),z=c.getZ(j),l=Math.max(x,y,z)
+ if(l>.041&&l<.88){let h=.68+.29*l;b.setXYZ(j,h,region===5?h*.99:h*.69,region===5?h*.94:h*.32)}}
+ g.setAttribute('color',b)
+ }
+ }
+}
+function landscape(k){
+ let group=new T.Group;scene.add(group);group.position.x=200
+ let seed=471+k,rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ let shapes=[new T.DodecahedronGeometry(1,0),new T.ConeGeometry(1,2,11),new T.CylinderGeometry(.86,1,2,10),new T.SphereGeometry(1,10,7),new T.BoxGeometry(2,2,2)],lists=shapes.map(()=>[]),d=new T.Object3D
+ function add(i,c,x,y,z,w,h,l,rx=0,ry=0,rz=0){d.position.set(x,y,z);d.scale.set(w,h,l);d.rotation.set(rx,ry,rz,'YXZ');d.updateMatrix();lists[i].push([d.matrix.clone(),new T.Color(c).multiplyScalar(.75+.32*rand())])}
+ function water(x,z,w,h,y){let m=new T.Mesh(new T.PlaneGeometry(w,h),rippleMaterial);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);group.add(m)}
+ let floor=[0x749655,0x89aa69,0x1e9caf,0x477c42,0xedb86c,0xf3f9fc][k],rock=[0x697470,0x667a72,0x528279,0x315b39,0xb54d2d,0x99d8f2][k]
+ add(2,floor,0,-.11,0,52,.13,52)
+ if(k===2)water(0,0,90,90,.04)
+ if(k===1){water(0,-8,7,19,.039);water(-10,0,19,3,.04)
+ for(let j=-1;j<=1;j++){let h=7+1.8*cos(j*2),m=new T.Mesh(new T.PlaneGeometry(2,h,30,24),cascade);m.position.set(j*1.98,h/2,-12-.43*Math.abs(j));group.add(m)}
+ for(let j=0;j<52;j++)add(3,0xd6ffff,6*rand()-3,.11,-12+rand(),.36,rand()*.42,.44)}
+ if(k===5)water(0,-25,65,27,.042)
+ for(let j=0;j<58;j++){
+ let a=j*2.4,r=21+14*rand(),x=r*sin(a),z=r*cos(a),h=4+rand()*12
+ if(k===2){add(0,rock,x,-1,z,6,h*.29,4);continue}
+ if(k===4){for(let b=0;b<5;b++)add(2,[0x9f4020,0xc95b30,0xdc7740,0xad4526,0xee9456][b],x,h*b*.185,z,5-b*.46,h*.108,4-b*.28,0,a);continue}
+ add(k===0?1:0,rock,x,0,z,7,h,7,0,a)
+ if(k===0)add(1,0xf4f7fc,x,h*.74,z,2.01,h*.28,2.01,0,a)
+ if(k===5)add(0,0xe0f5ff,x,h*.55,z,5,h*.57,5,0,a)
+ }
+ for(let j=0;j<136;j++){
+ let a=j*2.4,r=9.6+rand()*11,x=r*sin(a),z=r*cos(a),h=2+rand()*6
+ if(k===1&&z<0&&Math.abs(x)<3.3)continue
+ add(0,rock,x,-.24,z,1.8,.54+rand()*(k===1?3:1.1),1.9,.1,a)
+ if(k===0||k===1){add(2,0x603d2a,x,h*.3,z,.15,h*.3,.15)
+ for(let l=0;l<4;l++)add(1,[0x174d37,0x206346,0x357854,0x51874a][l],x,h*(.41+.155*l),z,h*(.24-.038*l),h*.23,h*(.24-.038*l),0,a)}
+ if(k===3){add(2,0x503f24,x,h*.5,z,.27,h*.5,.27)
+ for(let l=0;l<10;l++){let u=l*.628+a;add(3,l%2?0x3b993f:0x236434,x+1.26*sin(u),h,z+1.26*cos(u),.58,.15,1.76,.22,u);if(l%4===0)add(2,0x43672c,x+1.6*sin(u),h*.68,z+1.6*cos(u),.038,h*.31,.042)}}
+ if(k===5)add(0,0xbdeafa,x,.08,z,1,h*.43,1,.18,a)
+ }
+ if(k===4){for(let j=0;j<24;j++){let a=j*Math.PI/23;add(0,0xc65b2d,6*cos(a),6.8*sin(a),-10,1.52,1.7,1.87,0,a)}
+ for(let j=0;j<27;j++){let x=rand()*36-18;add(3,0xe29f54,x,-.5,-14-rand()*6,7,1.6+rand()*2,6)}}
+ for(let j=0;j<135;j++){
+ let a=j*2.4,r=6.5+rand()*5,x=r*sin(a),z=r*cos(a),h=.54+rand()*1.9
+ if(Math.abs(x)<(z>0?3.6:2.5))continue
+ if(k===4&&j%4===1){let c=0x408362;add(2,c,x,h*.5,z,.16,h*.5,.16);add(3,c,x,h,z,.14,.16,.14)
+ for(let s of [-1,1]){let y=h*(.44+s*.09);add(3,c,x+s*.21,y,z,.29,.12,.12);add(3,c,x+s*.4,y+.21,z,.114,.32,.112);add(3,0xff8362,x+s*.4,y+.54,z,.085,.07,.085)}}
+ if(k===2){let c=[0xff7c66,0xf6bf55,0xf3a6cb,0x37b889][j%4]
+ for(let l=-2;l<3;l++){add(2,c,x+l*.15,h*.21,z,.082,h*.25,.082,0,a,l*.19);add(3,c,x+l*.15,h*.5,z,.102,.16,.093)}}
+ if(k===3||k<2)for(let l=0;l<9;l++)add(3,l%2?0x659f32:0x317438,x,.19,z,.12,.06,k===3?1.22:.65,.54,a+l*.7)
+ }
+ for(let j=0;j<1740;j++){
+ let x=rand()*28-14,z=rand()*28-14,h=.03+rand()*.13
+ if(k===1&&(z<1.6&&Math.abs(x)<3.6||x<0&&Math.abs(z)<1.55))continue
+ if(k===2)continue
+ if(k===4||k===5)add(0,j%2?rock:floor,x,.02,z,h,.36*h,h*.71,0,x)
+ else{add(1,j%3?0x7da437:0x49732f,x,.03,z,.036,h,.032,.24,x);if(j%13===0)add(3,j%2?0xffca42:0xff9982,x,h,z,.056,.04,.052)}
+ }
+ for(let i=0;i<5;i++){let l=lists[i];if(!l.length)continue
+ let m=new T.InstancedMesh(shapes[i],new T.MeshStandardMaterial({flatShading:i!==3,roughness:.91}),l.length);l.forEach(([mat,c],j)=>{m.setMatrixAt(j,mat);m.setColorAt(j,c)});group.add(m)}
+ return group
+}
+function changeLand(k){
+ if(region>=0)scenery[region].visible=false
+ region=k;$('#who').dataset.id=''
+ if(k>=0)(scenery[k]??=landscape(k)).visible=true
+ for(let o of items){
+ if(o.type!==1)continue
+ if(o.route){[o.r,o.phase,o.progress]=o.route;delete o.route}
+ if(k>=0&&members(o)){
+ let j=lands[k][2].indexOf(o.i);o.route=[o.r,o.phase,o.progress];o.r=4.25+j*.48;o.phase=j*tau/lands[k][2].length;o.progress=0
+ }
+ if(o.child){o.home.fixed=false;o.goal=null;tint(o)}
+ }
+ $('#travel').textContent=(k<0?'서식지 6곳':lands[k][0]+' 탐험')+' ▴'
+ $('nav').style.visibility=k<0?'':'hidden'
+ $('#you').style.display=k<0?'':'none'
+}
+lands.forEach(([n,desc,list,bg],k)=>{
+ let b=document.createElement('button');b.innerHTML=n+'<small>'+desc+'</small>';b.style.background=bg
+ b.onclick=()=>{hab.close();stop();toggleRide(false);changeLand(k);over=false;$('#view').textContent='위에서 보기';pos.set(200,0,9.2);yaw=0;pitch=.20;$('#hint').hidden=true}
+ $('#dest').append(b)
+})
+$('#travel').onclick=()=>{
+ $('#residents').replaceChildren()
+ if(region>=0)for(let o of items.filter(members)){let b=document.createElement('button');b.textContent=localName(o);b.onclick=()=>{hab.close();look(o)};$('#residents').append(b)}
+ hab.showModal()
+}
+$('#closeH').onclick=()=>hab.close()
+$('#backPark').onclick=()=>{hab.close();place(0)}
+const clips='rabbit cat dog panda fox tiger lion elephant giraffe cow deer bear pig koala squirrel chick penguin duck parrot owl whale'.split(' ')
+let ctx,master,audible=false,lastSound='',bedTrack,voice,voiceAt=0,turn=0,requestID=0
+const buffers={}
+function clip(key){return buffers[key]??=ctx.decodeAudioData(Uint8Array.from(atob(window.islandRecordings[key]),c=>c.charCodeAt(0)).buffer)}
+async function callAnimal(o){
+ if(!audible||!o?.child)return
+ let n=++turn;voiceAt=t+9
+ if(voice){try{voice.stop()}catch{}voice=null}
+ if(o.i===49){
+ let s=ctx.createOscillator(),v=ctx.createGain(),a=ctx.currentTime
+ s.connect(v).connect(master);v.gain.value=0
+ for(let j=0;j<3;j++){let u=a+j*.24;s.frequency.setValueAtTime(1260+j*126,u);s.frequency.exponentialRampToValueAtTime(2960,u+.14);v.gain.setValueAtTime(0,u);v.gain.linearRampToValueAtTime(.054,u+.032);v.gain.linearRampToValueAtTime(0,u+.167)}
+ s.start();s.stop(a+.82);voice=s;return
+ }
+ let key=clips[o.i-25]||'sea',buf=await clip(key)
+ if(n!==turn||!audible)return
+ voice=ctx.createBufferSource();voice.buffer=buf;voice.connect(master);voice.start()
+}
+async function soundscape(o){
+ if(!audible)return
+ let key=skyMode===2?'rain':skyMode===4?'wind':region===2?'sea':region===5?'wind':lightMode===4?'crickets':region>=0?lands[region][4]:pos.x<-20&&pos.z<-13?'drip':zone===3?'sea':'birds'
+ if(t>voiceAt&&o?.child)callAnimal(o)
+ if(key===lastSound)return
+ lastSound=key;let n=++requestID,buf=await clip(key)
+ if(n!==requestID||!audible)return
+ let now=ctx.currentTime
+ if(bedTrack){bedTrack.v.gain.setTargetAtTime(0,now,.18);bedTrack.s.stop(now+1)}
+ let s=ctx.createBufferSource(),v=ctx.createGain();v.gain.value=0;s.buffer=buf;s.loop=true;s.connect(v).connect(master);v.gain.setTargetAtTime(.32,now,.25);s.start()
+ bedTrack={s,v}
+}
+$('#soundOn').onclick=async()=>{
+ try{
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.76;master.connect(ctx.destination)}
+ audible=!audible
+ if(audible){await ctx.resume();voiceAt=0;lastSound="";await soundscape(focus)}
+ else{turn++;if(voice){try{voice.stop()}catch{}voice=null}await ctx.suspend()}
+ $('#soundOn').textContent=audible?'소리 끄기':'소리 켜기'
+ }catch(e){audible=false;$('#soundOn').textContent='소리 다시 시도';console.error(e)}
+}
+document.addEventListener('visibilitychange',()=>{if(ctx&&audible)document.hidden?ctx.suspend():ctx.resume()})
+function forage(o){
+ let a=o.phase+o.progress,step=tau/9
+ let targets=Array.from({length:9},(_,i)=>((i*step+o.i*.43-a)%tau+tau)%tau).filter(d=>d>.36)
+ o.goal=a+Math.min(...targets);o.clock=9;o.state=0
+}
+function needs(o,dt){
+ let eat=o.clock>=14&&o.clock<23,sleep=o.clock>=29&&o.clock<35
+ o.hunger=T.MathUtils.clamp(o.hunger+dt*(eat?-11:sleep?.39:1.03),0,100)
+ o.energy=T.MathUtils.clamp(o.energy+dt*(sleep?17:eat?.6:-1.17),0,100)
+ if(!o.goal&&o.clock<14){
+ if(o.hunger>=65||o.clock>=13.75&&o.hunger>=38)forage(o)
+ else if(o.clock>=13.75)o.clock=23
+ }
+ if(o.energy<14&&o.clock>=60&&!o.goal&&!o.napReturn){o.napReturn=o.clock;o.clock=29}
+ if(o.napReturn&&o.clock>=34.7){o.clock=o.napReturn;o.napReturn=0}
+ if(o.energy<22&&o.clock>=23&&o.clock<29)o.clock=Math.min(29,o.clock+dt*2)
+}
+function meters(o){
+ const el=$('#meters');el.hidden=!o?.child||o.age!==2
+ if(el.hidden)return
+ let h=Math.round(o.hunger),e=Math.round(o.energy),s=o.goal?'먹이까지 '+((o.goal-o.phase-o.progress)*o.r).toFixed(1)+' m':o.state===1?'먹는 중':o.state===2?'체력 회복 중':e<22?'휴식이 필요해요':'활동 중'
+ let key=[o.i,h,e,s,audible].join('/')
+ if(el.dataset.key===key)return
+ el.dataset.key=key;el.innerHTML=s+'<br>배고픔 <progress value="'+h+'" max="100"></progress> '+h+'<br>체력　 <progress value="'+e+'" max="100"></progress> '+e+'<br><small>'+(audible?(o.i===49?'합성 효과음':o.i>45?'파도 녹음':o.name+' 녹음'):'소리를 켜 보세요')+'</small>'
+}
+
 let t=0;function loop(ms){
  requestAnimationFrame(loop);if(ms-last<31)return
  let dt=Math.min(.16,(ms-last)/1000);last=ms
- if(dialog.open||album.open||climate.open)return
+ if(dialog.open||album.open||climate.open||hab.open)return
  t+=dt;waterTick(t);let dx=joy[0]+Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA')),dz=joy[1]+Number(keys.has('ArrowDown')||keys.has('KeyS'))-Number(keys.has('ArrowUp')||keys.has('KeyW'))
- if(touring){
+ if(touring&&region>=0){elapsed+=dt;let a=elapsed*.17;pos.set(200+7.7*sin(a),0,7.7*cos(a));yaw=a;pitch=.25}else if(touring){
  elapsed+=dt;let order=[0,1,2,5,4,3],a=elapsed*.49,k=Math.floor(a/tau)%6,next=order[(k+1)%6],r=a%tau,u=Math.max(0,(r-4.5)/(tau-4.5));u=u*u*(3-2*u)
  let [cx,cz]=centers[order[k]], [nx,nz]=centers[next];pos.set(cx+(nx-cx)*u+5.9*sin(a),0,cz+(nz-cz)*u+5.9*cos(a));yaw=a+.26;pitch=.34
- }else if(dx||dz){let speed=dt*(riding?8.4:5.5)/Math.max(1,Math.hypot(dx,dz));pos.x=Math.min(40,Math.max(-40,pos.x+speed*(dx*cos(yaw)+dz*sin(yaw))));pos.z=Math.min(27,Math.max(-27,pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw))))}
+ }else if(dx||dz){let speed=dt*(riding?8.4:5.5)/Math.max(1,Math.hypot(dx,dz));if(region>=0){pos.x=T.MathUtils.clamp(pos.x+speed*(dx*cos(yaw)+dz*sin(yaw)),192,208);pos.z=T.MathUtils.clamp(pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw)),-8,8)}else{pos.x=Math.min(40,Math.max(-40,pos.x+speed*(dx*cos(yaw)+dz*sin(yaw))));pos.z=Math.min(27,Math.max(-27,pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw))))}}
  if(!focus&&!touring&&pos.z<-19.2&&Math.abs(pos.x-13)<5.2){
  if(Math.abs(pos.x-13)<2.7){pos.x=Math.min(14.55,Math.max(11.45,pos.x));pos.z=Math.max(-27.4,pos.z)}
  else pos.x=13+Math.sign(pos.x-13)*5.21
  }
  let nearest,best=Infinity
  for(let o of items){
- let m=o.m,g=m.geometry.userData,[cx,cz]=centers[o.zone]
+ let m=o.m,g=m.geometry.userData,[cx,cz]=region<0?centers[o.zone]:[200,0]
+ if(!members(o)){m.visible=o.shadow.visible=false;family(o,t,dt);continue}
  if(o.type){
  let S=phaseOf(o,dt),speed=o.r>6?.074:o.type===2?.19:.29
  if(o.pack&&o.age===2&&behaviour(o,t)==='서로 기다리기')speed=0
  if(skyMode===4||lightMode===4)speed*=.66
  if(S===0||S===4){
- let free=!o.child||!perZone[o.zone].some(b=>b!==o&&b.child&&Math.abs(o.r-b.r)<1.3&&((b.phase+b.progress-o.phase-o.progress)%tau+tau)%tau<1.59/o.r)
+ let free=region>=0||o.goal||!o.child||!perZone[o.zone].some(b=>b!==o&&b.child&&Math.abs(o.r-b.r)<1.3&&((b.phase+b.progress-o.phase-o.progress)%tau+tau)%tau<1.59/o.r)
+ if(o.goal){
+ speed=Math.min(.44,1.64/o.r);let left=o.goal-o.phase-o.progress
+ if(left<=dt*speed){o.progress=o.goal-o.phase;o.goal=null;o.clock=14;o.state=S=1;speed=0}
+ }
  if(free)o.progress+=dt*speed;else speed=0
  }
  let a=o.phase+o.progress,r=o.r+(g.air?.32*sin(2*t+o.i):0)
- if(o.child&&o.age===2)r+=Math.min(1,Math.max(0,(o.clock-13)),Math.max(0,52-o.clock))*(o.r>6?1.27:-1.24)
+
  
- m.position.x=cx+r*sin(a);m.position.z=cz+r*cos(a);if(o===focus&&!drag&&(S===0||S===4))yaw+=dt*speed;m.rotation.y=a+Math.PI/2;if(o.pack&&o.age===2&&S===0&&behaviour(o,t)==="마주 보고 인사")m.rotation.y+=.48*sin(((t+o.id*.97)%19)*Math.PI/2)
+ m.position.x=cx+r*sin(a);m.position.z=cz+r*cos(a);if(o===focus&&!drag&&(S===0||S===4))yaw+=dt*speed;m.rotation.y=a+Math.PI/2;if(region>=0&&S!==0&&S!==4&&S!==1)m.rotation.y-=1.26;if(o.pack&&o.age===2&&S===0&&behaviour(o,t)==="마주 보고 인사")m.rotation.y+=.48*sin(((t+o.id*.97)%19)*Math.PI/2)
  }
  let d=m.position.distanceToSquared(pos)
  if(d<best){best=d;nearest=o}
@@ -2032,7 +2240,7 @@ let t=0;function loop(ms){
  if(o.type===1&&o.i===25&&o.state===0)m.position.y+=.16*Math.max(0,sin(4.5*(t+o.id)))**2
  o.shadow.position.set(m.position.x,.068,m.position.z)
  }
- careFrame()
+ careFrame();meters(focus);soundscape(focus||nearest)
  if(focus){
  label(focus);let o=focus,m=o.m,target=m.position.clone();target.y+=o.h*.46;if(o.home?.root.visible)target.lerp(o.home.root.position,.32)
  let dist=(closeView?.69:o.pack&&o.age===2&&!o.home.root.visible?1.2:1)*(o.child?.visible||o.egg?.visible||o.home?.root.visible?1.36:1)*Math.max(o.child&&o.age===2?2.5:1.32,m.scale.x*3.08)*Math.max(1,1.06/cam.aspect)
