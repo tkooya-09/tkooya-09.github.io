@@ -109,7 +109,7 @@ footer{bottom:17px;right:12px;gap:6px}footer button{min-width:0}
 @media(max-width:950px) and (min-width:721px){#expedition{bottom:18px;left:166px}#meters{bottom:106px;left:166px}}
 @media(max-height:510px){#expedition{bottom:8px;left:121px}#expedition button{padding:8px}#meters{left:10px;bottom:112px;font-size:10px}}
 </style>
-<div id="expedition"><button id="visit">체험 시설</button><button id="vehicles">친구 탐험</button><button id="soundOn">소리 켜기</button><button id="travel">서식지 6곳 ▴</button></div>
+<div id="expedition"><button id="worldMap">자유 운전</button><button id="visit">체험 시설</button><button id="vehicles">친구 탐험</button><button id="soundOn">소리 켜기</button><button id="travel">서식지 6곳 ▴</button></div>
 <div id="meters" hidden></div>
 <dialog id="habitats"><div><b>서식지 탐험</b><button id="closeH">닫기 ✕</button></div>
 <small>가고 싶은 곳을 골라요. 동물을 누르면 하루를 따라갈 수 있어요.</small>
@@ -199,6 +199,50 @@ body.inside> :is(header,nav,#info,#tools,footer,#stick,#expedition,#tripBar,#dri
 <section><button>대형 수족관<small>산호 사이에서 해양동물 5종을 찾아요</small></button><button>동물병원<small>상태를 살피고 회복을 도와요</small></button><button>먹이주기 체험장<small>동물마다 준비한 먹이를 골라요</small></button></section></dialog>
 <div id="hall" hidden><div><h2 id="hallTitle"></h2><button id="otherHall">시설 바꾸기</button><button id="outHall">공원으로</button></div><p id="task"></p><div><button id="prevPet">‹ 이전</button><select id="patient" aria-label="동물 선택"></select><button id="nextPet">다음 ›</button></div></div>
 <div id="hallFoot" hidden><div id="statusLine"></div><p id="message" aria-live="polite"></p><div id="choices"></div><div id="station"><button id="treat"></button><button id="zoomPet">확대</button><button id="hallPhoto">촬영</button></div><div id="record"></div></div>
+<style>
+#expedition #worldMap,#tripBar #drive{background:#ffe090;color:#133d31}
+#worldDialog,#census{background:#f4f8ec;color:#133d34;width:min(540px,96vw);padding:16px;max-height:92dvh;overflow:auto}
+#worldDialog small,#census small{display:block;font-size:12px;line-height:1.55;margin:9px 0;color:#446357}
+#worldDialog section,#census section{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#worldDialog button,#census button{font-size:13px;padding:11px 8px;white-space:normal;line-height:1.33}
+#worldDialog .mainBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#worldDialog .mainBtns button{background:#176951;color:white}
+#worldDialog #depart{background:#ffdb76;color:#233b26}
+#worldDialog svg{display:block;width:100%;height:auto;background:#dfead4;border-radius:14px;margin-top:9px}
+#worldDialog #stats,#census #total{padding:12px;border-radius:14px;background:#114b41;color:white;text-align:left;font-size:13px;margin:10px 0;line-height:1.6}
+#worldDialog #stats{width:100%}
+#census section{grid-template-columns:1fr 1fr}
+#census section button{background:white;text-align:left;color:#194337;font-size:14px}
+#census section small{margin:4px 0 0;font-size:11px}
+#census #news{font-size:12px;line-height:1.75;padding:8px 12px;border-radius:12px;background:#e3eddc;margin:9px 0}
+#worldDialog h4{font-size:13px;margin:11px 0 7px}
+#roadBoard{position:fixed;z-index:5;top:132px;left:13px;display:flex;gap:5px;align-items:center;max-width:calc(100vw - 26px)}
+#roadBoard button,#miniRoad{color:#fff;background:#113b36ed;border-radius:15px;padding:10px 12px;font-size:12px}
+#roadBoard #arrive{background:#ffdd78;color:#264533}
+#roadBoard[hidden],#arrive[hidden],body.inside #roadBoard,body.highway #expedition :is(#vehicles,#travel,#visit),body.highway nav,body.highway #miniRoad[hidden]{display:none!important}
+#miniRoad{position:fixed;width:150px;right:12px;bottom:157px;z-index:4;padding:5px;border:1px solid #fff8}
+#miniRoad svg{width:100%;display:block}
+#miniRoad[hidden],body.inside #miniRoad{display:none!important}
+body.highway #tripBar{width:calc(100% - 22px)}
+body.highway #tripTitle{flex-basis:100%;max-width:none;display:block}
+body.highway #tripBar button{padding:10px 9px}
+body.highway #roadBoard{top:168px}
+@media(min-width:721px){#meters{bottom:391px}body.highway #roadBoard{top:175px}#miniRoad{width:195px}}
+@media(max-width:720px){#expedition{gap:3px}#expedition button{padding:9px 11px}#roadBoard{top:auto;bottom:224px;left:auto;right:12px}body.highway #roadBoard{top:156px;left:11px;bottom:auto;right:auto}#worldDialog button{font-size:12px}}
+@media(max-height:550px){#miniRoad{width:105px;bottom:86px}body.highway #tripTitle{flex:auto;max-width:max-content}body.highway #roadBoard{top:101px}#expedition{bottom:6px}#meters{bottom:108px}#roadBoard{bottom:88px;right:112px}}
+</style>
+<dialog id="worldDialog">
+<div><b>별빛섬 전체 지도</b><button id="closeWorld">닫기 ✕</button></div>
+<article id="bigMap"></article>
+<div class="mainBtns"><button id="depart">자동차로 자유 운전</button><button id="circuit">한 바퀴 자동 운행</button></div>
+<small>목적지를 고르면 도로를 따라 이동해요. 도착하면 차에서 내려 주변을 걷거나 체험을 시작할 수 있어요.</small>
+<section id="roadStops"></section>
+<button id="stats"></button>
+<div class="mainBtns"><button id="oldAtlas">중앙 공원 안내</button><button id="showResidents">동물 가족 기록</button></div></dialog>
+<dialog id="census"><div><b>동물 가족 기록</b><button id="closeCensus">닫기 ✕</button></div><article id="total"></article>
+<small>성체 25종의 가족을 추적해요. 먹이와 휴식이 충분하면 새끼가 태어나고, 다 자란 자녀는 무리에 합류해요. 자리가 부족하면 일부가 공원 밖으로 이주해요. 게임 속 시간은 빠르게 흘러요. 하루 보기 시연 중의 출생은 집계하지 않아요.</small>
+<article id="news"></article><section id="familiesList"></section></dialog>
+<div id="roadBoard" hidden><button id="arrive"></button></div><button id="miniRoad" hidden aria-label="전체 지도 열기"></button>
 <script src="./park-audio.js"></script>
 <script type=module>
 const $=s=>document.querySelector(s)
@@ -1260,12 +1304,12 @@ for(let [i,[x,z]] of centers.entries()){
 circle(0x92eff2,-26,.05,-13,4.97);circle(0x4fc9e4,-26,.06,-13,4.62)
 
 for(let j=0;j<80;j++){
- let a=tau*j/80,x=52*sin(a),z=39*cos(a)
+ let a=tau*j/80,x=89*sin(a),z=78*cos(a)
  shape(j%2?0x68b5a2:0x66ae84,x,-1,z,5,4+random()*9,6)
  if(j%3===0)for(let k=-1;k<=1;k++)shape(0xfffef3,x*.8+k*2,10+j%7,z*.8,3,k?1:2,2)
 }
 for(let j=0;j<240;j++){
- let [cx,cz]=centers[j%6],a=random()*tau,r=7.34+random()*4.34,x=cx+sin(a)*r,z=cz+cos(a)*r
+ let [cx,cz]=centers[j%6],a=random()*tau,r=7.34+random()*4.34,x=cx+sin(a)*r,z=cz+cos(a)*r;if(Math.abs(x+13)<3.4)continue
  for(let k=-1;k<=1;k++)shape(j%2?0x529d48:0x66bb53,x+k*.083,.128,z,.047,.16,.048).rotation.z=-k*.48
  if(j%3===0||j%6===1){
  let col=[0xff8586,0xfffdea,0xffbf38,0xde8aec][j%4]
@@ -1298,9 +1342,9 @@ for(let j=0;j<60;j++){
 }
 for(let x=-40;x<42;x+=.69)if([-26,-13,0,13,26].every(n=>Math.abs(x-n)>1.62))for(let s of [-1,1]){
  let r=.15+random()*.36
- rock(x,.022,s*(1.95+random()*.31),r,r*.78,r)
+ let bank=s*(1.95+random()*.31);if(Math.abs(x+13)>3.6)rock(x,.022,bank,r,r*.78,r);else random()
 }
-for(let x of [-26,-13,0,13,26]){
+for(let x of [-26,0,13,26]){
  for(let j=-9;j<=9;j++)shape(j%2?0xce8c4f:0xdca064,x,.171,j*.314,2.25,.16,.302,box)
  for(let s of [-1,1]){
   for(let j=-2;j<=2;j++){shape(0x895738,x+s*1.09,.536,j*1.33,.128,.96,.128,box);shape(0xf2bf64,x+s*1.09,1.04,j*1.33,.112)}
@@ -1479,7 +1523,7 @@ function tree(x,z,h,type){
 }
 for(let j=0;j<150;j++){
  let x=rnd()*83-41.5,z=rnd()*55-27.5
- if(centers.some(([a,b])=>Math.hypot(a-x,b-z)<11.6)||Math.abs(z)<3||Math.abs(x-13)<5&&z<-10||Math.abs(x+26)<5&&z<-13||Math.abs(Math.abs(z)-13)<1.8)continue
+ if(Math.abs(x+13)<4.6||centers.some(([a,b])=>Math.hypot(a-x,b-z)<11.6)||Math.abs(z)<3||Math.abs(x-13)<5&&z<-10||Math.abs(x+26)<5&&z<-13||Math.abs(Math.abs(z)-13)<1.8)continue
  tree(x,z,2.35+rnd()*3.46,z>0&&x<-10&&j%3===0?2:j%2)
 }
 for(let s of [-1,1]){
@@ -1651,11 +1695,11 @@ seasonMenu.onchange=()=>{seasonApply(seasonMenu.value==='auto'?season:Number(sea
 seasonApply(Number(seasonMenu.value)||0);changeAt=60
 
 // Companions retain their own heading and velocity but reuse the leader's animated mesh.
-const families=items.filter(o=>o.type===1&&[25,27,32,33,34,35,40,41,42,43,45,47,49].includes(o.i))
+const families=items.filter(o=>o.type===1&&[25,26,27,28,32,33,34,35,37,38,40,41,42,43,45,47,49].includes(o.i))
 const companions=[]
 for(const o of families){
  o.pack=[]
- for(let j=0;j<(o.i===47?4:2);j++){
+ for(let j=0;j<(o.i===47?4:[26,28,37,38].includes(o.i)?1:2);j++){
  let friend=new T.Mesh(o.m.geometry,o.m.material),shadow=new T.Mesh(disk,shadowMat)
  friend.userData.entry=o;friend.visible=shadow.visible=false;shadow.rotation.x=-Math.PI/2
  scene.add(friend,shadow);companions.push(friend)
@@ -1794,7 +1838,7 @@ function nestFor(o){
 items.filter(o=>o.child).forEach(nestFor)
 function lifeLabel(o){
  const q=o.clock
- if(o.age!==2||!o.home)return ''
+ if(o.age!==2||!o.home)return '';if(q>=35&&!o.demo&&!o.cohort.some(k=>k.age<60)&&!o.egg.visible)return q<51?'보금자리에서 쉬기':'주변 탐색'
  if(o.gift>0&&q>=37.4)return '먹이 나누기'
  if(q>=23&&q<29)return o.home.label+' 만들기 '+Math.floor((q-23)/6*100)+'%'
  if(q>=40&&q<51)return '새끼 돌보기'
@@ -1814,7 +1858,8 @@ function phaseOf(o,dt){
  if(q>=40&&q<78)rate*=1+.14*Math.min(o.meals,4)
  o.gift=Math.max(0,o.gift-dt)
  o.clock+=dt*rate
- if(o.clock>=86){o.clock-=86;o.meals=0;o.generation++;o.home.fixed=false}
+ if(q<babyTime(o)&&o.clock>=babyTime(o)&&!o.demo)birth(o)
+ if(o.clock>=86){o.bred=false;o.demo=false;o.clock-=86;o.meals=0;o.generation++;o.home.fixed=false}
  const f=o.clock
  o.state=f<14?0:f<23?1:f<29?5:f<35?2:f<40?3:f<51?6:4
  return o.state
@@ -1859,10 +1904,10 @@ function family(o,t,dt){
  f.scale.setScalar(Math.min(1,body)*(.21+.46*(23-q)/9))
  }
  const hatch=o.i>=40&&o.i!==45&&o.i!==49?37.3:35
- if(q>=35&&q<hatch){
+ if(q>=35&&q<hatch&&(eligible(o)||o.demo)){
  egg.visible=true;egg.position.set(bx,.12+.265*homeSize,bz);egg.scale.set(.18*homeSize,.245*homeSize,.18*homeSize);egg.rotation.z=.155*sin(t*13)
  }
- if(q<hatch)return
+ if(q<hatch||!o.demo&&!o.cohort.some(k=>k.age<60))return
  let walk=T.MathUtils.smoothstep(q,51,54),grown=T.MathUtils.smoothstep(q,40,83),leave=T.MathUtils.smoothstep(q,78,86)
  const side=gap*(1-.24*walk)+leave*3.8,behind=.23+walk*(.45+.34*body)+.14*walk*sin(t*2)
  b.visible=true;motion(b,t*1.46,S===4)
@@ -1961,10 +2006,10 @@ $('#life').onclick=()=>{atlas.hidden=true;
  let o=lifeTarget;if(!o?.child)return
  $('#title').textContent=o.journey?'도착 후 할 행동 선택':localName(o)+'의 하루 · '+o.generation+'번째 가족';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
  ;['산책','먹이 먹기','잠자기','새끼 만나기','가족 이동',o.home.label+' 짓기','새끼 돌보기','독립 연습','먹이 찾기','물 마시기','먹이 경쟁'].forEach((n,j)=>{let b=document.createElement('button');if(j===9&&o.i>=45||j===10&&!items.some(p=>p!==o&&p.child&&members(p)&&p.age===2&&!p.journey&&foodKey(o)===foodKey(p)))return
- b.textContent=n;b.onclick=()=>{detach(o);o.retry=0;o.napReturn=0;if(o.journey){o.deferred=j;dialog.close();return}
+ b.textContent=n;b.onclick=()=>{detach(o);o.retry=0;o.napReturn=0;if(o.journey){o.demo=[3,4,6,7].includes(j);o.deferred=j;dialog.close();return}
  if(j===9){o.thirst=93;nextPool(o);look(o);return}
  if(j===10){challenge(o);look(o);return}
- if(j===8){o.hunger=78;forage(o);look(o);return}o.gift=0;o.home.fixed=false;o.clock=[0,14,30,35,54,23,41,78][j];phaseOf(o,0);look(o)};$('#list').append(b)})
+ if(j===8){o.hunger=78;forage(o);look(o);return}o.gift=0;o.home.fixed=false;o.demo=[3,4,6,7].includes(j);o.clock=[0,14,30,35,54,23,41,78][j];phaseOf(o,0);look(o)};$('#list').append(b)})
  dialog.showModal()
 }
 async function koriyo(){
@@ -2004,7 +2049,7 @@ async function makeRide(){
  bead(0xffcfa1,s*.139,1.222,.065,.048,.137,.046).rotation.x=-.458
  }
 }
-function ground(x,z){return Math.abs(z)<3&&[-26,-13,0,13,26].some(a=>Math.abs(x-a)<1.18)?.26:.079}
+function ground(x,z){if(region<0&&dist2([x,z],roadPoint([x,z]))<3)return .18;return Math.abs(z)<3&&[-26,-13,0,13,26].some(a=>Math.abs(x-a)<1.18)?.26:.079}
 function rideFrame(dt,moving){
  mount.visible=riding&&!focus
  if(!mount.visible)return
@@ -2112,7 +2157,7 @@ $('#find').onclick=()=>{atlas.hidden=true;
  $('#filters').firstChild.click();dialog.showModal()
 }
 $('input').oninput=results;$('#close').onclick=()=>dialog.close()
-$('#map').onclick=()=>{atlas.hidden=false;mapPosition();
+$('#map').onclick=openWorld;$('#map').textContent='전체 지도';const originalAtlas=()=>{atlas.hidden=false;mapPosition();
  $('#title').textContent=region>=0?'기존 공원 지도':'구역 지도 · 🔸 현재 위치';$('input').hidden=true;$('#filters').replaceChildren();$('#list').replaceChildren()
  for(let j of [3,4,5,0,1,2]){let b=document.createElement('button');b.textContent=zones[j]+' · '+perZone[j].length+'종';b.style.background='#'+colors[j].toString(16);b.hidden=true;b.onclick=()=>go(j);$('#list').append(b)}
  let explore=document.createElement('button');explore.textContent='서식지 6곳';explore.onclick=()=>{dialog.close();$('#travel').click()};$('#list').append(explore)
@@ -2126,7 +2171,7 @@ stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stop();stick.onpoin
 stick.onpointermove=e=>{if(!stick.hasPointerCapture(e.pointerId))return
  let b=stick.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,z=e.clientY-b.y-b.height/2,l=Math.max(32,Math.hypot(x,z));joy=[x/l,z/l];$('#pad').style.transform='translate('+32*joy[0]+'px,'+32*joy[1]+'px)'}
 stick.onlostpointercapture=()=>{joy=[0,0];$('#pad').style.transform=''}
-onkeydown=e=>{if(room>=0)return;if(dialog.open||album.open||climate.open||hab.open||tripsBox.open||$('#buildings').open)return;if(/^(Arrow|Key[WASD])/.test(e.code)){e.preventDefault();stop();keys.add(e.code)}}
+onkeydown=e=>{if(room>=0)return;if(dialog.open||album.open||climate.open||hab.open||tripsBox.open||$('#buildings').open||hub.open||records.open)return;if(/^(Arrow|Key[WASD])/.test(e.code)){e.preventDefault();stop();keys.add(e.code)}}
 onkeyup=e=>keys.delete(e.code);onblur=()=>keys.clear()
 canvas.onpointerdown=e=>{if(room>=0){canvas.setPointerCapture(e.pointerId);hallDrag=[e.clientX,roomYaw,e.clientY];return}if(touring)stop();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
 canvas.onpointermove=e=>{if(room>=0&&hallDrag){roomYaw=hallDrag[1]+(e.clientX-hallDrag[0])*.012;return}if(drag){yaw=drag[2]-(e.clientX-drag[0])*.009;pitch=Math.min(1.16,Math.max(-.46,drag[3]+(e.clientY-drag[1])*.007))}}
@@ -2186,19 +2231,19 @@ function tint(o){
  }
  }
 }
-function landscape(k){
+function landscape(k,onMap=false){
  let group=new T.Group;scene.add(group);group.position.x=200
  let seed=471+k,rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  let shapes=[new T.DodecahedronGeometry(1,0),new T.ConeGeometry(1,2,11),new T.CylinderGeometry(.86,1,2,10),new T.SphereGeometry(1,10,7),new T.BoxGeometry(2,2,2)],lists=shapes.map(()=>[]),d=new T.Object3D
- function add(i,c,x,y,z,w,h,l,rx=0,ry=0,rz=0){d.position.set(x,y,z);d.scale.set(w,h,l);d.rotation.set(rx,ry,rz,'YXZ');d.updateMatrix();lists[i].push([d.matrix.clone(),new T.Color(c).multiplyScalar(.75+.32*rand())])}
+ function add(i,c,x,y,z,w,h,l,rx=0,ry=0,rz=0){if(onMap&&w<40&&(Math.hypot(x,z)>12.92||z>5&&Math.abs(x)<6||z>8.5))return;d.position.set(x,y,z);d.scale.set(w,h,l);d.rotation.set(rx,ry,rz,'YXZ');d.updateMatrix();lists[i].push([d.matrix.clone(),new T.Color(c).multiplyScalar(.75+.32*rand())])}
  function water(x,z,w,h,y){let m=new T.Mesh(new T.PlaneGeometry(w,h),rippleMaterial);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);group.add(m)}
  let floor=[0x749655,0x89aa69,0x1e9caf,0x477c42,0xedb86c,0xf3f9fc,0xcab368][k],rock=[0x697470,0x667a72,0x528279,0x315b39,0xb54d2d,0x99d8f2,0x97623a][k]
- add(2,floor,0,-.11,0,52,.13,52)
- if(k===2)water(0,0,90,90,.04)
- if(k===1){water(0,-8,7,19,.039);water(-10,0,19,3,.04)
+ add(2,floor,0,-.11,0,onMap?12.5:52,.13,onMap?12.5:52)
+ if(k===2)water(0,0,onMap?18:90,onMap?16:90,.04)
+ if(k===1){water(0,onMap?-5.5:-8,7,onMap?14:19,.039);water(onMap?-6:-10,0,onMap?11:19,3,.04)
  for(let j=-1;j<=1;j++){let h=7+1.8*cos(j*2),m=new T.Mesh(new T.PlaneGeometry(2,h,30,24),cascade);m.position.set(j*1.98,h/2,-12-.43*Math.abs(j));group.add(m)}
  for(let j=0;j<52;j++)add(3,0xd6ffff,6*rand()-3,.11,-12+rand(),.36,rand()*.42,.44)}
- if(k===5)water(0,-25,65,27,.042)
+ if(k===5){if(onMap)water(0,-9,18,4,.042);else water(0,-25,65,27,.042)}
  for(let j=0;j<58;j++){
  let a=j*2.4,r=21+14*rand(),x=r*sin(a),z=r*cos(a),h=4+rand()*12
  if(k===2){add(0,rock,x,-1,z,6,h*.29,4);continue}
@@ -2331,7 +2376,7 @@ function migrate(o,dt){
  let dest=seasonalRoutes[o.i][season]
  if(!o.journey&&dest===(o.rangeZone??o.zone))return false
  if(o.journey?.dest!==dest){
- detach(o);o.home.fixed=false;o.napReturn=0
+ detach(o);o.home.fixed=false;o.napReturn=0;o.demo=false
  let [x,z]=centers[dest],a=o.phase+o.progress
  o.journey={dest,x:x+o.r*sin(a),z:z+o.r*cos(a)}
  }
@@ -2632,10 +2677,10 @@ function panel(){
  $('#tripView').textContent=['시점 변경',trip<2?'옆에서':'탑승 시점','기본 시점'][lensMode]
  $('#leave').textContent=trip<2?'수영 끝':'내리기'
 }
-function beginTrip(k){
+function beginTrip(k,w=false){if(highway)exitHighway();
  tripsBox.close();if(trip>=0)endTrip()
  stop();toggleRide(false);over=false;$('#hint').hidden=true
- changeLand([2,2,6,0,2][k])
+ changeLand(w?-1:[2,2,6,0,2][k])
  if(k===1)diveMode(true)
  buildCrew();trip=k;course=0;pace=1;setDrive(false);lensMode=0;yaw=0;pitch=.19;heading=0
  pos.set(200,0,-.36);if(k>=2)rideTrack(0)
@@ -2654,7 +2699,7 @@ function beginTrip(k){
  }
  panel()
 }
-function endTrip(){
+function endTrip(){if(highway){exitHighway();return}
  if(trip<0)return
  if(fleet[trip])fleet[trip].visible=false
  if(wire)wire.visible=false
@@ -2673,10 +2718,10 @@ function rideTrack(dt){
 const splashTmp=new T.Object3D
 function tripFrame(dt,dx,dz){
  let swim=trip<2,boat=trip===4,moving=!!(dx||dz),cable=trip===3
- let base=swim?(diving?8-depth:.215):cable?lineHeight(pos.x-200)-2.51:boat?.053:.058
+ let base=swim?(diving?8-depth:.215):cable?lineHeight(pos.x-200)-2.51:boat?.053:highway?.183:.058
  convoy.position.set(pos.x,base+(boat?.05*sin(t*2):trip===2?.011*sin(course*54):0),pos.z)
  convoy.rotation.set(boat?.028*sin(t*2):0,swim?yaw:heading,boat?.04*sin(t*1.6):cable?.023*sin(course*5):0,'YXZ')
- if(trip===2)for(let tyre of spin)tyre.rotation.x=(manual||merging?travelDist:course*7.55)/.343
+ if(trip===2)for(let tyre of spin)tyre.rotation.x=(highway||manual||merging?travelDist:course*7.55)/.343
  for(let [i,b] of crew.entries()){
  let {anchor,pivot,joints,legs,m,head}=b,j=(i-lead+4)%4,u=t*(moving?5.5:3.2)+i*1.46
  if(i)m.userData.motion(t+i,false,u,false)
@@ -2697,9 +2742,9 @@ function tripFrame(dt,dx,dz){
  splashTmp.scale.setScalar(.047*(1-f));splashTmp.updateMatrix();wake.setMatrixAt(j,splashTmp.matrix)
  }wake.instanceMatrix.needsUpdate=true}
  let a=swim?yaw+(lensMode===1?Math.PI:lensMode===2?1.29:0):heading+yaw+(lensMode===0?(cable?1.06:-.81):lensMode===1?1.91:.02)
- if(manual&&lensMode===0)a=heading+Math.PI+yaw;let L=(swim?3.52:4.12)*Math.max(1,.87/cam.aspect),h=swim?.04:.88
+ if((manual||highway)&&lensMode===0)a=heading+Math.PI+yaw;let L=(swim?3.52:highway?6.54:4.12)*Math.max(1,.87/cam.aspect),h=swim?.04:.88
  if(!swim&&lensMode===2){L=1.28;h=1.11}
- let tilt=T.MathUtils.clamp(pitch+(manual&&lensMode===0?.21:0)+(cable?.18:swim&&!diving?.25:swim?.08:.17),-.19,.96)
+ let tilt=T.MathUtils.clamp(pitch+((manual||highway)&&lensMode===0?(highway?.34:.21):0)+(cable?.18:swim&&!diving?.25:swim?.08:.17),-.19,.96)
  cam.position.set(pos.x+L*sin(a)*cos(tilt),base+h+L*sin(tilt),pos.z+L*cos(a)*cos(tilt))
  if(diving){cam.position.y=T.MathUtils.clamp(cam.position.y,.39,7.75);$('#level').value=depth;$('#metres').textContent=depth.toFixed(1)+' m'}
  else cam.position.y=Math.max(.43,cam.position.y)
@@ -2728,8 +2773,8 @@ function tripFrame(dt,dx,dz){
 crewNames.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{lead=i;for(let el of $('#leaders').children)el.setAttribute('aria-pressed',el===b)};$('#leaders').append(b)})
 $('#vehicles').onclick=()=>tripsBox.showModal();$('#dismiss').onclick=()=>tripsBox.close()
 Array.from($('#routes').children).forEach((b,i)=>b.onclick=()=>beginTrip(i))
-$('#tripAction').onclick=()=>{if(manual){velocity=turnRate=0;keys.clear();joy=[0,0];return}if(trip<2){let next=1-trip,p=pos.clone(),a=yaw;diveMode(next===1);trip=next;pos.copy(p);yaw=a}else pace=(pace+1)%3;panel()}
-$('#tripView').onclick=()=>{lensMode=(lensMode+1)%3;panel()}
+$('#tripAction').onclick=()=>{if(highway){velocity=turnRate=0;joy=[0,0];keys.clear();if(!manual){pace=(pace+1)%3;$('#tripAction').textContent=pace?'속도 ×'+pace:'출발'}return}if(manual){velocity=turnRate=0;keys.clear();joy=[0,0];return}if(trip<2){let next=1-trip,p=pos.clone(),a=yaw;diveMode(next===1);trip=next;pos.copy(p);yaw=a}else pace=(pace+1)%3;panel()}
+$('#tripView').onclick=()=>{lensMode=(lensMode+1)%3;if(!highway)panel();else $('#tripView').textContent=['시점 변경','탑승 시점','기본 시점'][lensMode]}
 $('#leave').onclick=()=>{endTrip();if(diving)diveMode(false)}
 
 let manual=false,velocity=0,turnRate=0,travelDist=0,merging=false
@@ -2741,7 +2786,7 @@ function setDrive(on){
  $('#stick').classList.toggle('hidePad',trip>=2&&!manual)
  $('#tripAction').textContent=manual?'정지':pace?('속도 ×'+pace):'출발 ▸'
 }
-$('#drive').onclick=()=>{
+$('#drive').onclick=()=>{if(highway){if(manual)openWorld();else{route=[];loopRide=false;targetStop=null;roadMode(true)}return}
  if(manual){let a=Math.atan2(pos.x-200,pos.z);setDrive(false);course=a;merging=true;pace=1}
  else{setDrive(true);lensMode=0;yaw=0;pitch=.21;travelDist=course*7.55}
  panel()
@@ -3015,17 +3060,387 @@ function roomTick(dt){
  renderer.render(hallScene,hallCam)
 }
 
-let t=0;function loop(ms){
+const hub=$('#worldDialog'),records=$('#census')
+let highway=false,route=[],targetStop=null,arrival=null,parked=null,loopRide=false,navMsg='',routeNote='',guideAt=0,nearby=null,headingHome=false
+const roadSegments=[[-46,32,46,32],[46,32,46,-32],[46,-32,-46,-32],[-46,-32,-46,32],[-13,32,-13,-32]]
+const satellite=[[-30,-47],[0,-47],[30,-47],[-61,0],[0,47],[30,47],[-30,47]]
+const stops=satellite.map(([x,z],i)=>({name:lands[i][0],x:i===3?-46:x,z:i===3?0:Math.sign(z)*32,k:i,tint:lands[i][3]}))
+for(let [i,[x,z]] of centers.entries())stops.push({name:zones[i],x,z:Math.sign(z)*32,zone:i,tint:'#e2efcc'})
+for(let j=0;j<3;j++)stops.push({name:rooms[j],x:46,z:(j-1)*14,hall:j,tint:'#c4e9ea'})
+for(let [i,[x,z]] of [[-46,20],[14,32],[-13,6],[46,25]].entries())stops.push({name:['숲 쉼터','햇살 쉼터','강변 쉼터','바람 쉼터'][i],x,z,rest:true,tint:'#fbe4b6'})
+const roadNodes=[[-46,32],[-13,32],[46,32],[46,-32],[-13,-32],[-46,-32]]
+const legs=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]
+const dist2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+function projection([x,z],[a,b],[c,d]){
+ let k=T.MathUtils.clamp(((x-a)*(c-a)+(z-b)*(d-b))/((c-a)**2+(d-b)**2),0,1)
+ return [a+(c-a)*k,b+(d-b)*k]
+}
+function roadPoint(p){
+ let d=Infinity,q
+ for(let [x,z,u,v] of roadSegments){let a=projection(p,[x,z],[u,v]),r=dist2(p,a);if(r<d){q=a;d=r}}
+ return q
+}
+function directions(from,to){
+ const nodes=roadNodes.concat([roadPoint(from),to]),edges=nodes.map(()=>[])
+ for(let [a,b] of legs){
+ let ids=nodes.map((v,j)=>j).filter(j=>dist2(projection(nodes[j],nodes[a],nodes[b]),nodes[j])<.001).sort((i,j)=>dist2(nodes[i],nodes[a])-dist2(nodes[j],nodes[a]))
+ for(let j=1;j<ids.length;j++){let u=ids[j-1],v=ids[j];edges[u].push(v);edges[v].push(u)}
+ }
+ let best=nodes.map(()=>Infinity),prev=[],seen=new Set;best[6]=0
+ for(let i=0;i<nodes.length;i++){
+ let u=nodes.map((v,j)=>j).filter(j=>!seen.has(j)).sort((a,b)=>best[a]-best[b])[0];seen.add(u)
+ for(let v of edges[u]){let cost=best[u]+dist2(nodes[u],nodes[v]);if(cost<best[v]){best[v]=cost;prev[v]=u}}
+ }
+ let path=[];for(let j=7;j!=null;j=prev[j])path.unshift(nodes[j])
+ return path.filter((a,j)=>dist2(j?path[j-1]:from,a)>.005)
+}
+function roadMap(small){
+ let p=(x,z)=>[x*2.58+189,z*2.32+137],out='<svg viewBox="0 0 378 274" role="img" aria-label="순환도로와 중앙 연결 도로">'
+ for(let [a,b,c,d] of roadSegments)out+='<line x1="'+p(a,b)[0]+'" y1="'+p(a,b)[1]+'" x2="'+p(c,d)[0]+'" y2="'+p(c,d)[1]+'" stroke="'+(small?'#d1e9d4':'#496c5b')+'" stroke-width="'+(small?8:6)+'" stroke-linecap="round"/>'
+ let offset=region<0?[pos.x,pos.z]:[...satellite[region]]
+ if(highway&&route.length)out+='<polyline points="'+[offset,...route].map(v=>p(...v).join(',')).join(' ')+'" fill="none" stroke="#fbb342" stroke-width="'+(small?6:4)+'" />'
+ stops.forEach((s,i)=>{
+ let [x,z]=p(...(i<7?satellite[i]:s.zone!==undefined?centers[s.zone]:s.hall!==undefined?[61,s.z]:[s.x,s.z]))
+ if(small){out+='<circle cx="'+x+'" cy="'+z+'" r="'+(s===targetStop?11:6)+'" fill="'+(s===targetStop?'#ffd253':s.tint)+'"/>';return}
+ let w=s.rest?16:s.zone!==undefined?57:s.hall!==undefined?61:51
+ out+='<g data-site="'+i+'"><rect x="'+(x-w/2)+'" y="'+(z-10)+'" width="'+w+'" height="20" rx="6" fill="'+s.tint+'" stroke="#477460"/><text x="'+x+'" y="'+(z+4)+'" font-size="'+(s.hall!==undefined?9:10.5)+'" text-anchor="middle" font-weight="bold" fill="#153f34">'+(s.rest?'休':s.name)+'</text></g>'
+ })
+ let [x,z]=p(...offset)
+ out+='<circle cx="'+x+'" cy="'+z+'" r="'+(small?10:5)+'" fill="#ec543b" stroke="white" stroke-width="2"/>'
+ if(highway)out+='<path d="M0 -17 L-7 -5 L7 -5 Z" fill="#ee613e" transform="translate('+x+' '+z+') rotate('+(180-heading*180/Math.PI)+')"/>'
+ return out+'</svg>'
+}
+function openWorld(){
+ $('#bigMap').innerHTML=roadMap(false)
+ $('#bigMap').querySelectorAll('[data-site]').forEach(e=>{e.style.cursor='pointer';e.onclick=()=>driveTo(stops[+e.dataset.site])})
+ $('#stats').textContent=summaryText()+'　›'
+ $('#depart').textContent=highway?'직접 운전으로 전환':'자동차로 자유 운전'
+ hub.showModal()
+}
+for(let s of stops){
+ let b=document.createElement('button');b.textContent=s.name;b.style.background=s.tint;b.onclick=()=>driveTo(s);$('#roadStops').append(b)
+}
+$('#worldMap').onclick=$('#miniRoad').onclick=openWorld
+$('#closeWorld').onclick=()=>hub.close()
+$('#oldAtlas').onclick=()=>{hub.close();originalAtlas()}
+$('#depart').onclick=()=>driveTo(null)
+$('#circuit').onclick=()=>driveTo(null,true)
+function roadMode(byHand){
+ setDrive(byHand);merging=false;velocity=turnRate=0;joy=[0,0];keys.clear()
+ $('#drive').textContent=manual?'길 안내':'직접 운전'
+ $('#tripAction').textContent=manual?'정지':pace===0?'출발':pace===1?'속도 ×1':'속도 ×2'
+ $('#leave').textContent='내리기';$('#driveHUD').hidden=false
+}
+function driveTo(stop,circuit=false){
+ hub.close()
+ if(!highway){
+ let start=region<0?[pos.x,pos.z]:satellite[region],P=roadPoint(start)
+ if(parked&&region<0&&dist2(start,parked)<4)P=parked
+ beginTrip(2,true)
+ pos.set(P[0],0,P[1]);heading=Math.abs(P[1])>31.9?(P[1]>0?Math.PI/2:-Math.PI/2):P[0]>0?Math.PI:0
+ highway=true;document.body.classList.add('highway');$('#miniRoad').hidden=false
+ }
+ nearby=null;document.getElementById("roadBoard").hidden=true;loopRide=circuit;targetStop=stop;arrival=null;route=[];pace=1;yaw=0;pitch=.116;lensMode=0;$('#tripView').textContent='시점 변경'
+ let P=[pos.x,pos.z]
+ if(stop)route=directions(P,[stop.x,stop.z])
+ if(circuit){
+ let circuitNodes=[0,1,2,3,4,5,0].map(i=>roadNodes[i])
+ route=directions(P,circuitNodes[0]).concat(circuitNodes.slice(1))
+ }
+ roadMode(!(stop||circuit));guideAt=0
+}
+function exitHighway(){
+ if(!highway)return
+ parked=[pos.x,pos.z];let a=heading
+ highway=false;document.body.classList.remove('highway');$('#miniRoad').hidden=true;route=[];loopRide=false;targetStop=null;arrival=null
+ endTrip();yaw=a+Math.PI;pos.set(parked[0],0,parked[1])
+}
+function driveWorld(dt,dx,dz){
+ let wasManual=manual,p=[pos.x,pos.z],old=p,edge=false
+ if(manual){
+ velocity=T.MathUtils.damp(velocity,-T.MathUtils.clamp(dz,-1,1)*(dz>0?4.5:9.2),dz?3.1:5.7,dt)
+ turnRate=T.MathUtils.damp(turnRate,-T.MathUtils.clamp(dx,-1,1)*1.79*(velocity<0?-1:1),8,dt)
+ heading+=turnRate*dt
+ let next=[pos.x+velocity*dt*sin(heading),pos.z+velocity*dt*cos(heading)],pt=roadPoint(next),d=dist2(pt,next)
+ if(d>1.82){edge=true;p=pt.map((v,j)=>v+(next[j]-v)*1.82/d)}else p=next
+ }else if(pace&&route.length){
+ let goal=route[0],d=dist2(p,goal),a=Math.atan2(goal[0]-p[0],goal[1]-p[1]),diff=Math.atan2(sin(a-heading),cos(a-heading))
+ if(d>.005)heading+=T.MathUtils.clamp(diff,-dt*2.52,dt*2.52)
+ let step=Math.abs(diff)<.36?Math.min(dt*pace*7.4,d):0
+ if(d<.005||step>=d){p=goal;route.shift()}else p=p.map((v,j)=>v+(goal[j]-v)*step/d)
+ }
+ if(!manual&&!route.length){
+ if(loopRide){loopRide=false;arrival={name:'한 바퀴 완료'};roadMode(true)}
+ else if(targetStop){arrival=targetStop;roadMode(true)}
+ }
+ let delta=dist2(old,p)
+ pos.set(p[0],0,p[1]);travelDist+=delta*(velocity<0?-1:1)
+ if(wasManual&&delta>.02&&arrival){arrival=null;targetStop=null}
+ let distance=route.reduce((sum,v,i)=>sum+dist2(i?route[i-1]:p,v),0)
+ let caption=manual?'자유 운전':loopRide?'공원 순환':targetStop?.name||'정차'
+ $('#tripTitle').textContent=arrival?arrival.name+(arrival.x!=null?' 도착':''):'별빛섬 · '+caption+(route.length?'　'+Math.ceil(distance)+' m':'')
+ let status=Math.round(3.6*delta/Math.max(dt,.001))+' km/h　'+(manual?edge?'도로 경계':velocity<0?'후진':'직접 운전':pace?'자동 운행':'일시 정지')
+ $('#driveHUD').textContent=status
+ if(t>=guideAt){$('#miniRoad').innerHTML=roadMap(true);guideAt=t+.22}
+}
+function placeAction(s){
+ if(!s)return
+ if(highway)exitHighway()
+ if(s.hall!==undefined){openRoom(s.hall);return}
+ if(s.zone!==undefined){go(s.zone);return}
+ if(s.k!==undefined){
+ stop();toggleRide(false);changeLand(s.k);over=false;pos.set(200,0,8.3);yaw=0;pitch=.19;$('#view').textContent='위에서 보기'
+ }else if(s.rest){stop();over=false;pos.set(s.x,0,s.z);yaw=s.facing;pitch=.05;$('#arrive').textContent='잠시 쉬는 중 · 지도 열기';$('#arrive').onclick=openWorld;nearby=s}
+}
+function nearStop(){
+ let best=highway&&!manual?0:6.1,spot=null
+ if(region<0&&!focus&&!touring&&(highway||trip<0)){
+ for(let s of stops){let d=Math.hypot(pos.x-s.x,pos.z-s.z);if(d<best){spot=s;best=d}}
+ if(arrival?.x!=null)spot=arrival
+ }
+ if(spot===nearby)return
+ nearby=spot;$('#roadBoard').hidden=!spot
+ if(spot){$('#arrive').textContent=spot.name+(spot.rest?' · 쉬기':spot.hall!==undefined?' · 입장':' · 관찰');$('#arrive').onclick=()=>placeAction(spot)}
+}
+
+const annexes=[], wildGroups=[], signSprites=[]
+function buildGround(){
+ const primitives=[box,sphere,new T.CylinderGeometry(.89,1,1,9),new T.ConeGeometry(1,1,10),new T.DodecahedronGeometry(1)],parts=primitives.map(()=>[]),pivot=new T.Object3D
+ function form(id,c,x,y,z,w,h,d,angle=0,tilt=0){
+ pivot.rotation.set(0,angle,tilt,'YXZ');pivot.position.set(x,y,z);pivot.scale.set(w,h,d);pivot.updateMatrix()
+ parts[id].push([pivot.matrix.clone(),new T.Color(c)])
+ }
+ const slab=(...v)=>form(0,...v),wood=0x976140,dark=0x62402d,grass=0x86b968,white=0xfff4cf,roof=0x1b7163
+ function fence(x,z,X,Z,gap=0){
+ let n=Math.max(1,Math.ceil(Math.hypot(x-X,z-Z)/1.65)),dx=(X-x)/n,dz=(Z-z)/n,u=Math.hypot(dx,dz),a=Math.atan2(-dz,dx)
+ for(let i=0;i<=n;i++){
+ if(gap&&Math.abs(i-n/2)*u<gap*.5)continue
+ let p=x+dx*i,q=z+dz*i
+ form(2,wood,p,.546,q,.103,1.13,.103);form(2,0xe0b476,p,1.12,q,.108,.064,.108)
+ if(i===n||gap&&Math.abs(i+.5-n/2)*u<gap*.5+.34)continue
+ for(let h of [.35,.852])slab(dark,p+dx*.5,h,q+dz*.5,u,.112,.093,a)
+ }
+ }
+ function placard(text,x,z,y,color,width=3.22){
+ let c=document.createElement('canvas');c.width=512;c.height=144
+ let ctx=c.getContext('2d')
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(2,2,508,140,22);ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#ffedc2';ctx.stroke()
+ ctx.fillStyle='#fff5d8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 62px sans-serif';ctx.fillText(text,256,76,463)
+ let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace
+ let sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthWrite:false,transparent:true}))
+ sp.position.set(x,y,z);sp.scale.set(width,.281*width,1);scene.add(sp);signSprites.push(sp)
+ }
+ function sign(name,x,z,col='#225e4b'){
+ form(2,wood,x,1.04,z,.09,2.12,.09);placard(name,x,z,2.21,col,3.28)
+ form(2,0x785440,x,.14,z,.34,.3,.34)
+ for(let i=0;i<7;i++){let a=i*2.4;form(1,i%2?0xec9141:0xffdf51,x+.396*sin(a),.244,z+.395*cos(a),.09,.096,.083)}
+ }
+ function path(x,z,X,Z,w=1.76){
+ let dx=X-x,dz=Z-z,d=Math.hypot(dx,dz),a=Math.atan2(-dz,dx)
+ slab(0xe3c590,(x+X)*.5,.069,(z+Z)*.5,d,.045,w,a)
+ for(let i=0;i<d;i+=.92)slab(i%2?0xead5a6:0xf5e0b7,x+dx*i/d,.096,z+dz*i/d,.854,.028,w-.14,a)
+ }
+ slab(grass,0,-.182,0,152,.271,130)
+ for(let [x,z,X,Z] of roadSegments){
+ let w=Math.abs(X-x),d=Math.abs(Z-z),a=(x+X)/2,b=(z+Z)/2
+ slab(0x63665e,a,.006,b,w+6,.28,d+6)
+ for(let s of [-1,1]){
+ slab(0xf9eacc,a+(d?2.68*s:0),.158,b+(w?2.68*s:0),w||.096,.019,d||.096)
+ slab(0xf1d9a7,a+(d?3.78*s:0),.068,b+(w?3.78*s:0),w||1.56,.116,d||1.56)
+ }
+ for(let k=2;k<w+d-1;k+=3.36)slab(0xffd77e,x+Math.sign(X-x)*k,.155,z+Math.sign(Z-z)*k,w?1.67:.113,.016,d?1.67:.113)
+ }
+ for(let x of [-46,-13,46])for(let z of [-32,32])slab(0x71756b,x,.169,z,5.87,.018,5.87)
+ for(let s of [-1,1])fence(-13+3.48*s,-3,-13+3.48*s,3)
+ for(let [j,[x,z]] of centers.entries()){
+ let side=Math.sign(z),front=z+11.55*side
+ fence(x-10.6,front,x+10.6,front,3.8)
+ for(let u of [-1,1])fence(x+10.6*u,front,x+10.6*u,z+side*4.15)
+ path(x,side*28.35,x,side*19.15)
+ sign(zones[j],x+2.35,front+side*.6)
+ }
+ for(let [k,[x,z]] of satellite.entries()){
+ let g=landscape(k,true);g.position.set(x,0,z);g.rotation.y=k===3?Math.PI/2:z>0?Math.PI:0;annexes.push(g)
+ let u=k===3?1:0,v=k===3?0:-Math.sign(z)
+ const pt=(a,b)=>[x+v*a+u*b,z-u*a+v*b]
+ let start=pt(-10,9.38),end=pt(10,9.38)
+ fence(...start,...end,3.5)
+ for(let s of [-1,1])fence(...pt(10*s,9.38),...pt(10*s,-7))
+ path(...pt(0,11.86),...pt(0,6.39))
+ sign(lands[k][0]+' 관찰로',...pt(-2.32,10.16),'#205d60')
+ for(let i=-6;i<=6;i++)slab(0xfff4cf,x+u*15+v*i*.48,.168,z+v*15-u*i*.48,u?5.12:.207,.023,v?5.12:.207)
+ let list=lands[k][2].filter(i=>i>=25)
+ for(let [j,i] of list.entries()){
+ let o=pets.find(q=>q.i===i),mesh=new T.Mesh(o.m.geometry,o.m.material),shade=new T.Mesh(disk,shadowMat)
+ mesh.userData.entry=o;shade.rotation.x=-Math.PI/2;g.add(mesh,shade);mesh.visible=shade.visible=false
+ wildGroups.push({mesh,shade,o,k,j,g,n:list.length});companions.push(mesh)
+ }
+ }
+ for(let [i,n] of rooms.entries()){
+ let z=(i-1)*14,x=57,c=[0x086c93,0x127361,0xc27139][i]
+ slab(0xffefd0,x,1.95,z,7.9,3.9,10)
+ slab(c,x,4.21,z,8.7,.56,10.74)
+ slab(c,52.59,3.38,z,2.41,.19,6.452)
+ for(let s of [-1,1]){
+ form(2,white,51.54,1.74,z+s*2.97,.16,3.49,.16)
+ slab(0x3a8087,53,1.7,z+s*3.33,.11,1.85,2.41)
+ slab(c,52.89,.681,z+s*3.33,.3,.2,2.65)
+ slab(0x246068,53,1.35,z+s*.74,.13,2.69,1.42)
+ }
+ path(49,z,53,z,3.45)
+ placard(n,51.45,z,3.89,'#174c54',4.75)
+ if(i===1){slab(c,x,5.49,z,.35,2.4,.77);slab(c,x,5.49,z,.35,.77,2.34)}
+ if(i===0){form(1,0x4fc2dc,56,5.2,z,.63,.73,1.61);form(1,0xf09c38,56,5.19,z+1.49,.35,.84,.53)}
+ if(i===2)for(let j=-1;j<=1;j++)form(1,0x47864b,56,5.11,z+j,.71,1.01,.72)
+ }
+ for(let [n,s] of stops.filter(s=>s.rest).entries()){
+ let dx=n===0?-1:n===1?0:n===2?1:1,dz=n===1?1:0
+ let x=s.x+dx*7.84,z=s.z+dz*7.84
+ s.facing=Math.atan2(-dx,-dz)
+ path(s.x+dx*3,s.z+dz*3,x,z,2.11)
+ slab(0xb4986b,x,.094,z,6.25,.21,5.65)
+ for(let a of [-1,1])for(let b of [-1,1])form(2,dark,x+a*2.68,1.75,z+b*2.28,.124,3.25,.124)
+ slab(roof,x,3.34,z,6.56,.25,5.86)
+ form(3,0x438666,x,4.04,z,4.62,1.35,4.19,Math.PI*.25)
+ for(let a of [-1,1]){
+ let u=x+dz*a*1.53,v=z+dx*a*1.53
+ for(let j of [-1,1])slab(dark,u+dx*j*.98,.479,v+dz*j*.98,dx?.189:.53,.61,dz?.189:.53)
+ slab(wood,u,.819,v,dx?2.64:.65,.137,dz?2.64:.65)
+ slab(wood,u+dz*a*.29,1.156,v+dx*a*.29,dx?2.64:.095,.434,dz?2.64:.095)
+ }
+ sign(s.name,x-dx*2.74+dz*1.73,z-dz*2.74-dx*1.73,'#78452b')
+ }
+ for(let j=0;j<58;j++){
+ let a=tau*j/58
+ form(4,j%2?0x608677:0x64886a,92*sin(a),1,79*cos(a),12,7+6*sin(5*j),11)
+ }
+ for(let i=0;i<parts.length;i++){
+ let batch=new T.InstancedMesh(primitives[i],new T.MeshStandardMaterial({roughness:.88}),parts[i].length)
+ parts[i].forEach(([mat,c],j)=>{batch.setMatrixAt(j,mat);batch.setColorAt(j,c)})
+ scene.add(batch)
+ }
+}
+function trailTick(t){
+ for(let a of annexes)a.visible=region<0&&a.position.distanceToSquared(pos)<2350
+ for(let sign of signSprites)sign.visible=region<0&&sign.position.distanceToSquared(pos)<760
+ for(let p of wildGroups){
+ let {o,mesh,shade,g,k,j,n}=p
+ mesh.visible=shade.visible=g.visible&&g.position.distanceToSquared(pos)<813
+ if(!mesh.visible)continue
+ let a=tau*j/n+t*(.14+.016*(j%4)),r=3.55+1.37*(j%2)
+ mesh.geometry=o.m.geometry;mesh.scale.setScalar(o.m.scale.x*.97)
+ mesh.position.set(r*sin(a),.095+.028*Math.abs(sin(t*4+j)),r*cos(a))
+ mesh.rotation.y=a+Math.PI/2
+ shade.position.set(mesh.position.x,.074,mesh.position.z);shade.scale.set(mesh.scale.x*1.31,mesh.scale.x,1)
+ }
+}
+
+const familyKey='starParkCensusV2',tracked=items.filter(o=>o.child)
+let journal=[],persistAt=0,censusDirty=false
+function recordChange(o,message){
+ journal.unshift(o.name+' · '+message);journal.length=Math.min(journal.length,6);censusDirty=true
+}
+function saveCensus(){
+ try{localStorage.setItem(familyKey,JSON.stringify({journal,groups:tracked.map(o=>[o.i,o.born,o.gone,o.cohort.map(k=>Math.round(k.age*10)/10),o.clock,o.hunger,o.thirst,o.energy,o.generation,o.bred])}));censusDirty=false}catch{}
+}
+function addYoung(o,age){
+ let m=new T.Mesh(o.m.geometry,o.m.material),s=new T.Mesh(disk,shadowMat);s.rotation.x=-Math.PI/2
+ m.visible=s.visible=false;m.userData.entry=o;companions.push(m);scene.add(m,s)
+ o.cohort.push({age,m,s})
+}
+function restoreCensus(){
+ let data={}
+ try{data=JSON.parse(localStorage.getItem(familyKey))||{}}catch{}
+ if(Array.isArray(data.journal))journal=data.journal.slice(0,6).filter(v=>typeof v==='string')
+ for(let o of tracked){
+ o.cohort=[];o.born=0;o.gone=0;o.bred=false;o.demo=false
+ o.settled=1+(o.pack?.length||0)+wildGroups.filter(w=>w.o===o).length
+ o.limit=o.i>=45?3:2+(o.i%2)
+ let row=data.groups?.find?.(v=>v[0]===o.i)
+ if(row&&row.length===10&&Array.isArray(row[3])&&row[3].length<=o.limit&&row[3].every(n=>Number.isFinite(n)&&n>=0)&&[1,2,4,5,6,7,8].every(i=>Number.isFinite(row[i]))){
+ o.born=row[1];o.gone=row[2];o.clock=row[4];o.hunger=row[5];o.thirst=row[6];o.energy=row[7];o.generation=row[8];o.bred=!!row[9]
+ for(let v of row[3])addYoung(o,v)
+ }
+ }
+}
+function babyTime(o){return o.i>=40&&o.i!==45&&o.i!==49?37.3:35}
+function eligible(o){return !o.bred&&o.age===2&&o.cohort.length<o.limit&&o.energy>=36&&o.hunger<76&&o.thirst<98&&o.settled>1}
+function birth(o){
+ if(!eligible(o))return
+ o.bred=true;o.born++;addYoung(o,0);recordChange(o,babyTime(o)>35?'알에서 깨어났어요':'새끼가 태어났어요')
+}
+function advancePopulation(dt){
+ for(let o of tracked){
+ for(let k of o.cohort){
+ let prev=k.age;k.age+=dt*(k.age<60?.88+.19*Math.min(o.meals,2):1)
+ if(prev<22&&k.age>=22)recordChange(o,'어린 동물로 자랐어요')
+ if(prev<60&&k.age>=60)recordChange(o,'성체가 되어 무리에 합류했어요')
+ }
+ let eldest=o.cohort[0]
+ if(eldest&&eldest.age>=(o.cohort.length>=o.limit?175:268)+o.i%6*6){
+ scene.remove(eldest.m,eldest.s);companions.splice(companions.indexOf(eldest.m),1)
+ o.cohort.shift();o.gone++;recordChange(o,'다 자란 한 마리가 공원 밖으로 이주했어요')
+ }
+ }
+ if(t>persistAt){persistAt=t+(censusDirty?2:6);saveCensus()}
+}
+function showOffspring(o){
+ let last=o.cohort.at(-1),m=o.m,a=m.rotation.y
+ if(!o.demo){
+ if(!last||last.age>=60||o.age!==2)o.child.visible=false
+ else if(m.visible&&o.age===2){
+ let j=last.age
+ if(!o.child.visible){o.child.position.copy(m.position).add(V(.92*cos(a)-.7*sin(a),0,-.92*sin(a)-.7*cos(a)));o.child.rotation.y=a;motion(o.child,t*1.3,o.stepping);o.child.position.y=m.position.y}
+ o.child.visible=true;o.child.scale.setScalar(m.scale.x*(.31+.58*T.MathUtils.smoothstep(j,0,60)))
+ }
+ }
+ for(let [i,k] of o.cohort.entries()){
+ let m2=k.m,sz=m.scale.x*(.38+.55*T.MathUtils.smoothstep(k.age,0,60))
+ m2.visible=k.s.visible=m.visible&&o.age===2&&!(k===last&&k.age<60)&&(!focus||focus===o)&&!(focus===o&&closeView)
+ if(!m2.visible)continue
+ let h=a+Math.PI+(.87+.14*sin(t*.73+i))*(i%2?1:-1),gap=(Math.max(.85,m.scale.x)*1.75+.38*i)
+ m2.geometry=m.geometry;m2.scale.setScalar(sz);m2.rotation.y=a+.14*sin(t+i)
+ m2.position.set(m.position.x+gap*sin(h),m.position.y+.024*sin(t*3+i),m.position.z+gap*cos(h))
+ if(region===6||region===2){let p=m2.position,r=Math.hypot(p.x-200,p.z);if(r>5.3){p.x=200+(p.x-200)*5.3/r;p.z*=5.3/r}}
+ k.s.visible=!diving;k.s.scale.set(1.35*sz,1.1*sz,1);k.s.position.set(m2.position.x,.072,m2.position.z)
+ }
+}
+function tally(list){
+ let all=0,child=0,teen=0,born=0,gone=0
+ for(let o of list){all+=o.settled+o.cohort.length;child+=o.cohort.filter(k=>k.age<22).length;teen+=o.cohort.filter(k=>k.age>=22&&k.age<60).length;born+=o.born;gone+=o.gone}
+ return {all,child,teen,adult:all-child-teen,born,gone}
+}
+function summaryText(){let c=tally(tracked);return '동물 가족 '+c.all+'마리　·　새끼 '+c.child+'　어린 동물 '+c.teen}
+function censusView(){
+ hub.close();let c=tally(tracked)
+ $('#total').textContent=summaryText()+'　성체 '+c.adult+'　｜　누적 출생 '+c.born+' · 이주 '+c.gone
+ $('#news').replaceChildren()
+ for(let v of (journal.length?journal.slice(0,4):['새로운 가족 소식이 여기에 쌓여요.'])){let line=document.createElement('div');line.textContent=v;$('#news').append(line)}
+ $('#familiesList').replaceChildren()
+ for(let o of tracked){
+ let b=document.createElement('button'),v=tally([o])
+ b.innerHTML=o.name+' · '+v.all+'마리<small>새끼 '+v.child+'　어린 동물 '+v.teen+'　성체 '+v.adult+'<br>출생 '+v.born+'　이주 '+v.gone+'</small>'
+ b.onclick=()=>{records.close();if(highway)exitHighway();if(region>=0)changeLand(-1);look(o)}
+ $('#familiesList').append(b)
+ }
+ records.showModal()
+}
+$('#stats').onclick=$('#showResidents').onclick=censusView
+$('#closeCensus').onclick=()=>records.close()
+window.addEventListener('pagehide',saveCensus)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCensus()})
+
+let t=0;buildGround();restoreCensus();function loop(ms){
  requestAnimationFrame(loop);if(ms-last<31)return
  let dt=Math.min(.16,(ms-last)/1000);last=ms
- if(dialog.open||album.open||climate.open||hab.open||tripsBox.open||$('#buildings').open)return
+ if(dialog.open||album.open||climate.open||hab.open||tripsBox.open||$('#buildings').open||hub.open||records.open)return
  if(room>=0){roomTick(dt);return}
  t+=dt;waterTick(t);let dx=joy[0]+Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA')),dz=joy[1]+Number(keys.has('ArrowDown')||keys.has('KeyS'))-Number(keys.has('ArrowUp')||keys.has('KeyW'))
- if(manual)driveFrame(dt,dx,dz);else if(merging)rejoin(dt);else if(trip>=2)rideTrack(dt);else if(touring&&region>=0){elapsed+=dt;let a=elapsed*.17;pos.set(200+7.7*sin(a),0,7.7*cos(a));yaw=a;pitch=.25}else if(touring){
+ advancePopulation(dt);if(highway)driveWorld(dt,dx,dz);else if(manual)driveFrame(dt,dx,dz);else if(merging)rejoin(dt);else if(trip>=2)rideTrack(dt);else if(touring&&region>=0){elapsed+=dt;let a=elapsed*.17;pos.set(200+7.7*sin(a),0,7.7*cos(a));yaw=a;pitch=.25}else if(touring){
  elapsed+=dt;let order=[0,1,2,5,4,3],a=elapsed*.49,k=Math.floor(a/tau)%6,next=order[(k+1)%6],r=a%tau,u=Math.max(0,(r-4.5)/(tau-4.5));u=u*u*(3-2*u)
  let [cx,cz]=centers[order[k]], [nx,nz]=centers[next];pos.set(cx+(nx-cx)*u+5.9*sin(a),0,cz+(nz-cz)*u+5.9*cos(a));yaw=a+.26;pitch=.34
- }else if(dx||dz){let speed=dt*(trip>=0?2.9:riding?8.4:5.5)/Math.max(1,Math.hypot(dx,dz));if(region>=0){pos.x=T.MathUtils.clamp(pos.x+speed*(dx*cos(yaw)+dz*sin(yaw)),192,208);pos.z=T.MathUtils.clamp(pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw)),-8,8)}else{pos.x=Math.min(40,Math.max(-40,pos.x+speed*(dx*cos(yaw)+dz*sin(yaw))));pos.z=Math.min(27,Math.max(-27,pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw))))}}
- if(!focus&&!touring&&pos.z<-19.2&&Math.abs(pos.x-13)<5.2){
+ }else if(dx||dz){let speed=dt*(trip>=0?2.9:riding?8.4:5.5)/Math.max(1,Math.hypot(dx,dz));if(region>=0){pos.x=T.MathUtils.clamp(pos.x+speed*(dx*cos(yaw)+dz*sin(yaw)),192,208);pos.z=T.MathUtils.clamp(pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw)),-8,8)}else{pos.x=Math.min(72,Math.max(-72,pos.x+speed*(dx*cos(yaw)+dz*sin(yaw))));pos.z=Math.min(60,Math.max(-60,pos.z+speed*(-dx*sin(yaw)+dz*cos(yaw))))}}
+ if(!focus&&!touring&&!highway&&pos.z>-30&&pos.z<-19.2&&Math.abs(pos.x-13)<5.2){
  if(Math.abs(pos.x-13)<2.7){pos.x=Math.min(14.55,Math.max(11.45,pos.x));pos.z=Math.max(-27.4,pos.z)}
  else pos.x=13+Math.sign(pos.x-13)*5.21
  }
@@ -3086,12 +3501,15 @@ let t=0;function loop(ms){
  if((o.pack&&other.type===1&&along>0&&along<dist+1&&delta.clone().addScaledVector(axis,-along).length()<other.m.scale.x*1.4+1.8)||(closeView&&along<=.15&&along>-6&&delta.clone().addScaledVector(axis,-along).length()<1.47*(other.m.scale.x+m.scale.x))||(delta.length()<(o.pack?3.15:1.52)&&other.child)||along>.15&&along<dist+1&&delta.addScaledVector(axis,-along).length()<other.m.scale.x*1.18+.33*m.scale.x){other.m.visible=other.shadow.visible=false;family(other,t,dt)}
  }
  }else{
- if(!landmark)label(nearest);zone=nearest.rangeZone??nearest.zone
+ if(!landmark&&region<0&&!highway&&best>165){
+ let stop=stops.reduce((a,b)=>Math.hypot(a.x-pos.x,a.z-pos.z)<Math.hypot(b.x-pos.x,b.z-pos.z)?a:b)
+ $('#who').dataset.id='';$('#who').innerHTML='<small>별빛섬 관람로</small>'+stop.name+' 방면';$('#grow').hidden=$('#life').hidden=$('#book').hidden=true
+ }else if(!landmark)label(nearest);zone=nearest.rangeZone??nearest.zone
  if(over){cam.position.set(pos.x+sin(yaw)*4,15,pos.z+cos(yaw)*4);cam.lookAt(pos)}
  else{cam.position.set(pos.x,diving?8-depth:touring?2.34:1.61,pos.z);cam.lookAt(pos.x-sin(yaw)*cos(pitch),cam.position.y-sin(pitch),pos.z-cos(yaw)*cos(pitch))}
  }
  if(!$('nav').children[zone].classList.contains('on')){for(let b of $('nav').children)b.classList.remove('on');$('nav').children[zone].classList.add('on');$('nav').children[zone].scrollIntoView({block:'nearest',inline:'nearest'})}
- sightline();herdFrame(dt,t);falling(t);rideFrame(dt,!!(touring||dx||dz));atmosphere(t);weatherTick(t);if(diving)blue(t);if(trip>=0)tripFrame(dt,dx,dz);renderer.render(scene,cam)
+ sightline();herdFrame(dt,t);falling(t);rideFrame(dt,!!(touring||dx||dz));atmosphere(t);weatherTick(t);if(diving)blue(t);if(trip>=0)tripFrame(dt,dx,dz);nearStop();trailTick(t);for(let o of tracked)showOffspring(o);renderer.render(scene,cam)
 }
 try{await makeRide()}catch(error){console.error(error);$('#ride').disabled=true;$('#ride').textContent='탑승 준비 실패'}
  $('#loading').hidden=true;place(0);$('#hint').hidden=true;requestAnimationFrame(loop)
