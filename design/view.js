@@ -36,10 +36,30 @@ select.add(new Option('전체 자료',''));
 for(const c of [...new Set(list.map(s=>s.cat)),...areas])select.add(new Option(c+(areas.includes(c)?' 건축 모형':''),c));
 function tell(text){$('notice').hidden=!text;$('notice').textContent=text}
 const compact=x=>x.replaceAll(/\s/g,'').toLowerCase();
-function filter(reset=true){
+function stepModel(delta){
+ const count=filtered.length;
+ if(!count)return;
+ const pos=filtered.indexOf(current);
+ const target=pos<0?(delta>0?0:count-1):(pos+delta+count)%count;
+ openModel(filtered[target],full);
+}
+$('modelPrev').onclick=()=>stepModel(-1);
+$('modelNext').onclick=()=>stepModel(1);
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,select,textarea,dialog,[contenteditable]')||document.body.classList.contains('open')||document.querySelector('dialog[open]'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();
+  document.getElementById(e.key==='ArrowLeft'?'modelPrev':'modelNext').click();
+ }
+});
+function filter(reset=true,follow=false){
  if(reset)page=0;
  const term=compact($('search').value);
  filtered=list.filter(s=>(!fav||pinned.has(s.id))&&(!select.value||select.value===s.cat)&&(!term||compact([s.name,s.id,s.sub,s.cat,s.gu].join(' ')).includes(term)));
+ const pos=filtered.indexOf(current);
+ if(follow&&pos>=0)page=Math.floor(pos/40);
+ $('modelCount').textContent=filtered.length?(pos<0?'결과 '+filtered.length.toLocaleString()+'개':(pos+1).toLocaleString()+' / '+filtered.length.toLocaleString()):'결과 없음';
+ for(const id of ['modelPrev','modelNext'])$(id).disabled=!filtered.length||(pos===0&&filtered.length===1);
  const pages=Math.ceil(filtered.length/40);page=Math.min(page,Math.max(0,pages-1));
  $('results').textContent=filtered.length.toLocaleString()+'건'+(waiting?' · 건물 자료 로딩 중':failed?' · 일부 건물 로딩 실패':'');
  $('page').textContent=(pages?page+1:0)+' / '+pages;$('prev').disabled=!page;$('next').disabled=page+1>=pages;
@@ -53,6 +73,7 @@ function filter(reset=true){
  }
  if(!filtered.length)el.textContent=fav?'별표를 눌러 자료를 보관하세요.':'일치하는 자료가 없습니다.';
  if(reset)el.scrollTop=0;
+ if(follow)el.querySelector('.active')?.scrollIntoView({block:'nearest'});
  $('favorites').classList.toggle('active',fav);$('pack').hidden=!fav||!pinned.size;
 }
 $('search').oninput=select.onchange=()=>filter();
@@ -91,7 +112,7 @@ function dispose(obj){
 }
 async function openModel(s,whole=false){
  const token=++version;document.body.classList.remove('open');current=s;full=whole&&!!s.campus;
- star();filter(false);
+ star();filter(false,true);
  $('name').textContent=s.name;$('kind').textContent=s.cat+'   /   '+s.sub;
  $('campus').hidden=!s.campus;$('campus').textContent=full?'건물만':'주변 포함';
  $('download').disabled=$('png').disabled=true;$('info').textContent=$('note').textContent='';
@@ -115,7 +136,7 @@ async function openModel(s,whole=false){
   $('info').textContent=(s.url?'원본 GLB':initial?'장소 전체 · 정적 GLB':'개별 모형 · 정적 GLB')+'   /   '+s.id;
   $('note').textContent=s.area?'이 지역은 공통 광장 모형과 지명 표지로 표현했습니다.':areas.includes(s.cat)?'지도 외곽선을 바탕으로 창호와 입구, 지붕을 재구성했습니다. 실제 외관과 다를 수 있습니다.':s.school?'학교별 이름과 공통 설계를 활용한 모형입니다. 주변 포함을 누르면 운동장도 보입니다.':initial?'장면을 돌려 보거나 확대하세요. 동작과 물결 효과는 저장되지 않습니다.':'드래그로 회전 · 휠로 확대 · 오른쪽 버튼이나 두 손가락으로 이동';
   $('download').disabled=$('png').disabled=false;tell('');
- }catch(err){console.error(err);tell('모형을 열지 못했습니다. 목록에서 다시 선택해 주세요.')}
+ }catch(err){if(token!==version)return;console.error(err);tell('모형을 열지 못했습니다. 목록에서 다시 선택해 주세요.')}
 }
 $('campus').onclick=()=>openModel(current,!full);
 $('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('link').textContent='복사 완료';setTimeout(()=>$('link').textContent='링크 복사',1400)}catch{prompt('모형 주소',location.href)}};
