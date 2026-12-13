@@ -6,7 +6,7 @@ main{height:min(810px,calc(100dvh - 96px))}section,aside{border-radius:30px;over
 @media(max-width:780px) and (orientation:portrait){header{height:52px;font-size:12px}main{flex-direction:column;height:calc(100dvh - 60px);gap:9px}aside{width:100%;height:43%;padding:9px}section,aside{border-radius:21px}#grid{grid-template-columns:repeat(4,1fr);gap:5px}nav{margin:6px 0}nav button,input{font-size:13px;padding:8px}article{top:3%}footer{bottom:3%}footer button{padding:10px;font-size:13px}#prev,#next{width:36px;height:36px}h2{margin:0}}
 @media(max-height:540px){header{height:40px}main{height:calc(100dvh - 46px)}aside{padding:6px}article{top:1%}h2{font-size:20px;margin:0}footer button,nav button,input{padding:6px;font-size:12px}nav{margin:4px 0}#grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:540px){header{gap:3px}header h1{font-size:15px}header a,#progress{font-size:11px}}</style>
-<header><a href="../">‹ 친구들</a><h1>별빛섬 식물원</h1><a href="../fauna/">🦋 생물도감</a><span id="progress">관찰 0 / 50</span></header>
+<header><a href="../">‹ 친구들</a><h1>별빛섬 식물원</h1><a href="../fauna/">🦋 생물도감</a><a href="../eco/">공원</a><span id="progress">관찰 0 / 50</span></header>
 <main><section><canvas aria-label="손으로 돌려 보는 3D 식물"></canvas><article><small id="kind">3D 식물 도감</small><h2>꽃을 피우는 중…</h2></article><div id="notice" role="status"></div><button id="prev" aria-label="이전 식물">‹</button><button id="next" aria-label="다음 식물">›</button><footer><button id="spin">↻ 회전</button><button id="zoom">＋ 확대</button><button id="save">↓ 3D 저장</button></footer></section>
 <aside><input type="search" placeholder="식물 이름 검색" aria-label="식물 이름 검색"><nav></nav><div id="grid"></div></aside></main>
 <script type="module">
@@ -177,9 +177,10 @@ async function init(){
  canvas.onlostpointercapture=()=>drag=null
  $('#save').onclick=()=>{let a=document.createElement('a');a.download='Island-'+String(current+1).padStart(2,'0')+'-'+names[current]+'.glb';a.href=URL.createObjectURL(glb(active.geometry,names[current]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
- list();ready=true;resize();onresize=resize;let last=0
+ list();let initial=Number(location.hash.slice(1));if(initial>0&&names[initial])choose(initial);ready=true;resize();onresize=resize;let last=0
  function tick(t){if(spin){yaw+=Math.min(t-last,60)*.00068;draw()}last=t;requestAnimationFrame(tick)}requestAnimationFrame(tick)
 }
 await init()
 }catch(e){console.error(e);$('h2').textContent='3D 화면을 열 수 없어요';$('#notice').textContent='WebGL을 지원하는 브라우저로 열어 주세요.'}
 </script></html>
+

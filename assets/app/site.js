@@ -112,6 +112,26 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/personal-work-platform/"
   },
   {
+    "id": "sia-eco",
+    "type": "game",
+    "title": "별빛섬 생태공원",
+    "desc": "꽃나비 정원부터 공룡 골짜기까지 여섯 구역을 걸으며 동식물과 공룡 150종을 찾아보세요.",
+    "mark": "ECO PARK",
+    "color": "green",
+    "tag": "자연 탐험 · 자동 산책",
+    "url": "https://tkooya-09.github.io/games/friends/eco/"
+  },
+  {
+    "id": "sia-dino",
+    "type": "game",
+    "title": "별빛섬 공룡도감",
+    "desc": "티라노사우루스와 트리케라톱스 등 공룡 50종의 움직임을 관찰하고 3D 모형을 저장해요.",
+    "mark": "DINO",
+    "color": "violet",
+    "tag": "공룡 50종 · 3D 도감",
+    "url": "https://tkooya-09.github.io/games/friends/dino/"
+  },
+  {
     "id": "sia-fauna",
     "type": "game",
     "title": "별빛섬 생물도감",
