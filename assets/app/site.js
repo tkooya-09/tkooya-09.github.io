@@ -4,9 +4,9 @@ const ITEMS = [
   {
     "id": "sia-sculta-studio", "type": "platform",
     "title": "SIA 3D 한글 제작소",
-    "desc": "한글로 건물과 도시시설물을 만들고 1,000개 모형을 유형별로 내려받으세요.",
+    "desc": "건축물·시설물·자동차·동물·식물·가구 모형 10,000개를 둘러보고 원하는 유형을 내려받으세요.",
     "addedOn": "2026-12-13", "mark": "SCULTA", "color": "blue",
-    "tag": "한글 제작 · 1,000종 · GLB", "url": "https://tkooya-09.github.io/hwaseong-sia-company/sculta/"
+    "tag": "한글 제작 · 10,000종 · GLB", "url": "https://tkooya-09.github.io/hwaseong-sia-company/sculta/"
   },
   {
     "id": "sia-3d-design",
