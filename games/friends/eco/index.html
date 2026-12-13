@@ -3468,7 +3468,7 @@ window.addEventListener('pagehide',saveCensus)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCensus()})
 
 // Distances along straight sections and tangent quarter circles, in metres.
-let onboard=null
+let onboard=null,requestStop=null
 const services=[]
 function coach(train,cab){
  const root=new T.Group, parts=[[],[],[]],geo=[box,new T.CylinderGeometry(1,1,1,16),sphere],d=new T.Object3D
@@ -3582,10 +3582,20 @@ function transitFrame(dt){
  if(!onboard)return
  let v=onboard,m=v.cars[0],here=v.calls[v.index].s,next=v.calls[(v.index+1)%v.calls.length].s
  pos.set(m.position.x,0,m.position.z);heading=m.rotation.y
- $('#roadBoard').hidden=v.wait<=0
- if(v.wait>0&&nearby!==here){
+ if(v.wait>0&&requestStop===here){requestStop=null;placeAction(here);return}
+ $('#roadBoard').hidden=false
+ if(v.wait>0){
+ if(nearby!==here){
  nearby=here;$('#arrive').textContent=here.name+'에서 내려 둘러보기'
  $('#arrive').onclick=()=>placeAction(here)
+ }
+ }else{
+ nearby=null
+ let txt=requestStop?'하차 예약 취소 · '+next.name:next.name+' 하차 예약'
+ if($('#arrive').textContent!==txt){
+ $('#arrive').textContent=txt
+ $('#arrive').onclick=()=>{requestStop=requestStop?null:next;$('#arrive').textContent=requestStop?'하차 예약 취소 · '+next.name:next.name+' 하차 예약'}
+ }
  }
  $('#tripTitle').textContent=v.name+'　'+(v.wait>0?here.name+' 정차 · '+Math.ceil(v.wait)+'초':'다음 역 · '+next.name)
  $('#driveHUD').textContent=(v.laps+1)+'회차　'+Math.round(v.speed*3.6)+' km/h'
@@ -3593,7 +3603,7 @@ function transitFrame(dt){
 }
 function board(v){
  if(trip>=0)endTrip()
- driveTo(null);onboard=v;roadMode(false);$('#drive').hidden=true;$('#tripAction').textContent='노선 변경'
+ driveTo(null);requestStop=null;onboard=v;if(v.wait>0)v.wait=5;roadMode(false);$('#drive').hidden=true;$('#tripAction').textContent='노선 변경'
  $('#tripView').textContent='옆에서 보기';$('#roadBoard').hidden=true;nearby=null
  pitch=.08;transitFrame(0)
 }
