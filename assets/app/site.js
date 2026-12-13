@@ -2,6 +2,17 @@
 // 새 플랫폼에는 작업실 등록일(addedOn, YYYY-MM-DD)을 기록합니다.
 const ITEMS = [
   {
+    "id": "sia-3d-design",
+    "type": "platform",
+    "title": "SIA 3D 디자인 자료실",
+    "desc": "SIA 드라이브의 관광지·학교·공공건축과 차량, 가구 등을 3D로 둘러보세요. 필요한 모형을 보관함에 모아 GLB 파일로 받거나 현재 화면을 PNG로 저장할 수 있습니다.",
+    "addedOn": "2026-12-13",
+    "mark": "SIA 3D DESIGN",
+    "color": "blue",
+    "tag": "3D 모형 · 디자인 자료 · GLB",
+    "url": "https://tkooya-09.github.io/design/"
+  },
+  {
     "id": "lx-solar",
     "type": "platform",
     "title": "LX 쨍하고 해뜰날 · 태양광 입지 분석",
