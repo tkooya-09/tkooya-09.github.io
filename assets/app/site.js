@@ -1,5 +1,6 @@
 
 // 새 플랫폼에는 작업실 등록일(addedOn, YYYY-MM-DD)을 기록합니다.
+// 실전 사용: inUse(true면 「실전 사용」 표시), offTag가 있으면 칸의 「배포용」 표시 생략(설명줄에 내부용 등 명시).
 // 한눈에 보기: icon(이모지), group(mine 기본·peer 동료 사례·help 업무 도움), variantOf(다른 판은 원본 칸 안 작은 링크).
 const ITEMS = [
   {
@@ -282,15 +283,26 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/hs-duty-manager/"
   },
   {
-    "id": "judging", "icon": "🏆",
+    "id": "judging", "icon": "🏆", "inUse": true,
     "type": "platform",
     "title": "AI화성 챌린지 심사집계표",
-    "desc": "심사위원 점수를 모아 집계하는 심사 플랫폼입니다. 가상 데이터 견본으로 살펴보세요.",
+    "desc": "AI화성 챌린지 실제 심사에서 심사위원 점수를 모아 집계한 플랫폼입니다. 공개본은 가상 데이터 견본입니다.",
     "repo": "ai-hwaseong-judging",
     "url": "https://ai-hwaseong-judging.vercel.app",
     "mark": "SCORE",
     "color": "violet",
-    "tag": "교육용 · 샘플"
+    "tag": "심사 집계 · 견본 공개"
+  },
+  {
+    "id": "event-manager", "icon": "🎪", "inUse": true, "addedOn": "2026-12-13",
+    "type": "platform",
+    "title": "행사관리 플랫폼",
+    "desc": "AI 박람회 3일간의 일정·업무분장·VIP 동선·현장 연락처를 담당자별로 찾아보는 행사 운영 플랫폼입니다. 개인 연락처가 담겨 있어 내부에서만 사용합니다.",
+    "mark": "EVENT",
+    "color": "orange",
+    "tag": "행사 운영 · 내부용",
+    "offTag": "내부용",
+    "availability": "내부용 · 연락처 포함, 비공개"
   },
   {
     "id": "data", "icon": "🧭",
@@ -568,7 +580,7 @@ async function trackWorkView(id){
 const hashCategory=()=>{const key=location.hash.slice(1);if(key==='entertainment')return 'game';if(key==='collection')return 'all';return Object.hasOwn(labels,key)?key:'platform';};
 let current=hashCategory();let timer;
 function notify(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
-function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div><div class="mini" aria-hidden="true"><i></i><i></i><i></i></div><button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span><span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
+function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div><div class="mini" aria-hidden="true"><i></i><i></i><i></i></div><button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span>${it.inUse?'<span class="pill pill-use">실전 사용</span>':''}<span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
 
 const PLATFORM_GROUPS=[['fav','자주 쓰는 플랫폼','별표한 플랫폼을 맨 위에 모았습니다'],['mine','내가 만든 플랫폼','직접 기획하고 바이브코딩으로 만든 업무 도구'],['peer','동료 우수 사례','화성시 공무원이 직접 만든 수상작'],['help','업무 도움 사이트','데이터·법령·AI 공식 사이트']];
 let platformView='glance';try{if(localStorage.getItem('studio-platform-view')==='cards')platformView='cards'}catch{}
@@ -576,8 +588,8 @@ const isFresh=it=>!!it.addedOn&&(Date.now()-Date.parse(it.addedOn+'T00:00:00+09:
 function platformTile(it,variants){
  const url=safeURL(it.url),[name,...rest]=String(it.title).split(' · ');
  const sub=rest.join(' · ')||String(it.tag||'');
- const badge=!url?'<em class="t-off-tag">배포용</em>':'';
- const inner=`<span class="t-icon${isFresh(it)?' t-fresh':''}" aria-hidden="true">${esc(it.icon||name.slice(0,1))}</span>${isFresh(it)?'<span class="sr">새로 추가</span>':''}<span class="t-text"><strong>${esc(name)}${badge}</strong><small>${esc(sub)}</small></span>`;
+ const badge=!url&&!it.offTag?'<em class="t-off-tag">배포용</em>':'',use=it.inUse?'<em class="t-use">실전 사용</em>':'';
+ const inner=`<span class="t-icon${isFresh(it)?' t-fresh':''}" aria-hidden="true">${esc(it.icon||name.slice(0,1))}</span>${isFresh(it)?'<span class="sr">새로 추가</span>':''}<span class="t-text"><strong>${esc(name)}${badge}</strong><small>${use}${esc(sub)}</small></span>`;
  const main=url?`<a class="t-link" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${inner}</a>`:`<div class="t-link t-off" title="${esc(it.availability||'공개 링크 준비 중')}">${inner}</div>`;
  const vers=variants.map(v=>{const u=safeURL(v.url);return u?`<a data-work="${esc(v.id)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(v.short||v.title)} ↗</a>`:''}).join('');
  return `<article class="tile ${esc(it.color||'blue')}" data-work-card="${esc(it.id)}">${main}${vers?`<span class="t-vers">${vers}</span>`:''}<button class="t-fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></article>`;
