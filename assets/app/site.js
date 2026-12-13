@@ -1,15 +1,51 @@
 
 // 새 플랫폼에는 작업실 등록일(addedOn, YYYY-MM-DD)을 기록합니다.
+// 한눈에 보기: icon(이모지), group(mine 기본·peer 동료 사례·help 업무 도움), variantOf(다른 판은 원본 칸 안 작은 링크).
 const ITEMS = [
   {
-    "id": "sia-sculta-studio", "type": "platform",
+    "id": "data-go-kr", "icon": "🗂️", "group": "help", "type": "platform", "addedOn": "2026-12-13",
+    "title": "공공데이터포털 · 공공데이터·오픈API",
+    "desc": "행정안전부·한국지능정보사회진흥원이 운영하는 공공데이터 개방 창구입니다. 바이브코딩 플랫폼에 쓸 파일 데이터와 오픈API를 찾고 활용신청할 수 있습니다.",
+    "mark": "공공데이터", "color": "blue",
+    "tag": "업무 도움 · 공공데이터 · 오픈API", "url": "https://www.data.go.kr/"
+  },
+  {
+    "id": "data-gg", "icon": "📊", "group": "help", "type": "platform", "addedOn": "2026-12-13",
+    "title": "경기데이터드림 · 경기도 공공데이터",
+    "desc": "경기도와 도내 시·군의 공공데이터를 모은 포털입니다. 화성시 관련 데이터를 찾아 대학생 경진대회 과제나 도시 문제 분석 자료로 활용할 수 있습니다.",
+    "mark": "경기 데이터", "color": "teal",
+    "tag": "업무 도움 · 경기·화성 데이터", "url": "https://data.gg.go.kr/"
+  },
+  {
+    "id": "aihub", "icon": "🤖", "group": "help", "type": "platform", "addedOn": "2026-12-13",
+    "title": "AI 허브 · 인공지능 학습데이터",
+    "desc": "한국지능정보사회진흥원의 인공지능 학습데이터 통합 플랫폼입니다. AI화성 챌린지 참가자와 교육생에게 안내할 학습데이터와 활용 사례를 찾을 수 있습니다.",
+    "mark": "AI HUB", "color": "violet",
+    "tag": "업무 도움 · AI 학습데이터", "url": "https://www.aihub.or.kr/"
+  },
+  {
+    "id": "elis", "icon": "📜", "group": "help", "type": "platform", "addedOn": "2026-12-13",
+    "title": "자치법규정보시스템 · 전국 조례·규칙",
+    "desc": "전국 지방자치단체의 조례·규칙을 검색하는 행정안전부 시스템입니다. 다른 지자체의 인공지능 조례를 찾아 화성시 조례 검토와 비교표 작성에 활용할 수 있습니다.",
+    "mark": "ELIS", "color": "navy",
+    "tag": "업무 도움 · 조례 비교", "url": "https://www.elis.go.kr/"
+  },
+  {
+    "id": "law-go-kr", "icon": "⚖️", "group": "help", "type": "platform", "addedOn": "2026-12-13",
+    "title": "국가법령정보센터 · 법령 최신본 확인",
+    "desc": "법제처가 운영하는 법령·행정규칙·판례 검색 서비스입니다. 「인공지능 기본법」 등 관련 법령의 최신 개정 내용과 시행일을 보고서 작성 전에 확인할 수 있습니다.",
+    "mark": "법령", "color": "green",
+    "tag": "업무 도움 · 법령·시행일", "url": "https://www.law.go.kr/"
+  },
+  {
+    "id": "sia-sculta-studio", "icon": "🧊", "type": "platform",
     "title": "SIA 3D 한글 제작소",
     "desc": "건물·자동차·동물·식물·가구 등 10,000개 모형을 정밀 모드로 살펴보고 GLB로 저장하세요.",
     "addedOn": "2026-12-13", "mark": "SCULTA", "color": "blue",
     "tag": "한글 제작 · 10,000종 · GLB", "url": "https://tkooya-09.github.io/hwaseong-sia-company/sculta/"
   },
   {
-    "id": "sia-3d-design",
+    "id": "sia-3d-design", "icon": "🏛️",
     "type": "platform",
     "title": "SIA 3D 디자인 자료실",
     "desc": "SIA 드라이브의 관광지·학교·공공건축과 차량, 가구 등을 3D로 둘러보세요. 필요한 모형을 보관함에 모아 GLB 파일로 받거나 현재 화면을 PNG로 저장할 수 있습니다.",
@@ -20,7 +56,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/design/"
   },
   {
-    "id": "lx-solar",
+    "id": "lx-solar", "icon": "☀️", "group": "help",
     "type": "platform",
     "title": "LX 쨍하고 해뜰날 · 태양광 입지 분석",
     "desc": "한국국토정보공사(LX)의 태양광 입지 분석 서비스입니다. 주소를 입력해 토지의 설치 여건, 예상 발전량과 투자 회수기간을 살펴볼 수 있습니다.",
@@ -31,7 +67,7 @@ const ITEMS = [
     "url": "https://land.lx.or.kr/solar/"
   },
   {
-    "id": "hwaseong-baton",
+    "id": "hwaseong-baton", "icon": "🏃", "group": "peer",
     "addedOn": "2026-12-11",
     "type": "platform",
     "title": "화성바통 · AI 업무 인수인계 도우미",
@@ -42,7 +78,7 @@ const ITEMS = [
     "availability": "기관 배포용 · 받은 HTML 파일을 PC에서 열기"
   },
   {
-    "id": "we-one",
+    "id": "we-one", "icon": "🍽️", "group": "peer",
     "addedOn": "2026-12-11",
     "type": "platform",
     "title": "화성시 위생업무플랫폼 · 위-원(WE-ONE)",
@@ -97,7 +133,7 @@ const ITEMS = [
     "url": "https://www.youtube.com/watch?v=4ITV0JHRivg"
   },
   {
-    "id": "contract",
+    "id": "contract", "icon": "📑",
     "type": "platform",
     "title": "계약 업무 플랫폼",
     "desc": "계약 업무의 절차와 참고 내용을 단계별로 살펴봅니다.",
@@ -108,7 +144,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/hs-contract-manual/"
   },
   {
-    "id": "personal",
+    "id": "personal", "icon": "⭐",
     "type": "platform",
     "title": "별별 개인업무 플랫폼",
     "desc": "일정, 할 일, 메모를 모아 나의 하루와 업무 기록을 관리합니다.",
@@ -224,7 +260,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/hwaseong-sia-company/"
   },
   {
-    "id": "tobacco",
+    "id": "tobacco", "icon": "🗺️",
     "type": "platform",
     "title": "담배소매인 거리검토",
     "desc": "화성특례시 담배소매인 지정업소를 검색하고 거리 검토에 활용합니다.",
@@ -235,7 +271,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/tobacco-distance-platform-/"
   },
   {
-    "id": "duty",
+    "id": "duty", "icon": "🚨",
     "type": "platform",
     "title": "비상근무 관리 플랫폼",
     "desc": "근무 편성부터 현황 확인까지. 비상근무를 한 화면에서 관리합니다.",
@@ -246,7 +282,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/hs-duty-manager/"
   },
   {
-    "id": "judging",
+    "id": "judging", "icon": "🏆",
     "type": "platform",
     "title": "AI화성 챌린지 심사집계표",
     "desc": "심사위원 점수를 모아 집계하는 심사 플랫폼입니다. 가상 데이터 견본으로 살펴보세요.",
@@ -257,7 +293,7 @@ const ITEMS = [
     "tag": "교육용 · 샘플"
   },
   {
-    "id": "data",
+    "id": "data", "icon": "🧭",
     "type": "platform",
     "title": "공공데이터 출처 길잡이",
     "desc": "업무에 필요한 공공데이터의 출처를 찾아보는 별별 길잡이입니다.",
@@ -279,7 +315,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/hs_tacoo/?v=park1"
   },
   {
-    "id": "data-gs",
+    "id": "data-gs", "icon": "🧭", "variantOf": "data", "short": "GS판",
     "type": "platform",
     "title": "공공데이터 길잡이 · GS",
     "desc": "별별 공공데이터 출처 길잡이의 별도 버전입니다.",
@@ -290,7 +326,7 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/public-data-guidegs/"
   },
   {
-    "id": "data-hs",
+    "id": "data-hs", "icon": "🧭", "variantOf": "data", "short": "HS판",
     "type": "platform",
     "title": "공공데이터 길잡이 · HS",
     "desc": "hs-Public 저장소에서 운영하는 공공데이터 길잡이입니다.",
@@ -533,7 +569,42 @@ const hashCategory=()=>{const key=location.hash.slice(1);if(key==='entertainment
 let current=hashCategory();let timer;
 function notify(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
 function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div><div class="mini" aria-hidden="true"><i></i><i></i><i></i></div><button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span><span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
-function render(){
+
+const PLATFORM_GROUPS=[['fav','자주 쓰는 플랫폼','별표한 플랫폼을 맨 위에 모았습니다'],['mine','내가 만든 플랫폼','직접 기획하고 바이브코딩으로 만든 업무 도구'],['peer','동료 우수 사례','화성시 공무원이 직접 만든 수상작'],['help','업무 도움 사이트','데이터·법령·AI 공식 사이트']];
+let platformView='glance';try{if(localStorage.getItem('studio-platform-view')==='cards')platformView='cards'}catch{}
+const isFresh=it=>!!it.addedOn&&(Date.now()-Date.parse(it.addedOn+'T00:00:00+09:00'))/864e5<7;
+function platformTile(it,variants){
+ const url=safeURL(it.url),[name,...rest]=String(it.title).split(' · ');
+ const sub=rest.join(' · ')||String(it.tag||'');
+ const badge=!url?'<em class="t-off-tag">배포용</em>':'';
+ const inner=`<span class="t-icon${isFresh(it)?' t-fresh':''}" aria-hidden="true">${esc(it.icon||name.slice(0,1))}</span>${isFresh(it)?'<span class="sr">새로 추가</span>':''}<span class="t-text"><strong>${esc(name)}${badge}</strong><small>${esc(sub)}</small></span>`;
+ const main=url?`<a class="t-link" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${inner}</a>`:`<div class="t-link t-off" title="${esc(it.availability||'공개 링크 준비 중')}">${inner}</div>`;
+ const vers=variants.map(v=>{const u=safeURL(v.url);return u?`<a data-work="${esc(v.id)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(v.short||v.title)} ↗</a>`:''}).join('');
+ return `<article class="tile ${esc(it.color||'blue')}" data-work-card="${esc(it.id)}">${main}${vers?`<span class="t-vers">${vers}</span>`:''}<button class="t-fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></article>`;
+}
+function platformGlance(list){
+ const ids=new Set(list.map(it=>it.id));
+ const top=list.filter(it=>!it.variantOf||!ids.has(it.variantOf));
+ const groupOf=it=>favorites.has(it.id)?'fav':(it.group||'mine');
+ const sections=PLATFORM_GROUPS.map(([g,label,note])=>{
+  const items=top.filter(it=>groupOf(it)===g);if(!items.length)return '';
+  return `<section class="g-sec" id="g-${g}" aria-labelledby="g-${g}-t"><h3 id="g-${g}-t">${label}<span>${items.length}</span></h3><p>${note}</p><div class="g-grid">${items.map(it=>platformTile(it,list.filter(v=>v.variantOf===it.id))).join('')}</div></section>`;
+ }).join('');
+ return `<div class="glance">${sections}</div>`;
+}
+function platformBar(list){
+ const top=list.filter(it=>!it.variantOf);
+ const n=g=>top.filter(it=>(it.group||'mine')===g).length,fresh=top.filter(isFresh).length;
+ const stats=[['mine','내가 만든'],['peer','동료 사례'],['help','업무 도움']].map(([g,l])=>`<button type="button" class="g-stat" data-jump="g-${g}"><b>${n(g)}</b>${l}</button>`).join('')+(fresh?`<span class="g-stat g-fresh"><i aria-hidden="true"></i><b>${fresh}</b>이번 주 추가</span>`:'');
+ return `<div class="pview"><div class="g-stats">${platformView==='glance'?stats:''}</div><div class="seg" role="group" aria-label="플랫폼 보기 방식"><button type="button" data-pview="glance" aria-pressed="${platformView==='glance'}">한눈에</button><button type="button" data-pview="cards" aria-pressed="${platformView==='cards'}">자세히</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-pview]');
+ if(v){platformView=v.dataset.pview==='cards'?'cards':'glance';try{localStorage.setItem('studio-platform-view',platformView)}catch{}render();document.querySelector(`[data-pview="${platformView}"]`)?.focus();return}
+ const j=e.target.closest('[data-jump]');
+ if(j)document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'});
+});
+function render(){{const rn=document.querySelector('.ranking-note');if(rn)rn.hidden=current==='platform'&&platformView==='glance';}
 const defaultSort=$('sort').querySelector('option[value="default"]');
 if(defaultSort) defaultSort.textContent=current==='platform'?'최신 등록순':'기본 정렬 (조회수순)';
 const isGuestbook=current==='guestbook';
@@ -551,7 +622,7 @@ else link.removeAttribute('aria-current');
 const q=$('search').value.trim().toLowerCase();let list=ITEMS.filter(it=>(current==='all'||current==='favorites'&&favorites.has(it.id)||it.type===current)&&[it.title,it.desc,it.repo,it.tag,...(it.episodes||[])].join(' ').toLowerCase().includes(q));const sortMode=$('sort').value;
 const platformDefault=current==='platform' && (sortMode==='default' || sortMode==='');
 if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
-if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if(current==='game' && (sortMode==='default'||!sortMode)) list.sort((a,b)=>4*(Number(b.id==='sia-blocks')-Number(a.id==='sia-blocks'))+3*(Number(b.id==='sia-friends')-Number(a.id==='sia-friends'))+Number(b.id==='sia-park')*2-Number(a.id==='sia-park')*2+Number(b.id==='hwaseong-sia-company')-Number(a.id==='hwaseong-sia-company'));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
+if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if(current==='game' && (sortMode==='default'||!sortMode)) list.sort((a,b)=>4*(Number(b.id==='sia-blocks')-Number(a.id==='sia-blocks'))+3*(Number(b.id==='sia-friends')-Number(a.id==='sia-friends'))+Number(b.id==='sia-park')*2-Number(a.id==='sia-park')*2+Number(b.id==='hwaseong-sia-company')-Number(a.id==='hwaseong-sia-company'));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?(current==='platform'?platformBar(list)+(platformView==='glance'?platformGlance(list):list.filter(it=>it.type==='platform').map(card).join('')):list.map(card).join('')):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
 document.querySelectorAll('[data-type]').forEach(b=>{let t=b.dataset.type,n=counts[t];b.innerHTML=labels[t]+(t==='guestbook'?'':`<span class="num">${n}</span>`);b.classList.toggle('on',t===current);b.setAttribute('aria-pressed',String(t===current))})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(t){current=t.dataset.type;history.replaceState(null,'',current==='all'?'#collection':'#'+current);render()}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}if(e.target.id==='reset'){current='all';$('search').value='';render();$('search').focus()}});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
 document.addEventListener('click',event=>{
