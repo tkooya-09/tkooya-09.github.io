@@ -34,7 +34,7 @@ export function start(call){
   const stored=persistent&&saved()===token
   document.body.className='open'
   document.body.innerHTML=`<header><strong>SIA 3D 디자인 자료실</strong>
-   <button data-mode="sculta">모형 제작</button><button data-mode="design">화성 명소·시설</button>
+   <button data-mode="sculta">모형 제작</button><button data-mode="design">화성 명소·시설</button><button data-mode="sky">하늘</button>
    <a href="${drive}?models=on&v=side37" target="_blank" rel="noopener noreferrer">드라이브 ↗</a>
    <button id="lock">잠그기</button></header><output id="notice" aria-live="polite"></output>`
   const tabs=[...document.querySelectorAll('[data-mode]')],notice=document.querySelector('#notice')
@@ -95,6 +95,10 @@ export function start(call){
     if(query)url.searchParams.set('studio',query.slice(0,140))
     if(params.get('haul')==='1')url.searchParams.set('haul','1')
    }
+   if(active==='sky'){
+    const values=new URLSearchParams(frames.get('sky')?.contentDocument?.documentElement.dataset.sky)
+    for(const key of ['time','season','weather'])if(values.has(key))url.searchParams.set(key,values.get(key))
+   }
    link.href=url.href
   }
   link.onfocus=link.onpointerdown=link.onclick=updateLink
@@ -103,7 +107,13 @@ export function start(call){
    tabs.forEach(b=>b.disabled=true)
    notice.textContent='자료를 불러오는 중…'
    try{
-    if(!frames.has(mode)){
+    if(mode==='sky'&&!frames.has(mode)){
+     const frame=document.createElement('iframe')
+     frame.title='화성의 하늘'
+     frame.src='/hwaseong-sia-company/sky.html?time=1'
+     document.body.append(frame)
+     frames.set(mode,frame)
+    }else if(!frames.has(mode)){
      const page=persistent?await device(token,mode):await call('sia_workshop_page',{session_token:token,workshop:mode})
      if(!token)return
      if(page?.error==='forbidden'){
@@ -134,7 +144,7 @@ export function start(call){
     current.dispatchEvent(new current.Event('resize'))
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
     const url=new URL(location.href)
-    url.searchParams.set('section',mode==='design'?'places':'models')
+    url.searchParams.set('section',mode==='design'?'places':mode==='sky'?'sky':'models')
     history.replaceState(null,'',url)
     notice.textContent=persistent&&!stored?'브라우저 저장이 제한되어 이번에만 열립니다.':''
     updateLink()
@@ -142,6 +152,8 @@ export function start(call){
    finally{tabs.forEach(b=>b.disabled=false)}
   }
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.mode))
-  show(initial)
+  show(initial).then(()=>{
+   if(active&&source.searchParams.get('section')==='sky')show('sky')
+  })
  }
 }

@@ -14,3 +14,5 @@ iframe{width:100%;height:100%;border:none;grid-area:2/1}
 .remember{display:flex;align-items:center;gap:8px;color:#ecfff7;min-height:42px;cursor:pointer}
 .remember input{width:19px;height:19px;margin:0;accent-color:#a7f0cd}
 .expiry{display:block;font:12px/1.6 system-ui;letter-spacing:0;color:#b9d2d6;margin:0 0 15px}
+
+@media(max-width:400px){header button,header a{padding:0 1.15vw;min-width:38px}header button[data-mode=sky]{min-width:40px}}
