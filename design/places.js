@@ -1,6 +1,6 @@
 import {publicDetail} from './detail.js';
 // Geometry adapted from SIA Drive scenery.js, c056828. No driving or interaction runtime.
-import {buildHall,halls} from '/hwaseong-sia-company/src/hall-models.js?v=civic3';
+import {buildHall,halls} from '/hwaseong-sia-company/src/hall-models.js?v=hall40';
 import {finish} from '/hwaseong-sia-company/src/surface-light.js';
 import {buildTrails,pathAt} from '/hwaseong-sia-company/src/scenic-trails.js';
 import {reflectSky,grove,meadow} from '/hwaseong-sia-company/src/park-nature.js?v=light1';
