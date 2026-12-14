@@ -1,29 +1,12 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>비공개 · SIA 3D 디자인 자료실</title>
-<style>*{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse at top left,#214946,transparent 66%),#0c1c25;color:#ecfff7;font:16px system-ui,sans-serif;word-break:keep-all}main{width:min(90vw,400px);padding:32px 26px;border:1px solid #ffffff27;border-radius:24px;background:#112831;box-shadow:0 18px 52px #0003}small{color:#9ae6c6;letter-spacing:2px;font-weight:700}h1{font-size:24px;margin:14px 0 26px}input,button{display:block;font:inherit;width:100%;padding:14px;border:0;border-radius:11px;margin:10px 0}input{background:#fff}button{background:#a7f0cd;color:#102822;font-weight:bold;cursor:pointer}button:disabled{opacity:.63}label,a,output{font-size:14px;color:#b9d2d6}output{display:block;min-height:32px;color:#ffdda8}</style></head>
-<body><main><small>SIA　/　비공개</small><h1>SIA 3D 디자인 자료실</h1><form><label for="pw">H-AIDA 열람 비밀번호</label><input type="password" required autocomplete="current-password" id="pw"><button>작업소 열기</button><output aria-live="polite"></output></form><a href="/">← AI작업실</a></main>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;background:radial-gradient(ellipse at top left,#214946,transparent 66%),#0c1c25;color:#ecfff7;font:16px system-ui,sans-serif;word-break:keep-all}main{width:min(90vw,400px);padding:32px 26px;border:1px solid #ffffff27;border-radius:24px;background:#112831;box-shadow:0 18px 52px #0003}small{color:#9ae6c6;letter-spacing:2px;font-weight:700}h1{font-size:24px;margin:14px 0 26px}input,button{display:block;font:inherit;width:100%;padding:14px;border:0;border-radius:11px;margin:10px 0}input{background:#fff}button{background:#a7f0cd;color:#102822;font-weight:bold;cursor:pointer}button:disabled{opacity:.63}label,a,output{font-size:14px;color:#b9d2d6}output{display:block;min-height:32px;color:#ffdda8}</style><link rel="stylesheet" href="./library.css?v=36"></head>
+<body><main><small>SIA　/　비공개</small><h1>SIA 3D 디자인 자료실</h1><p>최신 모형을 만들고 화성의 명소와 시설을 한 곳에서 둘러보세요.</p><form><label for="pw">H-AIDA 열람 비밀번호</label><input type="password" required autocomplete="current-password" id="pw"><button>자료실 열기</button><output aria-live="polite"></output></form><a href="/">← AI작업실</a></main>
 <script type="module">
 const call=async (name,data)=>{
  const r=await fetch('https://sbnjodqxvwgqgdnzcziz.supabase.co/rest/v1/rpc/'+name,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',apikey:'sb_publishable_vDOafQ_YqlElOwBxLeHHvA_x1mgHGLw'},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
  if(!r.ok)throw Error();
  return r.json();
 };
-const form=document.querySelector('form'),pw=form.querySelector('input'),button=form.querySelector('button'),note=form.querySelector('output');
-form.onsubmit=async e=>{
- e.preventDefault();if(button.disabled)return;button.disabled=true;note.textContent='확인 중…';
- try{
-  const request=call('studio_haida_login',{password:pw.value});pw.value='';
-  const session=await request;
-  if(!session?.access_token){note.textContent='하이다 열람 비밀번호를 확인해 주세요.';pw.focus();return}
-  const page=await call('sia_workshop_page',{session_token:session.access_token,workshop:'design'});
-  if(!page?.html||!(page.lifetime>0))throw Error();
-  document.open();document.write(page.html);document.close();
-  const deadline=Date.now()+page.lifetime*1000;
-  const lock=()=>location.reload();
-  setTimeout(lock,page.lifetime*1000);
-  addEventListener('pageshow',e=>{if(e.persisted)lock()});
-  document.addEventListener('visibilitychange',()=>{if(Date.now()>=deadline)lock()});
-  const exit=document.createElement('button');exit.textContent='잠그기';exit.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;background:#103339;color:white;font:600 12px system-ui;padding:8px 12px;border-radius:18px;border:1px solid #ffffff55;width:auto;height:auto';exit.onclick=lock;document.body.append(exit);
- }catch{note.textContent='인증에 실패했습니다. 잠시 후 다시 시도해 주세요.'}
- finally{button.disabled=false}
-};
+import {start} from './library.js?v=36';
+start(call);
 </script></body></html>

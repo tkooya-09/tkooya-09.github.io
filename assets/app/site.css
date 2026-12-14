@@ -337,3 +337,5 @@ header .nav .nav-admin{color:#45359c;background:#eeebff;border:1px solid #cfc8ef
  .cover:has(.kids-icon){align-items:center}
  .kids-icon{width:100%}
 }
+
+@media(max-width:680px){#collection #workshops a[href="/design/"]{grid-column:1/-1}}

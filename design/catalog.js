@@ -1,11 +1,13 @@
 import * as T from '/hwaseong-sia-company/src/game/three.module.js';
 import {GLTFLoader} from '/hwaseong-sia-company/src/game/vendor/loaders/GLTFLoader.js';
-import {structure} from '/hwaseong-sia-company/src/road-levels.js';
+import {structure} from '/hwaseong-sia-company/src/road-levels.js?v=city32';
 import {createInteriorKit} from '/hwaseong-sia-company/src/interior-kit.js';
-import {crossingPeople} from '/hwaseong-sia-company/src/crossing-people.js';
+import {crossingPeople} from '/hwaseong-sia-company/src/crossing-people.js?v=walk26';
 import {stationFrontage} from '/hwaseong-sia-company/src/station-frontage.js';
 import {model,names} from '/games/blocks/models.js';
 import {places,makeSite,objectPart} from './places.js?v=arch2';
+import {driveModel} from '/hwaseong-sia-company/sculta/live.js';
+const detailed={car:22,bus:21,taxi:25};
 import {vehicle} from './fleet.js';
 export const list=places.map((s,i)=>({
  ...s,cat:i<12?'관광지':s.school||s.kind==='대학'?'학교':s.area?'지역 광장':s.kind?'공공시설':'관공서',
@@ -18,7 +20,7 @@ for(const [id,name,file] of [['koriyo','코리요','koriyo-sculpt/koriyo'],['spo
  const url='/hwaseong-sia-company/assets/'+file+'.glb';
  add('차량·인물',id,name,async()=>(await new GLTFLoader().loadAsync(url)).scene,'원본 GLB',url);
 }
-for(const [kind,name] of Object.entries({car:'승용차',bike:'오토바이와 운전자',bus:'화성 시내버스',taxi:'택시'}))add('차량·인물',kind,name,()=>vehicle(kind));
+for(const [kind,name] of Object.entries({car:'승용차',bike:'오토바이와 운전자',bus:'화성 시내버스',taxi:'택시'}))add('차량·인물',kind,name,()=>kind in detailed?driveModel(detailed[kind],{n:1}):vehicle(kind));
 add('차량·인물','people','횡단보도 보행자',()=>{const g=new T.Group();crossingPeople(g,[{x:0,z:0,dx:1,dz:0,width:3,node:0,edge:{},rule:{axis:0,offset:0}}])(18,[127.097,37.2]);return g});
 for(const [id,name] of Object.entries({desk:'사무용 책상',chair:'사무용 의자',monitor:'모니터',plant:'화분',window:'창문',shelf:'책장',glassPartition:'유리 칸막이',door:'자동문',rug:'카펫',sofa:'소파',cabinet:'복합기',locker:'사물함',fileCabinet:'서류 캐비닛',podium:'연단',rack:'서버 랙',ceilingLight:'천장 형광등'}))add('실내',id,name,()=>{
  const g=new T.Group(),kit=createInteriorKit({buildingId:'cityhall',obstacles:[[]]});
