@@ -10,3 +10,7 @@ iframe{width:100%;height:100%;border:none;grid-area:2/1}
 #notice{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#173c44;padding:12px 20px;border-radius:12px;max-width:96vw;width:max-content}
 #notice:empty{display:none}
 @media(max-width:740px){header strong{display:none}header{padding:4px;gap:3px}header button,header a{font-size:clamp(11px,3.3vw,14px);padding:0 1.6vw}}
+
+.remember{display:flex;align-items:center;gap:8px;color:#ecfff7;min-height:42px;cursor:pointer}
+.remember input{width:19px;height:19px;margin:0;accent-color:#a7f0cd}
+.expiry{display:block;font:12px/1.6 system-ui;letter-spacing:0;color:#b9d2d6;margin:0 0 15px}
