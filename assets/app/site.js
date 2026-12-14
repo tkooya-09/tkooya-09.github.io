@@ -101,8 +101,19 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/personal-work-platform/"
   },
   {
+    "id": "sia-sketch",
+    "type": "kids",
+    "title": "시아의 그림그리기",
+    "desc": "손가락으로 자유롭게 그려요. 별과 꽃 도장을 찍고 완성한 그림을 저장해 보세요.",
+    "mark": "DRAW",
+    "color": "violet",
+    "tag": "그림 그리기 · 스케치북",
+    "actionLabel": "그림 그리기",
+    "url": "https://tkooya-09.github.io/games/sketch/"
+  },
+  {
     "id": "sia-eco",
-    "type": "game",
+    "type": "kids",
     "title": "별빛섬 생태공원",
     "desc": "코리요를 타고 폭포와 수정 동굴을 탐험해요. 동물 가족의 하루를 관찰하고 사진도 찍어 보세요.",
     "mark": "ECO PARK",
@@ -112,7 +123,7 @@ const ITEMS = [
   },
   {
     "id": "sia-dino",
-    "type": "game",
+    "type": "kids",
     "title": "별빛섬 공룡도감",
     "desc": "티라노사우루스와 트리케라톱스 등 공룡 50종의 움직임을 관찰하고 3D 모형을 저장해요.",
     "mark": "DINO",
@@ -122,7 +133,7 @@ const ITEMS = [
   },
   {
     "id": "sia-fauna",
-    "type": "game",
+    "type": "kids",
     "title": "별빛섬 생물도감",
     "desc": "호랑나비와 장수풍뎅이부터 판다와 돌고래까지 곤충 25종과 동물 25종을 돌려 보고 3D 모델로 저장해요.",
     "mark": "FAUNA",
@@ -132,7 +143,7 @@ const ITEMS = [
   },
   {
     "id": "sia-garden",
-    "type": "game",
+    "type": "kids",
     "title": "별빛섬 식물원",
     "desc": "해바라기부터 벚나무까지 식물 50종을 돌려 보고 3D 모델로 저장해요.",
     "mark": "GARDEN",
@@ -142,7 +153,7 @@ const ITEMS = [
   },
   {
     "id": "sia-friends",
-    "type": "game",
+    "type": "kids",
     "title": "별빛섬의 친구들",
     "desc": "코리요·알콩이·달콩이·티렉스를 비롯한 친구 79명 중 한 명을 골라요. 숲·사막·바다·설산 500개 섬에서 동식물 모형 5,000개를 만나고 별을 모아 보세요!",
     "mark": "STAR ISLAND",
@@ -152,7 +163,7 @@ const ITEMS = [
   },
   {
     "id": "sia-park",
-    "type": "game",
+    "type": "kids",
     "title": "시아의 어린이 놀이동산",
     "desc": "공룡 한글놀이와 숫자놀이, 회전목마, 로봇 코딩까지 36가지 놀이를 즐겨요.",
     "repo": "hs_tacoo",
@@ -185,7 +196,7 @@ const ITEMS = [
   },
   {
     "id": "sia-blocks",
-    "type": "game",
+    "type": "kids",
     "title": "SIA 블록타운",
     "desc": "코리요와 자동차, 건물, 도로, 조명 등 모형 30종을 돌려 보고 나만의 3D 마을을 만들어요.",
     "repo": "tkooya-09.github.io",
@@ -251,9 +262,9 @@ const ITEMS = [
   },
   {
     "id": "color",
-    "type": "game",
+    "type": "kids",
     "title": "코리요와 화성 색칠나라",
-    "desc": "코리요와 함께 즐기는 색칠놀이. 일상에 작은 재미를 더합니다.",
+    "desc": "코리요와 색칠놀이를 하고 숨은그림찾기와 틀린그림찾기에도 도전해요.",
     "repo": "hs_tacoo",
     "mark": "PLAY",
     "color": "orange",
@@ -455,7 +466,7 @@ const ITEMS = [
     "lyrics": "[Intro: Male]\n오늘도 참 많이 버텼지\n말없이 삼킨 날들이 길었지\n[Verse 1: Female]\n괜찮은 척 웃으며 넘긴 저녁\n괜찮은 척 웃으며 넘긴 저녁\n식은 국 한 숟갈에 하루를 접고\n잘한 일보다 못한 일만 세다가\n거울 속 내 얼굴을 오래 바라봐\n[Verse 2: Male]\n어깨 위엔 아직 할 일이 남았고\n마음 한쪽엔 못다 한 꿈이 있어\n그래도 여기까지 걸어온 발자국\n누구보다 네가 잘 알고 있잖아\n[Pre-Chorus: Female]\n늦었다고 말하지 마\n네 시간은 네 속도로 가\n[Chorus: Duet]\n인생 별거 없더라, 오늘을 건너면 돼\n인생 별거 없더라, 오늘을 건너면 돼\n대단한 답을 몰라도 서로 곁에 있으면 돼\n잘 살아왔다고, 이제는 말해줘\n마흔다섯의 너에게도 봄은 다시 와\n인생 별거 없더라, 한숨 놓아도 돼\n넘어진 날보다 일어난 날이 더 많았잖아\n내일이 조금 낯설어도 괜찮아\n우리 아직 괜찮아, 여기까지 잘 왔어\n[Verse 3: Male]\n아이들 자란 키를 문틀에 적고\n부모님 목소린 안부로 남고\n내 이름보다 누군가의 역할로\n살아온 날들도 헛된 건 아니야\n[Verse 4: Female]\n놓친 것만 세면 마음이 아프니\n지킨 것들을 오늘 하나 떠올려\n따뜻한 밥 한 끼, 오래된 친구\n네가 건넨 친절도 누군가 기억해\n[Pre-Chorus: Male]\n늦었다고 말하지 마\n네 시간은 네 속도로 가\n[Chorus: Duet]\n인생 별거 없더라, 오늘을 건너면 돼\n대단한 답을 몰라도 서로 곁에 있으면 돼\n잘 살아왔다고, 이제는 말해줘\n마흔다섯의 너에게도 봄은 다시 와\n인생 별거 없더라, 한숨 놓아도 돼\n넘어진 날보다 일어난 날이 더 많았잖아\n내일이 조금 낯설어도 괜찮아\n우리 아직 괜찮아, 여기까지 잘 왔어\n[Bridge: Female]\n너는 늦은 게 아니야\n[Bridge: Male]\n나는 혼자가 아니야\n[Bridge: Duet]\n잠깐 쉬어 가도 돼\n서로의 손을 놓지 마\n[Final Chorus: Duet with Choir]\n인생 별거 없더라, 오늘을 건너면 돼\n대단한 답을 몰라도 서로 곁에 있으면 돼\n잘 살아왔다고, 크게 말해줘\n마흔다섯의 너에게도 봄은 다시 와\n인생 별거 없더라, 한숨 놓아도 돼\n넘어진 날보다 일어난 날이 더 많았잖아\n내일이 조금 낯설어도 괜찮아\n우리 아직 괜찮아, 여기까지 잘 왔어\n[Outro: Duet]\n여기까지 잘 왔어\n우리 아직 괜찮아"
   }
 ];
-const labels={all:'전체',platform:'플랫폼',webtoon:'웹툰',video:'영상',music:'음악',game:'게임',favorites:'즐겨찾기',press:'언론보도',guestbook:'방명록'};
+const labels={all:'전체',platform:'플랫폼',webtoon:'웹툰',video:'영상',music:'음악',kids:'어린이 게임',game:'게임',favorites:'즐겨찾기',press:'언론보도',guestbook:'방명록'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
@@ -514,10 +525,24 @@ async function trackWorkView(id){
 const hashCategory=()=>{const key=location.hash.slice(1);if(key==='entertainment')return 'game';if(key==='collection')return 'all';return Object.hasOwn(labels,key)?key:'platform';};
 let current=hashCategory();let timer;
 function notify(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',3500)}
-function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div><div class="mini" aria-hidden="true"><i></i><i></i><i></i></div><button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span><span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
+function kidsIcon(id){
+ const art={
+  'sia-sketch':'<path fill="#fff" d="M13 15h58v70H13z"/><path d="M22 60q9-24 19-8t17-5" stroke="#ec7666" fill="none"/><path fill="#ffca55" d="M47 65l5-19 29-32 12 11-30 33z"/><path fill="#ff8975" d="M74 22l7-8 12 11-8 8z"/>',
+  'sia-park':'<path d="M28 88L50 44l22 44M20 88h60" fill="none"/><circle cx="50" cy="43" r="33" fill="#fff"/><path d="M17 43h66M50 10v66M27 20l46 46M27 66l46-46"/><circle cx="50" cy="43" r="7" fill="#ffb73e"/>'+Array.from({length:8},(_,i)=>'<rect transform="rotate('+i*45+' 50 43)" x="43" y="4" width="14" height="13" rx="5" fill="'+['#61cbb6','#ff9b86','#ffce59','#9a95e8'][i%4]+'"/>').join(''),
+  color:'<path fill="#fff" d="M46 10C-9 10 0 88 48 88c20 0-3-22 19-22 36 0 27-56-21-56Z"/><circle cx="31" cy="34" r="9" fill="#f7786f"/><circle cx="57" cy="29" r="8" fill="#f9c344"/><circle cx="73" cy="48" r="8" fill="#5dc6a7"/><circle cx="26" cy="59" r="8" fill="#8394dc"/>',
+  'sia-blocks':'<path fill="#ffcb52" d="M10 44h40v38H10z"/><path fill="#5dc6a7" d="M50 44h40v38H50z"/><path fill="#f78873" d="M15 44l35-34 35 34z"/><path fill="#fff" d="M25 58h11v11H25zM64 82V61h13v21"/>',
+  'sia-garden':'<path d="M50 85V37" fill="none"/><path fill="#70cb8e" d="M50 82Q18 81 16 57q32 0 34 25Q50 55 84 55Q79 82 50 82Z"/><path fill="#ff9481" d="M50 53Q18 49 22 12l16 11L50 9l12 14 16-11Q82 49 50 53Z"/>',
+  'sia-friends':'<path fill="#ffd064" d="M50 7l13 27 30 5-22 21 5 30-26-14-26 14 5-30L7 39l30-5z"/><path d="M39 45v4m22-4v4m-18 9q7 8 14 0" fill="none"/>',
+  'sia-dino':'<path fill="#8ed99c" d="M8 68q28 5 36-32 4-27 31-17 22 9 14 28H71L66 80H51l-3-9-9 9H24z"/><circle cx="68" cy="31" r="2"/><path fill="#ffbd53" d="M23 65l-6-14 16 2-6-16 17 3-5-16 12 4"/>',
+  'sia-fauna':'<path fill="#ffc467" d="M50 48C7-25-6 62 24 56 2 87 43 92 50 59 57 92 98 87 76 56 106 62 93-25 50 48Z"/><path d="M50 69V40L41 25m9 15 9-15"/><circle cx="27" cy="38" r="8" fill="#fb8268"/><circle cx="73" cy="38" r="8" fill="#fb8268"/>',
+  'sia-eco':'<circle cx="71" cy="28" r="16" fill="#ffca58"/><path fill="#63c8a0" d="M6 76l32-55 21 32 11-13 25 36z"/><path fill="#fff" d="M25 44l13-23 15 23-15-6z"/><path d="M16 86h65" stroke="#569ac9"/>'
+ }
+ return '<svg class="kids-icon" viewBox="0 0 100 100" fill="#384260" stroke="#384260" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(art[id]||art['sia-friends'])+'</svg>'
+}
+function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='kids'?'KIDS PLAY':it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div>${it.type==='kids'?kidsIcon(it.id):'<div class="mini" aria-hidden="true"><i></i><i></i><i></i></div>'}<button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span><span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='kids'?'놀이 시작':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo&&it.type!=="kids"?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
 function render(){
 const defaultSort=$('sort').querySelector('option[value="default"]');
-if(defaultSort) defaultSort.textContent=current==='platform'?'최신 등록순':'기본 정렬 (조회수순)';
+if(defaultSort) defaultSort.textContent=['kids','game'].includes(current)?'추천순':current==='platform'?'최신 등록순':'기본 정렬 (조회수순)';
 const isGuestbook=current==='guestbook';
 const isPress=current==='press';
 $('press').hidden=!isPress;
@@ -525,7 +550,7 @@ $('guestbook').hidden=!isGuestbook;
 $('catalog-content').hidden=isGuestbook||isPress;
 $('catalog-inputs').hidden=isGuestbook||isPress;
 $('guest-intro').hidden=!isGuestbook;
-$('collection-title').textContent=isGuestbook?'방명록':isPress?'언론보도':'작품 모아보기';
+$('collection-title').textContent=isGuestbook?'방명록':isPress?'언론보도':['kids','game'].includes(current)?labels[current]:'작품 모아보기';
 document.querySelectorAll('.nav a[href="#collection"],.nav a[href="#guestbook"],.mobile-dock a[href="#collection"],.mobile-dock a[href="#guestbook"]').forEach(link=>{
 if(!isPress&&(link.hash==='#guestbook')===isGuestbook)link.setAttribute('aria-current','page');
 else link.removeAttribute('aria-current');
@@ -533,9 +558,15 @@ else link.removeAttribute('aria-current');
 const q=$('search').value.trim().toLowerCase();let list=ITEMS.filter(it=>(current==='all'||current==='favorites'&&favorites.has(it.id)||it.type===current)&&[it.title,it.desc,it.repo,it.tag,...(it.episodes||[])].join(' ').toLowerCase().includes(q));const sortMode=$('sort').value;
 const platformDefault=current==='platform' && (sortMode==='default' || sortMode==='');
 if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
-if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));if(current==='game' && (sortMode==='default'||!sortMode)) list.sort((a,b)=>4*(Number(b.id==='sia-blocks')-Number(a.id==='sia-blocks'))+3*(Number(b.id==='sia-friends')-Number(a.id==='sia-friends'))+Number(b.id==='sia-park')*2-Number(a.id==='sia-park')*2+Number(b.id==='hwaseong-sia-company')-Number(a.id==='hwaseong-sia-company'));if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
+if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));
+if((current==='kids'||current==='game')&&(sortMode==='default'||!sortMode)){
+ const order=['sia-sketch','sia-park','color','sia-blocks','sia-friends','sia-eco','sia-dino','sia-fauna','sia-garden','hwaseong-sia-company','explore','hwaseong-tourism'];
+ const rank=id=>order.includes(id)?order.indexOf(id):order.length;
+ list.sort((a,b)=>rank(a.id)-rank(b.id));
+}
+if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
 document.querySelectorAll('[data-type]').forEach(b=>{let t=b.dataset.type,n=counts[t];b.innerHTML=labels[t]+(t==='guestbook'?'':`<span class="num">${n}</span>`);b.classList.toggle('on',t===current);b.setAttribute('aria-pressed',String(t===current))})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(t){current=t.dataset.type;history.replaceState(null,'',current==='all'?'#collection':'#'+current);render()}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}if(e.target.id==='reset'){current='all';$('search').value='';render();$('search').focus()}});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(t){if(current!==t.dataset.type)$('search').value='';current=t.dataset.type;history.replaceState(null,'',current==='all'?'#collection':'#'+current);render()}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}if(e.target.id==='reset'){current='all';$('search').value='';render();$('search').focus()}});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
 document.addEventListener('click',event=>{
 const link=event.target.closest('a[href="#guestbook"],a[href="#collection"],a[href="#video"],a[href="#press"]');
 if(!link)return;

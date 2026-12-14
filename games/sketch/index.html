@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; base-uri 'none'; object-src 'none'">
+<title>시아의 그림그리기</title>
+<link rel="stylesheet" href="sketch.css">
+<script defer src="sketch.js"></script>
+</head>
+<body>
+<main>
+<header><a href="/#kids">‹ 어린이 게임</a><h1>시아의 그림그리기</h1><button id="save">그림 저장</button></header>
+<div class="prompt"><span id="idea" aria-live="polite">무지개를 타고 가는 고양이를 그려 볼까?</span><button id="next">다른 주제 ↻</button></div>
+<div class="paper"><canvas aria-label="손가락이나 마우스로 그리는 흰 도화지" width="1440" height="1080"></canvas></div>
+<div id="palette" role="group" aria-label="색연필"></div>
+<div class="tools">
+<div role="group" aria-label="도구"><button data-mode="pen" aria-pressed="true">✎ 연필</button><button data-mode="erase">지우개</button><button data-mode="star">★ 별</button><button data-mode="flower">✿ 꽃</button></div>
+<label>굵기 <input type="range" min="4" max="76" value="16"></label>
+<div><button id="undo">↶ 취소</button><button id="redo">↷ 다시</button><button id="clear">새 종이</button></div>
+</div>
+<p id="msg" role="status">그림은 이 기기에서만 그려요. 나가기 전에 저장해 주세요.</p>
+</main>
+</body></html>
