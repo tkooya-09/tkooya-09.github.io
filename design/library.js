@@ -34,7 +34,7 @@ export function start(call){
   const stored=persistent&&saved()===token
   document.body.className='open'
   document.body.innerHTML=`<header><strong>SIA 3D 디자인 자료실</strong>
-   <button data-mode="sculta">모형 제작</button><button data-mode="design">화성 명소·시설</button><button data-mode="sky">하늘</button>
+   <button data-mode="sculta">모형 제작</button><button data-mode="design">화성 명소·시설</button><button data-mode="sky">하늘</button><button data-mode="lanes">차선·주정차</button>
    <a href="${drive}?models=on&v=side37" target="_blank" rel="noopener noreferrer">드라이브 ↗</a>
    <button id="lock">잠그기</button></header><output id="notice" aria-live="polite"></output>`
   const tabs=[...document.querySelectorAll('[data-mode]')],notice=document.querySelector('#notice')
@@ -99,6 +99,10 @@ export function start(call){
     const values=new URLSearchParams(frames.get('sky')?.contentDocument?.documentElement.dataset.sky)
     for(const key of ['time','season','weather'])if(values.has(key))url.searchParams.set(key,values.get(key))
    }
+   if(active==='lanes'){
+    url.searchParams.set('marking',frames.get(active).contentDocument.documentElement.dataset.marking||'double')
+    url.searchParams.set('v','lines1')
+   }
    link.href=url.href
   }
   link.onfocus=link.onpointerdown=link.onclick=updateLink
@@ -107,7 +111,16 @@ export function start(call){
    tabs.forEach(b=>b.disabled=true)
    notice.textContent='자료를 불러오는 중…'
    try{
-    if(mode==='sky'&&!frames.has(mode)){
+    if(mode==='lanes'&&!frames.has(mode)){
+     const {mount}=await import('/hwaseong-sia-company/src/lane-guide.js?v=lines1')
+     if(!token||Date.now()>=deadline)return close()
+     const frame=document.createElement('iframe')
+     frame.title='차선과 주정차 표시'
+     document.body.append(frame)
+     try{mount(frame.contentDocument,drive+'?models=on&v=lines1',source.searchParams.get('marking'))}
+     catch(e){frame.remove();throw e}
+     frames.set(mode,frame)
+    }else if(mode==='sky'&&!frames.has(mode)){
      const frame=document.createElement('iframe')
      frame.title='화성의 하늘'
      frame.src='/hwaseong-sia-company/sky.html?time=1'
@@ -144,7 +157,7 @@ export function start(call){
     current.dispatchEvent(new current.Event('resize'))
     for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
     const url=new URL(location.href)
-    url.searchParams.set('section',mode==='design'?'places':mode==='sky'?'sky':'models')
+    url.searchParams.set('section',mode==='design'?'places':mode==='sky'?'sky':mode==='lanes'?'lanes':'models')
     history.replaceState(null,'',url)
     notice.textContent=persistent&&!stored?'브라우저 저장이 제한되어 이번에만 열립니다.':''
     updateLink()
@@ -153,7 +166,7 @@ export function start(call){
   }
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.mode))
   show(initial).then(()=>{
-   if(active&&source.searchParams.get('section')==='sky')show('sky')
+   if(active&&['sky','lanes'].includes(source.searchParams.get('section')))show(source.searchParams.get('section'))
   })
  }
 }
