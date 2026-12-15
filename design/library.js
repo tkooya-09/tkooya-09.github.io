@@ -34,7 +34,7 @@ export function start(call){
   const stored=persistent&&saved()===token
   document.body.className='open'
   document.body.innerHTML=`<header><strong>SIA 3D 디자인 자료실</strong>
-   <button data-mode="sculta">모형 제작</button><button data-mode="design">화성 명소·시설</button><button data-mode="sky">하늘</button><button data-mode="lanes">차선·주정차</button>
+   <button data-mode="sculta">모형 제작</button><button data-mode="design">화성 명소·시설</button><button data-mode="sky">하늘</button><button data-mode="lanes">도로·차선</button>
    <a href="${drive}?models=on&v=side37" target="_blank" rel="noopener noreferrer">드라이브 ↗</a>
    <button id="lock">잠그기</button></header><output id="notice" aria-live="polite"></output>`
   const tabs=[...document.querySelectorAll('[data-mode]')],notice=document.querySelector('#notice')
@@ -100,9 +100,10 @@ export function start(call){
     for(const key of ['time','season','weather'])if(values.has(key))url.searchParams.set(key,values.get(key))
    }
    if(active==='lanes'){
+    url.searchParams.set('paving',frames.get(active).contentDocument.documentElement.dataset.paving||'base')
     url.searchParams.set('marking',frames.get(active).contentDocument.documentElement.dataset.marking||'double')
     url.searchParams.set('civic',frames.get(active).contentDocument.documentElement.dataset.civic||'lines')
-    url.searchParams.set('v','civic1')
+    url.searchParams.set('v','road2')
    }
    link.href=url.href
   }
@@ -113,12 +114,12 @@ export function start(call){
    notice.textContent='자료를 불러오는 중…'
    try{
     if(mode==='lanes'&&!frames.has(mode)){
-     const {mount}=await import('/hwaseong-sia-company/src/lane-guide.js?v=civic1')
+     const {mount}=await import('/hwaseong-sia-company/src/lane-guide.js?v=road2')
      if(!token||Date.now()>=deadline)return close()
      const frame=document.createElement('iframe')
      frame.title='차선과 주정차 표시'
      document.body.append(frame)
-     try{mount(frame.contentDocument,drive+'?models=on&v=civic1&civic='+encodeURIComponent(source.searchParams.get('civic')||'lines'),source.searchParams.get('marking'))}
+     try{mount(frame.contentDocument,drive+'?models=on&v=road2&paving='+encodeURIComponent(source.searchParams.get('paving')||'base')+'&civic='+encodeURIComponent(source.searchParams.get('civic')||'lines'),source.searchParams.get('marking'))}
      catch(e){frame.remove();throw e}
      frames.set(mode,frame)
     }else if(mode==='sky'&&!frames.has(mode)){
