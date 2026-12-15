@@ -101,7 +101,8 @@ export function start(call){
    }
    if(active==='lanes'){
     url.searchParams.set('marking',frames.get(active).contentDocument.documentElement.dataset.marking||'double')
-    url.searchParams.set('v','lines1')
+    url.searchParams.set('civic',frames.get(active).contentDocument.documentElement.dataset.civic||'lines')
+    url.searchParams.set('v','civic1')
    }
    link.href=url.href
   }
@@ -112,12 +113,12 @@ export function start(call){
    notice.textContent='자료를 불러오는 중…'
    try{
     if(mode==='lanes'&&!frames.has(mode)){
-     const {mount}=await import('/hwaseong-sia-company/src/lane-guide.js?v=lines1')
+     const {mount}=await import('/hwaseong-sia-company/src/lane-guide.js?v=civic1')
      if(!token||Date.now()>=deadline)return close()
      const frame=document.createElement('iframe')
      frame.title='차선과 주정차 표시'
      document.body.append(frame)
-     try{mount(frame.contentDocument,drive+'?models=on&v=lines1',source.searchParams.get('marking'))}
+     try{mount(frame.contentDocument,drive+'?models=on&v=civic1&civic='+encodeURIComponent(source.searchParams.get('civic')||'lines'),source.searchParams.get('marking'))}
      catch(e){frame.remove();throw e}
      frames.set(mode,frame)
     }else if(mode==='sky'&&!frames.has(mode)){
