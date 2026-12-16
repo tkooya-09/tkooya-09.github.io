@@ -208,13 +208,13 @@ const ITEMS = [
   {
     "id": "hwaseong-sia-company",
     "type": "game",
-    "title": "SIA 드라이브",
+    "title": "단무지 MCP",
     "desc": "화성시 4개 구의 40개 코스에서 경주하거나 자동차 모형 2,000개가 번갈아 등장하는 도로를 달려 보세요.",
     "repo": "hwaseong-sia-company",
-    "mark": "SIA DRIVE",
+    "mark": "DANMUJI MCP",
     "color": "teal",
     "tag": "자동차 경주 · 여행과 탐험",
-    "url": "https://tkooya-09.github.io/hwaseong-sia-company/?v=library36"
+    "url": "https://tkooya-09.github.io/hwaseong-sia-company/?v=library36-mcp"
   },
   {
     "id": "tobacco",
