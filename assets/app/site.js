@@ -206,15 +206,26 @@ const ITEMS = [
     "url": "https://tkooya-09.github.io/games/blocks/"
   },
   {
+    "id": "sia-racing",
+    "type": "game",
+    "title": "자동차 경주 · SIA RACING",
+    "desc": "화성시 4개 구청에서 출발하는 40개 코스에 도전하세요. 차를 튜닝하고 경쟁차 10대를 앞질러 챔피언이 되어 보세요.",
+    "repo": "hwaseong-sia-company",
+    "mark": "SIA RACING",
+    "color": "orange",
+    "tag": "3D 레이싱 · 40개 코스",
+    "url": "https://tkooya-09.github.io/hwaseong-sia-company/race.html"
+  },
+  {
     "id": "hwaseong-sia-company",
     "type": "game",
     "title": "단무지 MCP",
-    "desc": "화성시 4개 구의 40개 코스에서 경주하거나 자동차 모형 2,000개가 번갈아 등장하는 도로를 달려 보세요.",
+    "desc": "화성시를 걷거나 차로 탐험하고, 가상 행정복지센터에서 민원 절차를 확인하세요.",
     "repo": "hwaseong-sia-company",
     "mark": "DANMUJI MCP",
     "color": "teal",
-    "tag": "자동차 경주 · 여행과 탐험",
-    "url": "https://tkooya-09.github.io/hwaseong-sia-company/?v=library36-mcp"
+    "tag": "도시 탐험 · 민원 안내",
+    "url": "https://tkooya-09.github.io/hwaseong-sia-company/?v=civic-race1"
   },
   {
     "id": "tobacco",
@@ -560,7 +571,7 @@ const platformDefault=current==='platform' && (sortMode==='default' || sortMode=
 if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
 if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));
 if((current==='kids'||current==='game')&&(sortMode==='default'||!sortMode)){
- const order=['sia-sketch','sia-park','color','sia-blocks','sia-friends','sia-eco','sia-dino','sia-fauna','sia-garden','hwaseong-sia-company','explore','hwaseong-tourism'];
+ const order=['sia-sketch','sia-park','color','sia-blocks','sia-friends','sia-eco','sia-dino','sia-fauna','sia-garden','sia-racing','hwaseong-sia-company','explore','hwaseong-tourism'];
  const rank=id=>order.includes(id)?order.indexOf(id):order.length;
  list.sort((a,b)=>rank(a.id)-rank(b.id));
 }
