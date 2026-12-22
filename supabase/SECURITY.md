@@ -54,3 +54,16 @@ This section supersedes the account-registration flow above. The owner selected 
 The earlier author-password update/delete RPCs, account-claim RPC and old admin RPCs no longer have PUBLIC, anon or authenticated execute grants. Public browsing, music playback and new guestbook submissions remain available. The legacy Auth-account setup is closed without creating any Auth account or sending any account email. No public user-provisioning endpoint was deployed. The earlier bootstrap password file is superseded by the owner's selected password.
 
 Transactional tests exercised valid/invalid credentials, token forgery, hidden-note exclusion, edits/restoration, logout, idle/absolute expiration, guessing budgets and old-path revocation. Fixtures were rolled back. The source tree contains no selected password or password hash.
+
+## Security review — 2026-12-14
+
+Live changes (applied directly to project `sbnjodqxvwgqgdnzcziz`):
+
+- **Edge Function `judging-state` retired (v5 → v6, HTTP 410 only).** v5 accepted `name:<name>` as a credential, so anyone knowing the operator's name obtained the admin role for the finalized 2026 judging event (view all scores, edit, reset). `dept:N:admin` tokens required no secret at all. The judging repository already switched to a fictional-data sample on 2026-11-13, so the function had no legitimate caller. Judging data rows were kept. Original source: `tkooya-09/ai-hwaseong-judging` at `b95cb98^`.
+- **`public.challenge_posts`:** revoked INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER from `anon`/`authenticated`. Writes go through SECURITY DEFINER RPCs; public SELECT remains under RLS. See `changes/security_review_20261214.sql`.
+
+Repository changes: `tests/security/repo-hygiene.test.mjs` (secret/hash/phone-number scan, `target=_blank` noopener, CSP presence on top-level pages) and Dependabot for pinned GitHub Actions.
+
+Checked and found clean: full Git history (147 commits) for keys, tokens, private keys and password hashes; RLS on all browser-reachable tables; private bucket has no public policy; admin and H-AIDA viewer hashes use bcrypt cost 12; token handling stays in memory.
+
+Open items requiring an owner decision (not changed): H-AIDA meeting documents (11 files) and work reports are stored in this personal project and readable with the shared viewer password; minimum password length is 7 and login limits are global (lockout risk); `design/index.html` reuses the H-AIDA viewer password and its `design/*.js` assets are publicly served regardless of the gate; commit metadata exposes a personal email; `main` has no branch protection; a colleague is named in the press section.
