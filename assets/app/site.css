@@ -344,3 +344,64 @@ header .nav .nav-admin{color:#45359c;background:#eeebff;border:1px solid #cfc8ef
 #expand-search{font:inherit;font-weight:700;border:1px solid #ccc5f6;border-radius:12px;background:#f4f2ff;color:#4836b8;padding:8px 14px;cursor:pointer}
 #expand-search:hover{background:#e8e3ff}
 #expand-search,.empty button,#retry-visit{min-height:44px}
+
+/* Studio identity and responsive catalogue */
+:root{--ink:#19243c;--muted:#55647b;--line:#dfe5ed;--purple:#4846c8;--bg:#f4f6fa}
+body{background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.brand .logo{background:#192942;color:#91f2dc;box-shadow:none;border-radius:11px}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:24px;
+ background:radial-gradient(ellipse at 102% 0,#355080 0,transparent 58%),linear-gradient(110deg,#101e36,#192c50);
+ color:#fff;margin:24px 0 16px;padding:36px clamp(24px,4vw,56px);gap:20px;
+}
+.hero h1{color:#fff;font-weight:800;line-height:1.24;margin:12px 0 14px}
+.hero h1 em{color:#87eed2;font-style:normal;background:none;-webkit-text-fill-color:currentColor}
+.hero .eyebrow{color:#a0eee2;letter-spacing:2.4px;font-size:12px;font-weight:700}
+.hero .intro{font-size:15px;color:#d3deef;line-height:1.65}
+.hero .owner{display:none}
+.hero .hero-actions{margin-top:22px;gap:9px}
+.hero .action{border-radius:12px;min-height:44px;background:#8defd6;color:#132c37;border:1px solid transparent;box-shadow:none;padding:11px 16px}
+.hero .action-secondary{background:#ffffff0d;color:white;border-color:#ffffff50}
+.hero .action:hover{background:white;color:#182841}
+.hero .hero-art{background:transparent;overflow:visible;border:0;pointer-events:none;z-index:-1}
+.hero-art .orbit{width:310px;height:310px;inset:auto;border:1px solid #99e1ff4d;border-radius:50%}
+.hero-art .orbit.second{width:430px;height:430px;inset:auto;border:1px dashed #9cceff47}
+.hero-art .art-star{left:10%;top:0;color:#86f0d3}
+.hero-art .art-window{padding:19px 19px 29px;box-shadow:0 22px 40px #06102660,12px 12px 0 #9caffc,24px 24px 0 #526bad;border:0;color:#192841;transform:rotate(-8deg);border-radius:18px}
+.hero-art .art-title{font-size:23px;letter-spacing:-1px}
+.art-blocks i:first-child{background:linear-gradient(135deg,#ae9bff 50%,#7156de 50%)}
+.art-blocks i:nth-child(2){background:radial-gradient(circle,#fff8 0 18%,#3dbda7 19% 47%,#99eed8 48%)}
+.art-blocks i:nth-child(3){background:repeating-linear-gradient(45deg,#ffce83 0 8px,#ffe7b7 8px 16px)}
+.hero-art .art-badge{right:5%;bottom:10%;background:#94f1da;color:#132e42;transform:rotate(5deg);box-shadow:0 8px 24px #05182d33}
+.catalog-panel,.card{box-shadow:0 4px 14px #1b345006;border-color:var(--line)}
+#collection .tabs .tab.on{background:#22365a;color:white;border-color:#22365a}
+#collection .tab.on .num{color:#bbf4e8}
+#collection .search:focus,#sort:focus{outline:3px solid #4846c833;border-color:#4846c8}
+:focus-visible{outline:3px solid #6674eb;outline-offset:3px}
+.hero :focus-visible{outline-color:#93f6e2}
+@media(max-width:950px){
+ .hero{grid-template-columns:1fr}
+ .hero .hero-art{display:none}
+ .hero:before,.hero:after{content:'';position:absolute;z-index:-1;border:1px solid #a2f6ef45;border-radius:50%;width:220px;height:220px;right:-85px;top:-96px;box-shadow:0 0 0 20px #83edd412,0 0 0 45px #83edd409}
+ .hero:after{width:34px;height:34px;right:9%;top:26%;background:linear-gradient(130deg,#b5ffe9,#39aaaf);border:0;box-shadow:0 10px 30px #39aaaf50}
+}
+@media(max-width:680px){
+ .hero{border-radius:18px;margin:12px 0;padding:18px 20px}
+ .hero h1{margin:0;font-size:clamp(21px,6.3vw,27px);line-height:1.35;letter-spacing:-.8px}
+ .hero:before{width:146px;height:146px;top:-76px;right:-55px}
+ .hero:after{width:23px;height:23px;right:9%;top:31%}
+ .card .fav{min-width:44px;min-height:44px}
+ .mobile-dock a[aria-current=page]{color:#3232ac}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.action{transition:none}}
+@media(max-width:680px){
+ #collection #workshops{grid-template-columns:1.2fr 1fr 1fr;gap:5px;margin-top:10px;padding:6px}
+ #collection #workshops strong{font-size:12px;padding:1px 4px}
+ #collection #workshops a[href="/design/"]{grid-column:auto}
+ #workshops .full-name{display:none}
+ .catalog-head .inputs{grid-template-columns:minmax(0,1fr) 119px}
+ #sort{font-size:14px;padding-inline:8px}
+ #collection .tabs{gap:5px;padding-top:8px}
+ #collection .tabs .tab{min-height:44px;padding:5px 2px}
+}
