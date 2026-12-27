@@ -339,3 +339,8 @@ header .nav .nav-admin{color:#45359c;background:#eeebff;border:1px solid #cfc8ef
 }
 
 @media(max-width:680px){#collection #workshops a[href="/design/"]{grid-column:1/-1}}
+
+#results:not(:empty){display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+#expand-search{font:inherit;font-weight:700;border:1px solid #ccc5f6;border-radius:12px;background:#f4f2ff;color:#4836b8;padding:8px 14px;cursor:pointer}
+#expand-search:hover{background:#e8e3ff}
+#expand-search,.empty button,#retry-visit{min-height:44px}

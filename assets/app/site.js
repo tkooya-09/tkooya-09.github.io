@@ -220,6 +220,8 @@ const ITEMS = [
     "id": "hwaseong-sia-company",
     "type": "game",
     "title": "단무지 MCP",
+    "actionLabel": "단무지 MCP 열기",
+    "aliases": "시아 드라이브 화성 드라이브 현장 확인",
     "desc": "화성시를 걷거나 차로 탐험하고, 가상 행정복지센터에서 민원 절차를 확인하세요.",
     "repo": "hwaseong-sia-company",
     "mark": "DANMUJI MCP",
@@ -551,6 +553,10 @@ function kidsIcon(id){
  return '<svg class="kids-icon" viewBox="0 0 100 100" fill="#384260" stroke="#384260" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(art[id]||art['sia-friends'])+'</svg>'
 }
 function card(it){const url=safeURL(it.url),repo=it.repo?'https://github.com/tkooya-09/'+encodeURIComponent(it.repo):'';return `<article class="card" data-work-card="${esc(it.id)}"><div class="cover ${esc(it.color||'blue')}">${it.poster?`<img class="video-poster" src="${esc(it.poster)}" alt="" loading="lazy" width="1280" height="720">`:""}<div class="cover-word" aria-hidden="true"><small>${it.type==='kids'?'KIDS PLAY':it.type==='game'?'PLAY & EXPLORE':it.type==='platform'?'CREATIVE TOOLS':it.type==='webtoon'?'VISUAL STORIES':it.type==='music'?'ORIGINAL MUSIC':'MOTION & STORY'}</small>${esc(it.mark||'PROJECT')}</div>${it.type==='kids'?kidsIcon(it.id):'<div class="mini" aria-hidden="true"><i></i><i></i><i></i></div>'}<button class="fav" data-fav="${esc(it.id)}" aria-label="${esc(it.title)} 즐겨찾기" aria-pressed="${favorites.has(it.id)}">${favorites.has(it.id)?'★':'☆'}</button></div><div class="card-body"><div class="tags"><span class="pill">${labels[it.type]}</span><span class="tag">${esc(it.tag||'프로젝트')}</span><span class="view-count" data-view-count="${esc(it.id)}" title="작업실에서 열기·재생한 횟수, 같은 브라우저는 작품별 하루 1회">조회 ${viewsReady?displayCount(viewCounts[it.id]||0):'—'}</span></div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p>${it.episodes?`<details><summary>등록된 회차 ${it.episodes.length}편</summary><ol>${it.episodes.map(e=>`<li>${esc(e)}</li>`).join('')}</ol><p>회차별 공개 주소 연결 준비 중</p></details>`:''}<div class="actions">${it.audio?`<button type="button" class="action music-action" data-song="${esc(it.id)}" aria-label="${esc(it.title)} 재생 및 가사 보기"><span aria-hidden="true">▶</span> 음악 재생 · 가사</button>`:''}${it.audio?(it.videoPage?`<a class="action action-secondary" data-work="${esc(it.id)}-video" href="${esc(safeURL(it.videoPage))}">▶ 뮤직비디오 보기</a>`:''):url?`<a class="action" data-work="${esc(it.id)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} 새 창에서 열기">${it.actionLabel?esc(it.actionLabel):it.type==='video'?'▶ 영상 보기':it.type==='webtoon'?'웹툰 읽기':it.type==='kids'?'놀이 시작':it.type==='game'?'즐기기':'플랫폼 실행'}</a>`:`<span class="pending">${it.availability?esc(it.availability):repo?'배포 주소 미등록':'공개 링크 준비 중'}</span>`}${it.viewerPage?`<a class="action action-secondary" href="${esc(safeURL(it.viewerPage))}">작업실에서 보기</a>`:''}${it.youtube?`<a class="action action-secondary" data-work="${esc(it.audio?it.id+'-video':it.id)}" href="${esc(safeURL(it.youtube))}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>`:''}${repo&&it.type!=="kids"?`<a class="source" href="${esc(repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)} GitHub 저장소">GitHub</a>`:''}</div></div></article>`}
+const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const searchIndex=new Map(ITEMS.map(it=>[it,normalize([
+ it.title,it.desc,it.repo,it.tag,it.aliases,labels[it.type],...(it.episodes||[])
+].join(' '))]));
 function render(){
 const defaultSort=$('sort').querySelector('option[value="default"]');
 if(defaultSort) defaultSort.textContent=['kids','game'].includes(current)?'추천순':current==='platform'?'최신 등록순':'기본 정렬 (조회수순)';
@@ -566,7 +572,11 @@ document.querySelectorAll('.nav a[href="#collection"],.nav a[href="#guestbook"],
 if(!isPress&&(link.hash==='#guestbook')===isGuestbook)link.setAttribute('aria-current','page');
 else link.removeAttribute('aria-current');
 });
-const q=$('search').value.trim().toLowerCase();let list=ITEMS.filter(it=>(current==='all'||current==='favorites'&&favorites.has(it.id)||it.type===current)&&[it.title,it.desc,it.repo,it.tag,...(it.episodes||[])].join(' ').toLowerCase().includes(q));const sortMode=$('sort').value;
+const q=normalize($('search').value);
+const matches=ITEMS.filter(item=>searchIndex.get(item).includes(q));
+let list=matches.filter(it=>current==='all'||(current==='favorites'?favorites.has(it.id):it.type===current));
+$('search').placeholder=labels[current]+' 작품 검색';
+const sortMode=$('sort').value;
 const platformDefault=current==='platform' && (sortMode==='default' || sortMode==='');
 if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
 if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));
@@ -575,22 +585,62 @@ if((current==='kids'||current==='game')&&(sortMode==='default'||!sortMode)){
  const rank=id=>order.includes(id)?order.indexOf(id):order.length;
  list.sort((a,b)=>rank(a.id)-rank(b.id));
 }
-if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!b.url)-Number(!!a.url));$('grid').innerHTML=list.length?list.map(card).join(''):`<div class="empty"><strong>${current==='favorites'?'아직 저장한 작품이 없습니다':'검색 결과가 없습니다'}</strong><p>${current==='favorites'?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':'다른 검색어나 분류로 다시 찾아보세요.'}</p><button id="reset">전체 작품 보기</button></div>`;$('results').textContent=q ? `검색 결과 ${list.length}개` : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
+if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ko'));if($('sort').value==='linked')list.sort((a,b)=>Number(!!(b.url||b.audio))-Number(!!(a.url||a.audio)));
+const emptyFavorites=current==='favorites'&&!q;
+$('grid').innerHTML=list.length?list.map(card).join(''):`
+ <div class="empty"><strong>${emptyFavorites?'아직 저장한 작품이 없습니다':q?'이 분류에 검색 결과가 없습니다':'등록된 작품이 없습니다'}</strong>
+ <p>${emptyFavorites?'작품 카드의 별을 눌러 자주 찾는 작품을 모아보세요.':matches.length&&q?'다른 분류에서 일치하는 작품을 찾았습니다.':'다른 검색어나 분류로 다시 찾아보세요.'}</p>
+ <button id="reset">전체 작품 보기</button></div>`;
+$('results').textContent=q ? labels[current]+' 검색 결과 '+list.length+'개' : current==='favorites' ? '이 브라우저에 저장한 작품입니다.' : '';
+if(q&&matches.length>list.length){
+ const expand=document.createElement('button');
+ expand.id='expand-search';
+ expand.textContent='전체에서 '+matches.length+'개 보기';
+ $('results').append(expand);
+}
+const counts=Object.fromEntries(Object.keys(labels).map(type=>[type,type==='all'?ITEMS.length:type==='press'?new Set([...$('press').querySelectorAll('a[data-press-source]')].map(link=>link.href)).size:type==='favorites'?ITEMS.filter(item=>favorites.has(item.id)).length:ITEMS.filter(item=>item.type===type).length]));
 document.querySelectorAll('[data-type]').forEach(b=>{let t=b.dataset.type,n=counts[t];b.innerHTML=labels[t]+(t==='guestbook'?'':`<span class="num">${n}</span>`);b.classList.toggle('on',t===current);b.setAttribute('aria-pressed',String(t===current))})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(t){if(current!==t.dataset.type)$('search').value='';current=t.dataset.type;history.replaceState(null,'',current==='all'?'#collection':'#'+current);render()}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}if(e.target.id==='reset'){current='all';$('search').value='';render();$('search').focus()}});$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
-document.addEventListener('click',event=>{
-const link=event.target.closest('a[href="#guestbook"],a[href="#collection"],a[href="#video"],a[href="#press"]');
-if(!link)return;
-event.preventDefault();
-current=link.hash==='#collection'?'all':link.hash.slice(1);
-history.pushState(null,'',link.hash);
-render();
-$('collection').scrollIntoView({block:'start'});
-document.querySelector('[data-type="'+current+'"]').focus({preventScroll:true});
+function navigate(type,{keep=false,scroll=false}={}){
+ const hash=type==='all'?'#collection':'#'+type;
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ current=type;
+ if(!keep)$('search').value='';
+ render();
+ if(scroll){
+  $('collection').scrollIntoView({block:'start'});
+  document.querySelector('[data-type="'+current+'"]').focus({preventScroll:true});
+ }
+}
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-type]');
+ if(tab)return navigate(tab.dataset.type,{keep:current===tab.dataset.type});
+ if(e.target.id==='reset'||e.target.id==='expand-search'){
+  navigate('all',{keep:e.target.id==='expand-search'});
+  $('search').focus();
+  return;
+ }
+ const link=e.target.closest('a[href="#guestbook"],a[href="#collection"],a[href="#video"],a[href="#press"]');
+ if(link){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  return navigate(link.hash==='#collection'?'all':link.hash.slice(1),{scroll:true});
+ }
+ const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('mk-studio-favorites',JSON.stringify([...favorites]))}catch{notify('저장 공간을 사용할 수 없어 이번 화면에서만 유지됩니다.')}render();document.querySelector(`[data-fav="${CSS.escape(id)}"]`)?.focus()}
 });
+$('search').addEventListener('input',render);
+$('sort').addEventListener('change',render);
 window.addEventListener('hashchange',()=>{
-current=hashCategory();
-render();
+ if(['#about','#top'].includes(location.hash))return;
+ current=hashCategory();
+ $('search').value='';
+ render();
+});
+window.addEventListener('storage',event=>{
+ if(event.key!==null&&event.key!=='mk-studio-favorites')return;
+ try{
+  const ids=JSON.parse(event.newValue||'[]');
+  if(Array.isArray(ids)){favorites=new Set(ids.filter(id=>typeof id==='string'));render();}
+ }catch{}
 });
 function trackWorkLink(event){
  const link=event.target.closest('a[data-work]');
@@ -631,7 +681,7 @@ render();
  async function request(action,fields={}) {
    const sequence=++latest;
    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,visitor:visitorIdentity().visitor,...fields}),signal:AbortSignal.timeout(20000)});
-   if(!res.ok) throw new Error(res.status===429?'잠시 후 다시 남겨 주세요.':'연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+   if(!res.ok) throw Object.assign(new Error('Request failed'),{status:res.status});
    const data=await res.json();
    if(sequence!==latest)return;
    applyMetrics(data,true);
@@ -644,18 +694,30 @@ render();
    }));
    status.textContent=action==='post'?'방명록에 남겼어요.':data.notes.length?'':'첫 번째 한마디를 남겨 주세요.';
  }
- const onError=err=>{status.textContent=err.name==='TimeoutError'?'연결이 지연되고 있어요. 다시 시도해 주세요.':err.message;};
- request('visit').catch(err=>{
-  onError(err);
-  $('visit-summary-note').textContent='방문 현황을 불러오지 못했습니다. 새로고침하면 다시 확인합니다.';
- });
+ const onError=err=>{retry.hidden=false;status.textContent=err.status===429?'잠시 후 다시 남겨 주세요.':err.name==='TimeoutError'?'연결이 지연되고 있어요. 다시 시도해 주세요.':'글 등록 여부를 확인하지 못했습니다. 방명록을 확인해 주세요.';};
+ const retry=$('retry-visit');
+ async function loadGuestbook(){
+  retry.hidden=true;
+  status.textContent='방명록을 불러오는 중입니다.';
+  const expected=latest+1;
+  try{await request('visit');}
+  catch(err){
+   if(expected!==latest)return;
+   status.textContent='방명록을 불러오지 못했습니다.';
+   $('visit-summary-note').textContent='방문 현황을 불러오지 못했습니다. 방명록에서 다시 시도할 수 있습니다.';
+   retry.hidden=false;
+  }
+ }
+ retry.addEventListener('click',loadGuestbook);
+ loadGuestbook();
  form.addEventListener('submit',async event=>{
    event.preventDefault();
    const button=form.querySelector('button');if(button.disabled)return;
    const nickname=form.elements.nickname.value.trim(),note=form.elements.message.value.trim();
    if(!nickname||!note){status.textContent='닉네임과 한마디를 입력해 주세요.';return;}
-   button.disabled=true;
-   try{await request('post',{nickname,note});form.elements.message.value='';}catch(err){onError(err);}finally{button.disabled=false;}
+   button.disabled=true;retry.disabled=true;
+   const draft=form.elements.message.value;
+   try{await request('post',{nickname,note});retry.hidden=true;if(form.elements.message.value===draft)form.elements.message.value='';}catch(err){onError(err);}finally{button.disabled=false;retry.disabled=false;}
  });
 })();
 
