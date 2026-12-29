@@ -5,8 +5,7 @@ from urllib.parse import urljoin, urlsplit
 from playwright.async_api import async_playwright
 
 BASE = "https://tkooya-09.github.io/"
-source = Path("assets/app/site.js").read_text(encoding="utf-8")
-items = json.loads(re.search(r"const ITEMS\s*=\s*(\[.*?\n\]);", source, re.S)[1])
+items = json.loads(Path('scripts/works.json').read_text(encoding='utf-8'))
 assert items and len({i["id"] for i in items}) == len(items)
 limit = asyncio.Semaphore(3)
 
@@ -86,7 +85,7 @@ async def main():
             if not results:
                 results.append(("-", "기관 배포" if item.get("availability") else "오류", item.get("availability","주소 누락")))
             for key,status,note in results:
-                rows.append((item["title"],key,status,note))
+                rows.append((item["id"],key,status,note))
                 print(*rows[-1],flush=True)
         await request.dispose()
         await browser.close()
@@ -103,3 +102,4 @@ async def main():
 
 if __name__ == "__main__":
     sys.exit(asyncio.run(main()))
+
