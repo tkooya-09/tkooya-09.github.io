@@ -1,13 +1,14 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA II</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA III</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
 #stage canvas{filter:drop-shadow(0 0 9px #1479ed50)}
 #msg{margin-bottom:5px}footer{padding-bottom:env(safe-area-inset-bottom)}#status{margin-left:auto;font:11px monospace;color:#99fbea;letter-spacing:1px} @media(max-width:600px){footer{gap:6px;left:1%;right:1%}button,select{padding:0 10px;font-size:12px}strong{font-size:18px}small{font-size:9px}#status{font-size:9px}}
+@media(max-width:460px){footer{gap:5px}button,select{padding:0 8px;font-size:12px}#msg{font-size:11px}}
 </style>
 <div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　01</small><strong>빛의 춤</strong></div><span id=status>● AUTO</span><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
-<footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
+<footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
 if(!window.THREE)document.querySelector('#msg').textContent='그래픽 모듈을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'
 const T=THREE,$=q=>document.querySelector(q),msg=$('#msg'),cam=$('#cam'),video=$('video'),stage=$('#stage'),pick=$('#pick'),statusEl=$('#status')
@@ -15,10 +16,11 @@ const {sin,cos,PI,abs}=Math,vec=(...a)=>new T.Vector3(...a),scene=new T.Scene(),
 let renderer
 try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch(e){msg.textContent='WebGL 2를 지원하는 Chrome에서 열어 주세요.';throw e}
 stage.append(renderer.domElement)
-function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(5.05,3.97/camera.aspect));camera.lookAt(0,1,0);camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight)}
+let closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(5.25,3.97/camera.aspect));if(closeView){camera.position.set(0,1.63,Math.max(1.65,1.17/camera.aspect))}camera.lookAt(0,closeView?1.59:.98,0);camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight)}
 onresize=size;size()
+$('#zoom').onclick=()=>{closeView=!closeView;$('#zoom').textContent=closeView?'전체 보기':'가까이';size()}
 function light(c,x,y,z,i){let a=new T.DirectionalLight(c,i);a.position.set(x,y,z);scene.add(a)}
-light(0xfffaff,-2,4,3,2);light(0x36ffff,2,2,-2,4);scene.add(new T.HemisphereLight(0xebfbff,0x465bbc,1.4))
+light(0xfff3eb,-2,4,3,2.15);light(0x66ddff,2,2,-2,3);scene.add(new T.HemisphereLight(0xebfbff,0x465bbc,1.4))
 const world=new T.Group();scene.add(world)
 const palettes=[['#144eff','#05ffe2','#a1ffeb','청록빛'],['#732cff','#ff53b0','#ffebbc','보랏빛'],['#d6370b','#ffab33','#fffad2','금빛']]
 let pal=0,t=0,model,paused=false,yaw=0,drag,live=false,pose=null,seen=-1e5
@@ -28,21 +30,62 @@ palette();$('#color').onclick=()=>{pal=(pal+1)%3;palette()}
 const metal=new T.ShaderMaterial({uniforms:uni,vertexShader:'varying vec3 n;void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 n;uniform vec3 a,b,c;void main(){vec3 v=normalize(n);float f=pow(1.-abs(v.z),2.);float h=pow(max(0.,dot(v,normalize(vec3(-.45,.68,.61)))),12.);gl_FragColor=vec4(a*(.09+.13*abs(v.y))+b*(f+.12*pow(.5+.5*sin(v.y*13.),7.))+c*smoothstep(.55,.68,v.y)+vec3(h*2.+.035+.45*pow(max(0.,-v.x),13.)),1.);}`})
 function group(parent,x=0,y=0,z=0){let o=new T.Group;parent.add(o);o.position.set(x,y,z);return o}
 function orb(p,x,y,z,w,h,d){let o=new T.Mesh(new T.SphereGeometry(1,28,24),metal);o.position.set(x,y,z);o.scale.set(w,h,d);p.add(o);return o}
-function mantle(body){
- let form=new T.LatheGeometry([[.145,1.00],[.154,1.06],[.126,1.17],[.142,1.28],[.189,1.37],[.196,1.45],[.18,1.51],[.08,1.57],[.063,1.6]].map(([x,y])=>new T.Vector2(x,y)),56)
- let o=new T.Mesh(form,metal);o.scale.z=.75;body.add(o)
-}
 function spirit(){
- let root=group(world),body=group(root),head=group(body,0,1.81),joints=[]
- orb(head,0,0,0,.125,.16,.132);orb(head,0,-.05,.035,.104,.119,.11);orb(head,0,-.023,.137,.012,.026,.012);
-for(let s of [-1,1]){let eye=orb(head,.05*s,.004,.131,.029,.004,.006);eye.material=new T.MeshBasicMaterial({color:0xb2fff8});eye.rotation.z=s*.18;eye.rotation.y=s*.34}
-orb(body,0,1.62,0,.064,.157,.067);mantle(body);orb(body,0,1.03,0,.17,.16,.126)
+ const root=group(world),body=group(root),head=group(body,0,1.816),joints=[]
+ const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
+ const skin=mat(0xe7a487),hair=mat(0x171526,.32),lash=mat(0x321827),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x073b5a,.29,.37),gold=mat(0xffcd82,.24,.45),jade=new T.MeshBasicMaterial({color:0x8dfff5})
+ function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;return o}
+ function curve(p,m,r,...points){const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(x=>vec(...x))),14,r,6,false),o=new T.Mesh(g,m);p.add(o);return o}
+ // Smooth cross sections along each segment, with independent depth and forward offsets.
+ function form(p,m,rows,detail=36){
+ const g=new T.BufferGeometry(),pts=[],idx=[]
+ for(let i=0;i<rows.length;i++){
+ const [y,a,b,z=0]=rows[i]
+ for(let j=0;j<detail;j++){
+ const q=j*2*PI/detail;pts.push(a*sin(q),y,z+b*cos(q))
+ if(i){let u=(i-1)*detail+j,v=(i-1)*detail+(j+1)%detail;idx.push(u,v,u+detail,v,v+detail,u+detail)}
+ }}
+ g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(idx);g.computeVertexNormals()
+ const o=new T.Mesh(g,m);p.add(o);return o
+ }
+ const face=form(head,skin,[[-.132,.002,.005,.062],[-.126,.027,.033,.057],[-.112,.048,.055,.039],[-.085,.071,.078,.022],[-.057,.085,.092,.009],[-.03,.094,.103,.002],[-.01,.096,.102,0],[.012,.097,.105,0],[.044,.098,.107,-.001],[.083,.087,.094,-.005],[.115,.056,.066,-.01],[.134,.001,.001,-.01]],72)
+ form(head,skin,[[-.057,.003,.003,.1],[-.052,.014,.01,.106],[-.044,.013,.014,.108],[-.035,.011,.013,.106],[-.008,.009,.009,.1],[.014,.011,.004,.1]])
+ bead(head,hair,0,.05,-.039,.111,.108,.109)
+ bead(head,hair,0,.137,-.086,.073,.064,.068)
  for(let s of [-1,1]){
- let arm=group(body,.188*s,1.5),elbow=group(arm,0,-.34),leg=group(body,.092*s,1),knee=group(leg,0,-.467)
- orb(arm,0,-.143,0,.064,.205,.068);orb(elbow,0,-.146,0,.046,.183,.05);orb(elbow,0,-.351,0,.039,.083,.028)
- for(let i=-2;i<=2;i++)orb(elbow,i*.013,-.44+.01*abs(i),0,.007,.052,.008)
- orb(leg,0,-.21,0,.096,.287,.102);orb(knee,0,-.209,0,.067,.267,.074);orb(knee,0,-.454,.034,.046,.081,.099)
- joints.push({arm,elbow,leg,knee,s})}
+ bead(head,hair,s*.042,.091,.043,.064,.047,.055).rotation.z=-s*.46
+ bead(head,hair,s*.087,.034,-.006,.023,.07,.068).rotation.z=s*.24
+ bead(head,skin,s*.096,-.032,-.004,.015,.028,.015)
+ bead(head,gold,s*.102,-.063,.005,.006,.011,.006)
+ bead(head,jade,s*.102,-.086,.005,.006,.014,.006)
+ let eye=group(head,s*.039,-.013,.095);eye.rotation.y=s*.42;eye.rotation.z=s*.11
+ bead(eye,white,0,0,0,.023,.007,.005);bead(eye,iris,0,0,.004,.007,.007,.002)
+ bead(eye,jade,-.002,.003,.006,.0017,.0017,.001)
+ curve(eye,lash,.0024,[-s*.021,-.001,.003],[0,.007,.005],[s*.018,.004,.003],[s*.028,.008,0])
+ curve(eye,lash,.003,[-s*.021,.023,.006],[s*.004,.029,.009],[s*.024,.026,.004])
+ curve(head,lip,.0036,[0,-.077,.102],[s*.008,-.075,.101],[s*.022,-.076,.095])
+ curve(head,gold,.0025,[0,.1,.103],[s*.051,.086,.1],[s*.091,.05,.056])
+ }
+ bead(head,lip,0,-.082,.098,.017,.004,.005)
+ bead(head,jade,0,.086,.107,.006,.012,.004)
+ form(body,skin,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.058,.053],[1.64,.051,.05],[1.724,.058,.056]])
+ form(body,dress,[[.889,.001,.001],[.917,.131,.089],[.981,.177,.129],[1.045,.18,.13],[1.12,.155,.111],[1.194,.127,.092],[1.24,.128,.099],[1.33,.16,.115,.009],[1.395,.182,.135,.012],[1.45,.187,.116],[1.493,.192,.109],[1.54,.148,.091],[1.579,.067,.066]])
+ form(body,gold,[[1.175,.135,.101],[1.187,.134,.099],[1.195,.132,.098]])
+ form(body,jade,[[1.204,.13,.096],[1.21,.13,.097]])
+ for(let s of [-1,1]){
+ curve(body,gold,.004,[s*.066,1.569,.051],[s*.086,1.486,.102],[0,1.4,.151],[s*.1,1.25,.069])
+ const arm=group(body,.19*s,1.483),elbow=group(arm,0,-.336),wrist=group(elbow,0,-.293),leg=group(body,.091*s,1),knee=group(leg,0,-.468),foot=group(knee,0,-.459)
+ form(arm,skin,[[-.363,.007,.007],[-.337,.036,.04],[-.297,.039,.041],[-.184,.05,.054],[-.099,.055,.059],[-.037,.062,.065],[0,.058,.062],[.04,.038,.038],[.053,.001,.001]])
+ form(elbow,skin,[[-.307,.021,.019],[-.275,.026,.022],[-.21,.031,.028],[-.112,.045,.041],[-.065,.047,.046],[-.013,.038,.038],[.017,.031,.032],[.032,.001,.001]])
+ form(elbow,gold,[[-.279,.03,.026],[-.259,.031,.028]])
+ bead(wrist,skin,0,-.042,0,.037,.058,.019)
+ for(let j=0;j<4;j++){let length=[.038,.044,.041,.032][j];let o=bead(wrist,skin,s*(j-1.5)*.016,-.077-length*.76,0,.0085,length,.008);o.rotation.z=s*(j-1.5)*.09}
+ bead(wrist,skin,-s*.034,-.057,.008,.011,.035,.01).rotation.z=-s*.46
+ form(leg,dress,[[-.51,.003,.003],[-.474,.047,.05],[-.426,.054,.058],[-.31,.069,.077],[-.166,.087,.104],[-.073,.092,.106],[.014,.082,.088],[.067,.02,.021]])
+ form(knee,dress,[[-.48,.023,.024],[-.437,.031,.032],[-.365,.032,.037],[-.23,.054,.062,-.011],[-.16,.062,.069,-.015],[-.098,.058,.061,-.006],[-.03,.047,.051],[.013,.046,.046],[.039,.012,.012]])
+ form(knee,gold,[[-.425,.034,.038],[-.415,.034,.038]])
+ bead(foot,dress,0,-.027,.029,.045,.046,.079);bead(foot,dress,0,-.049,.099,.045,.024,.086)
+ joints.push({arm,elbow,wrist,leg,knee,foot,s})}
  return {root,body,head,joints,dispose(){root.traverse(o=>{o.geometry?.dispose();if(o.material&&o.material!==metal)o.material.dispose()});root.removeFromParent()}}
 }
 model=spirit();pick.hidden=true
@@ -138,34 +181,40 @@ async function track(id,detector){
 onpagehide=()=>stop();document.addEventListener('visibilitychange',()=>{if(document.hidden&&(live||busy))stop()})
 function angle(p,i,j,f){return p&&p[i].v>.34&&p[j].v>.34?Math.atan2(p[j].x-p[i].x,p[i].y-p[j].y):f}
 function blend(o,k,d,r){let a=d-o[k];o[k]+=Math.atan2(sin(a),cos(a))*r}
-let last=0
+let freezeAngle=0,last=0
 function frame(now){
  requestAnimationFrame(frame)
  let dt=Math.min(.06,(now-last)*.001);last=now
- if(paused){renderer.render(scene,camera);return}
+ if(paused){if(world.rotation.y!==yaw+freezeAngle){world.rotation.y=yaw+freezeAngle}renderer.render(scene,camera);return}
  uni.time.value=t+=dt;let p=live&&now-seen<500?pose:null,r=1-Math.exp(-dt*13),m=model
  const turn=Math.floor(t/18),turnPhase=Math.max(0,Math.min(1,(t%18-11)/4))
  world.rotation.y=yaw+(p?0:.42*sin(t*.55)+2*PI*(turn+Math.pow(turnPhase,3)*(10-15*turnPhase+6*turnPhase*turnPhase)));world.rotation.x=.095
  m.body.position.y=.045+.042*sin(t*2);m.body.rotation.z=p?Math.atan((p[11].y-p[12].y)/(p[11].x-p[12].x||.001))*.65:.085*sin(t)
  m.head.rotation.y=.28*sin(t*.95);m.head.rotation.z=p?m.body.rotation.z:.13*cos(t*1.3)
  m.face?.draw(t%4<.1?2:0,false)
- for(let {s,arm,elbow,leg,knee} of m.joints){
+ for(let {s,arm,elbow,leg,knee,wrist,foot} of m.joints){
  let i=(s===1)!==Boolean(p&&p[11].x<p[12].x)?11:12,a=angle(p,i,i+2,s*(1.52+.71*sin(t*1.27+s*1.18)+.42*cos(t*.65))),b=angle(p,i+2,i+4,a+s*(.49+.44*cos(t*1.27+s)))
  blend(arm.rotation,'z',a-m.body.rotation.z,r);blend(elbow.rotation,'z',b-a,r);arm.rotation.x=p?0:.36*sin(t+s)
  let l=angle(p,i+12,i+14,s*.165+.19*sin(t)),k=angle(p,i+14,i+16,l+.18*cos(t+s))
  blend(leg.rotation,'z',l-m.body.rotation.z,r);blend(knee.rotation,'z',k-l,r);knee.rotation.x=p?0:.25+.24*sin(t+s)
+ if(wrist){wrist.rotation.z=s*(.22*sin(2*t+s)+.15);wrist.rotation.y=.43*sin(t+s);foot.rotation.z=-k-l;foot.rotation.x=-knee.rotation.x;foot.rotation.y=s*.19}
  let w=world.worldToLocal(elbow.localToWorld(vec(0,pick.value==='-1'?-.37:-.18,0)))
  let hist=hands[s===1?1:0];hist.unshift(w);if(hist.length>70)hist.pop()
  for(let v of veils)if(v.s===s)drape(s,v.l,v.g,w,Math.max(.72,w.y),dt)}
+ if(m.joints[0].foot){
+ let ground=Infinity
+ for(const j of m.joints)ground=Math.min(ground,world.worldToLocal(j.foot.localToWorld(vec(0,-.073,.07))).y)
+ m.body.position.y-=ground
+ }
  trails();skirt(t);rings.forEach((o,i)=>{o.position.set(0,i<5?1.85:.008,i<5?-.45:0);o.rotation.x=i<5?.3*sin(t+i*.25):-PI/2;o.rotation.y=i<5?.4*sin(t*.6+i*.4):0;o.scale.setScalar(i<5?1:1+.035*sin(t*2+i))})
  for(let i=0;i<N;i++){let j=i*4,u=seed[j],v=seed[j+1],w=seed[j+2],h=seed[j+3],a=u*PI*2+t*(.32+.18*h),x,y,z
  if(i<3700){x=(u-.5)*10;y=((v+t*.024)%1)*5-1;z=-w*4}
  else if(i<6100){let rad=.31+w**3*1.25;x=rad*cos(a);z=rad*sin(a)-.2;y=1.14+.41*sin(2*a+t)+.14*cos(4*a)+.3*(v-.5)+.24*rad}
  else{let g=veils[i%8].g.attributes.position.array,d=3*(Math.floor(u*64)+65*Math.floor(v*25));x=g[d];y=g[d+1]+w**4*.53;z=g[d+2]+h*.22}
- arr[3*i]=x;arr[3*i+1]=y;arr[3*i+2]=z}
+ if(y>1.5&&abs(x)<.22)z=-abs(z)-.28;arr[3*i]=x;arr[3*i+1]=y;arr[3*i+2]=z}
  geo.attributes.position.needsUpdate=true;renderer.render(scene,camera)}
 requestAnimationFrame(frame)
-$('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'재생':'정지'}
+$('#pause').onclick=e=>{freezeAngle=world.rotation.y-yaw;paused=!paused;e.target.textContent=paused?'재생':'정지'}
 stage.onpointerdown=e=>{drag=[e.clientX,yaw,e.clientY];stage.setPointerCapture(e.pointerId)}
 stage.onpointermove=e=>{if(drag)yaw=drag[1]+(e.clientX-drag[0])*.009}
 stage.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[2])<6)document.body.classList.toggle('clean');drag=null}
