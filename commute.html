@@ -1,0 +1,125 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>화성 통근버스 길잡이</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#162e47;font:15px/1.5 system-ui,sans-serif;letter-spacing:-.035em}button,input,select{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:10px;background:#eef3f8;padding:10px;font-weight:650}button:hover{background:#dbe8fb}header,nav,.row,.tools,.info,.line{display:flex;align-items:center;gap:9px}header{justify-content:space-between;margin-bottom:20px}main{max-width:1500px;margin:auto;padding:22px 3vw}h1{font-size:23px;margin:0}small,footer{color:#597087;font-size:13px}.logo,#play,.active,.active:hover{background:#105ae0;color:white}.logo{padding:8px;border-radius:13px;display:flex}nav{background:white;padding:6px;border-radius:15px}nav button{background:none;padding:9px 20px}#routes{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0 18px}#routes button{text-align:left;background:white;border:1px solid #dae3ee;padding:9px 12px;font-size:17px}#routes .active{background:#153454;border-color:#153454}#routes small{display:block;font-size:12px}#routes .active small{color:#c4e0ff}section,aside{background:white;border:1px solid #dce5ed;border-radius:19px;overflow:hidden}article{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:16px}section{min-width:0;display:flex;flex-direction:column}#map{position:relative;flex:1;min-height:340px;background:#e4efe9;overflow:hidden}canvas{position:absolute;width:100%;height:100%;touch-action:none}.tools{position:absolute;right:12px;top:12px;gap:5px}.tools button,.tag{background:white;box-shadow:0 2px 9px #22436818;padding:8px 12px;font-size:13px}.tag{position:absolute;bottom:12px;left:12px;border-radius:9px;font-size:12px}a{color:inherit}.info{padding:18px;justify-content:space-between}.info strong{font-size:19px;display:block}#clock{font:bold 25px monospace;color:#105ae0;white-space:nowrap}.controls{padding:0 18px 17px}.controls .row{margin-top:10px}input[type=range]{accent-color:#105ae0;padding:0;min-width:0;flex:1;width:100%}#play{min-width:85px}aside{display:flex;flex-direction:column;height:clamp(547px,70vh,830px)}#list{overflow:auto;flex:1;position:relative}.line{background:white;text-align:left;width:100%;border-radius:0;padding:13px 15px;position:relative;font-size:14px}.line:before{content:'';position:absolute;width:2px;top:0;bottom:0;left:26px;background:#dce7f0}.line b{width:24px;height:24px;text-align:center;border-radius:50%;background:#eaf0f7;position:relative;font-size:12px;line-height:24px;flex:none}.line span{flex:1}.line em{font:700 15px monospace}.line.on{background:#e9f2ff;color:#0a53c7}.on b{background:#105ae0;color:white}.line small{font-weight:500;font-size:12px}#note{font-size:13px;background:#fff7e1;padding:11px 16px}#search{width:100%;cursor:text;font-size:14px}.find{position:relative;padding:0 14px 10px}#results{position:absolute;z-index:4;background:white;left:0;right:0;max-height:350px;overflow:auto;box-shadow:0 10px 20px #1233}footer{margin:14px 0}#speed{width:76px;padding:9px 4px;text-align:center}#follow.on{background:#153454;color:white}
+@media(max-width:950px){article{grid-template-columns:minmax(0,1fr) 320px}#routes{grid-template-columns:repeat(7,1fr)}#routes button{padding:6px}.info strong{font-size:16px}}
+@media(max-width:780px){main{padding:12px}header{flex-wrap:wrap;margin:0 0 8px}nav{width:100%}nav button{flex:1;padding:6px}#routes{display:flex;overflow:auto;margin:8px 0}#routes button{min-width:106px;padding:6px 10px}article{display:block}#map{min-height:clamp(240px,36vh,430px)}.info{padding:12px}#clock{font-size:20px}.controls{padding:0 10px 12px}.controls .row{gap:5px}.controls button{padding:9px}aside{margin-top:12px;height:490px}.tag{font-size:10px;bottom:6px}.tools{top:6px;right:6px}.tools button{padding:7px 10px}h1{font-size:20px}}
+</style>
+<div id="gate" style="max-width:540px;margin:10vh auto;padding:25px"><small>화성시 · 단무지 MCP</small><h1>화성 통근버스 길잡이</h1><p>배포받은 HwaseongBus.html을 선택하세요. 노선 데이터만 기기에서 읽고 파일을 전송하지 않습니다.</p><label style="display:block;padding:15px;background:#105ae0;color:white;border-radius:12px;text-align:center;cursor:pointer">길잡이 파일 선택<input hidden id="file" type="file" accept=".html"></label><p id="msg">파일 없이도 가상 노선을 체험할 수 있습니다.</p><button id="demo">가상 노선으로 연습하기 →</button></div><main style="display:none"><header><div class=row><div class=logo><svg width="30" height="30" viewBox="0 0 30 30" fill="white"><rect x="4" y="2" width="22" height="24" rx="5"/><path fill="#105ae0" d="M7 7H23V17H7Z"/><circle cx="9" cy="21" r="2" fill="#105ae0"/><circle cx="21" cy="21" r="2" fill="#105ae0"/><path stroke="white" stroke-width="4" d="M9 24v5M21 24v5"/></svg></div><div><h1>화성 통근버스 길잡이</h1><small>2027. 1. 4. 시행 · 시간표 기반 모의 운행</small></div></div><nav id=modes></nav></header>
+<div id=routes></div><article><section><div id=map><canvas></canvas><div class=tools><button id=fit>전체</button><button id=follow>버스 따라가기</button><button id=plus aria-label="확대">＋</button><button id=minus aria-label="축소">−</button></div><div class=tag id=credit>위치 추정 · 점선은 직선 연결 | <a href="https://www.openstreetmap.org/copyright" target=_blank>© OpenStreetMap</a></div></div>
+<div class=info><div><small id=status></small><strong id=stop></strong><small id=next></small></div><div id=clock></div></div>
+<div class=controls><input type=range id=seek aria-label="운행 구간 탐색" step=.001 min=0><div class=row><button id=reset title="처음부터">↺</button><button id=play>▶ 출발</button><button id=prev aria-label="이전 정류장">◀</button><button id=forward aria-label="다음 정류장">▶</button><input id=rate aria-label="재생 배속" type=range min=1 max=100 value=30><select id=speed aria-label="배속 선택"></select></div></div></section>
+<aside><div class=info><strong id=title></strong><small id=km></small></div><div class=find><input type=search id=search placeholder="전체 정류장명 또는 번호로 검색" autocomplete=off><div id=results></div></div><div id=list></div><div id=note></div></aside></article>
+<footer>자료 기준은 2027년도 화성시 통근버스 노선표입니다. 교통 상황과 탑승 인원에 따라 변경될 수 있습니다.<br>단무지 MCP 도로망에 추정 위치를 연결한 예시 경로입니다. 실제 운행 위치나 승차 지점은 다를 수 있습니다. 미기재 구간은 재생용 가상 시간으로 이동합니다.</footer></main>
+<script id=schedule type=application/json>[]</script>
+<script>
+function start(routes){
+ document.getElementById('schedule').textContent=JSON.stringify(routes)
+ document.getElementById('gate').remove()
+ document.querySelector('main').style.display='block'
+ runBus()
+}
+document.getElementById('demo').onclick=()=>{
+ const trip=['동탄호수공원','동탄여울공원','동탄센트럴파크'].map((name,k)=>[name,'10:'+['00','10','20'][k],[[932,1898],[781,2276],[533,2276]][k],[]])
+ document.querySelector('header small').textContent='체험용 가상 노선 · 실제 운행 정보가 아닙니다'
+ document.querySelector('footer').textContent='단무지 MCP 지도 기반 체험용 가상 노선입니다.'
+ start([[1,'연습','공원 산책','가상',trip,'가상의 정류장과 시각입니다. 새로고침하면 파일 선택 화면으로 돌아갑니다.']])
+}
+document.getElementById('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value=''
+ try{
+ if(file.size>8000000)throw Error()
+ const data=JSON.parse((await file.text()).split('type=application/json>')[1].split('</scr'+'ipt>')[0])
+ const pt=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)
+ if(!Array.isArray(data)||!data.length||data.length>100||!data.every(a=>Array.isArray(a)&&Number.isInteger(a[0])&&[1,2,3,5].every(k=>typeof a[k]==='string')&&Array.isArray(a[4])&&a[4].length>=2&&a[4].length<=100&&a[4].every(q=>Array.isArray(q)&&typeof q[0]==='string'&&typeof q[1]==='string'&&pt(q[2])&&Array.isArray(q[3])&&q[3].every(pt))))throw Error()
+ start(data)
+ }catch{document.getElementById('msg').textContent='파일을 읽을 수 없습니다. 배포받은 길잡이 HTML을 선택하세요.'}
+}
+function runBus(){
+const $=id=>document.getElementById(id),R=JSON.parse($('schedule').textContent),c=document.querySelector('canvas'),ctx=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d')
+let r,L,T,i,t,playing=false,follow=false,W,H,z,cx,cy,roads,dirty=true,markers=[],last,hold=0,position
+const button=(label,fn,cls='')=>{let el=document.createElement('button');el.textContent=label;el.onclick=fn;el.className=cls;return el}
+const sec=s=>s.includes(':')?Number(s.slice(0,2))*3600+Number(s.slice(3))*60:null,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+function choose(a,j=0){
+ r=a;L=r[4];T=L.map(q=>sec(q[1]))
+ for(let k=1;k<L.length;k++){
+ let q=L[k],ps=q.ps=[L[k-1][2],...q[3],q[2]],d=q.d=[0]
+ for(let h=1;h<ps.length;h++)d.push(d.at(-1)+dist(ps[h-1],ps[h]))
+ if(T[k]==null){let m=T.findIndex((v,h)=>h>k&&v!=null);T[k]=m<0?T[k-1]+Math.min(600,Math.max(60,d.at(-1)*1.05)):T[k-1]+(T[m]-T[k-1])/(m-k+1)}
+ }
+ $('modes').replaceChildren(...[...new Set(R.map(a=>a[1]))].map(x=>button(x,()=>choose(R.find(v=>v[1]==x&&v[0]==r[0])||R.find(v=>v[1]==x)),x==r[1]?'active':'')))
+ $('routes').replaceChildren(...R.filter(x=>x[1]==r[1]).map(x=>{let el=button(x[0]+'호차',()=>choose(x),x===r?'active':'');el.append(document.createElement('small'));el.lastChild.textContent=x[2];return el}))
+ let active=$('routes').querySelector('.active');$('routes').scrollLeft=active.offsetLeft-60
+ $('title').textContent=r[0]+'호차 · '+r[2];$('km').textContent=r[3]+' / '+L.length+'곳'
+ $('note').textContent=r[5];$('note').hidden=!r[5];$('seek').max=L.length-1
+ $('list').replaceChildren(...L.map((q,k)=>line(q,k,()=>jump(k))))
+ $('search').value='';$('results').replaceChildren();fit();jump(j)
+}
+function line(q,k,fn,h=''){
+ let e=button('',fn,'line');e.innerHTML='<b></b><span></span><em></em>';e.firstChild.textContent=k+1;e.children[1].textContent=h+q[0];e.lastChild.textContent=q[1]||'미기재';if(!sec(q[1]))e.lastChild.style='font:12px system-ui;color:#577087';return e
+}
+$('search').oninput=e=>{let x=e.target.value.replaceAll(' ','');let arr=[];if(x)for(let a of R)a[4].forEach((q,k)=>{if(q[0].replaceAll(' ','').includes(x))arr.push(line(q,k,()=>choose(a,k),a[1]+' '+a[0]+'호 · '))});$('results').replaceChildren(...(x&&!arr.length?['검색 결과가 없습니다']:arr))}
+function fit(){
+ follow=false;let X=L.map(q=>q[2][0]),Y=L.map(q=>q[2][1]),bounds=a=>[Math.min(...a),Math.max(...a)]
+ let [l,h]=bounds(X),[u,v]=bounds(Y);cx=(l+h)/2;cy=(u+v)/2;z=Math.min((W-104)/(h-l||1),(H-145)/(v-u||1));dirty=true
+}
+const screen=([x,y])=>[(x-cx)*z+W/2,(cy-y)*z+H/2+10]
+function base(){
+ b.fillStyle='#e7efea';b.fillRect(0,0,W,H)
+ b.save();b.translate(W/2-cx*z,H/2+10+cy*z);b.scale(z,-z)
+ if(roads){b.lineWidth=1.4/z;b.strokeStyle='#fff';b.stroke(roads)}
+ b.restore()
+ b.textAlign='center';b.font='bold 15px system-ui';b.fillStyle='#77958b'
+ for(let [n,x,y] of [['남양',-1550,2160],['비봉',-1120,2550],['봉담',-410,2300],['향남',-835,1240],['정남',-265,1810],['팔탄',-900,1780],['동탄',835,2140],['병점',350,2380],['수원',170,3000],['오산',600,1640],['매송',-720,2770],['영통',680,2780]])b.fillText(n,...screen([x,y]))
+ for(let k=1;k<L.length;k++){
+ let q=L[k];b.beginPath();for(let p of q.ps)b.lineTo(...screen(p));b.lineJoin='round';b.strokeStyle='white';b.lineWidth=9;b.stroke();b.strokeStyle='#2364df';b.lineWidth=5;b.setLineDash(q[3].length?[]:[7,5]);b.stroke();b.setLineDash([])
+ }
+ dirty=false
+}
+function draw(){
+ let q=L[i+1],f=q?(t-T[i])/(T[i+1]-T[i]):0
+ position=L[i][2]
+ if(q&&f){let d=f*q.d.at(-1),k=q.d.findIndex(x=>x>d);if(k>0)position=q.ps[k].map((x,a)=>x+(q.ps[k-1][a]-x)*(q.d[k]-d)/(q.d[k]-q.d[k-1]))}
+ if(follow&&dist(position,[cx,cy])*z>Math.min(W,H)*.21){cx=position[0];cy=position[1];dirty=true}
+ if(dirty)base();ctx.drawImage(bg,0,0,W,H)
+ markers=L.map(q=>screen(q[2]));ctx.font='bold 12px system-ui';ctx.textAlign='center'
+ markers.forEach(([x,y],k)=>{ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle=k<=i?'#153454':'white';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#2260ce';ctx.stroke();ctx.fillStyle=k<=i?'white':'#174eb7';ctx.fillText(k+1,x,y+4)})
+ let boxes=[]
+ for(let k of new Set([i,i+1,0,L.length-1,...L.map((_,k)=>k)])){
+ if(!L[k])continue
+ let [x,y]=markers[k],label=(L[k][1]||'')+' '+L[k][0].split(' ')[0].slice(0,10)
+ let w=ctx.measureText(label).width+14
+ for(let [a,h] of [[x-w/2,y+15],[x-w/2,y-40],[x+16,y-12],[x-w-16,y-12]]){
+ if(a<4||a+w>W-4||h<48||h+25>H-40||boxes.some(([l,t,r])=>a<r+3&&a+w+3>l&&Math.abs(t-h)<27)||markers.some(([l,t])=>l>a-12&&l<a+w+12&&t>h-13&&t<h+37))continue
+ boxes.push([a,h,a+w]);ctx.fillStyle=k==i?'#153454':'#fffffff2';ctx.beginPath();ctx.roundRect(a,h,w,24,7);ctx.fill();ctx.fillStyle=k==i?'white':'#153454';ctx.fillText(label,a+w/2,h+16);break
+ }}
+ let [x,y]=screen(position);ctx.save();ctx.translate(x,y);ctx.fillStyle='#ffb825';ctx.strokeStyle='#183450';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-16,-47,32,32,7);ctx.fill();ctx.stroke();ctx.fillStyle='#173451';ctx.fillRect(-12,-42,24,14);ctx.fillRect(-12,-17,6,5);ctx.fillRect(6,-17,6,5);ctx.fillStyle='white';ctx.fillText(r[0],0,-31);for(let a of [-10,6])ctx.fillRect(a,-24,5,4);ctx.restore()
+ $('seek').value=i+f;$('follow').className=follow?'on':''
+ let timed=!f?sec(L[i][1])!=null:sec(L[i][1])!=null&&sec(q[1])!=null
+ $('clock').textContent=timed?new Date(t*1000).toISOString().slice(11,19):'--:--'
+ $('status').textContent=r[1]+' '+r[0]+'호차  /  '+(i+1)+' / '+L.length+'  ·  '+(!q?'운행 종료':f?'이동 중':'정차')
+ $('stop').textContent=(f?'출발지  ':'')+L[i][0]
+ $('next').textContent=q?'다음  '+q[0]+'  ·  '+(q[1]||'시각 미기재')+(timed&&sec(q[1])?'  ('+Math.ceil((T[i+1]-t)/60)+'분 후)':''):'마지막 정류장입니다.'
+ $('play').textContent=playing?'Ⅱ 정지':!q?'↻ 다시':i||f?'▶ 계속':'▶ 출발'
+ let el=$('list').children[i];if(!el.classList.contains('on')){$('list').querySelector('.on')?.classList.remove('on');el.classList.add('on');$('list').scrollTop=el.offsetTop-65}
+}
+function jump(v){playing=false;hold=0;v=Math.max(0,Math.min(v,L.length-1));i=Math.floor(v);t=T[i]+(v-i)*((T[i+1]||T[i])-T[i]);draw();let [x,y]=screen(position);if(x<15||x>W-15||y<50||y>H-20){cx=position[0];cy=position[1];dirty=true;draw()}}
+function frame(now){if(playing&&now>=hold&&Number.isFinite(last)){t+=Math.min(.15,(now-last)/1000)*+$('rate').value;if(t>=T[i+1]){t=T[++i];hold=now+850;if(i===L.length-1)playing=false}draw()}last=now;requestAnimationFrame(frame)}
+$('play').onclick=()=>{if(i===L.length-1)jump(0);playing=!playing;draw()}
+$('reset').onclick=()=>jump(0);$('prev').onclick=()=>jump(i-1);$('forward').onclick=()=>jump(i+1);$('seek').oninput=e=>jump(+e.target.value)
+for(let k=1;k<=100;k++)$('speed').add(new Option(k+'×',k,false,k==30))
+$('rate').oninput=e=>$('speed').value=e.target.value;$('speed').onchange=e=>$('rate').value=e.target.value
+$('fit').onclick=()=>{fit();draw()};$('follow').onclick=()=>{follow=!follow;if(follow){z=Math.max(z,1.35);[cx,cy]=position;dirty=true}else fit();draw()}
+function zoom(s){z=Math.min(12,Math.max(.04,z*s));dirty=true;draw()}
+$('plus').onclick=()=>zoom(1.6);$('minus').onclick=()=>zoom(.625);c.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.22:1/1.22)}
+let drag;c.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,cx,cy];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(!drag)return;let [x,y,a,b]=drag;if(Math.hypot(e.offsetX-x,e.offsetY-y)>4){follow=false;cx=a-(e.offsetX-x)/z;cy=b+(e.offsetY-y)/z;dirty=true;draw()}}
+c.onpointercancel=()=>drag=null;c.onpointerup=e=>{let p=[e.offsetX,e.offsetY];if(drag&&dist(p,drag)<5){let d=markers.map(x=>dist(p,x)),m=Math.min(...d);if(m<19)jump(d.indexOf(m))}drag=null}
+function resize(){W=c.clientWidth;H=c.clientHeight;let d=Math.min(devicePixelRatio,2);c.width=bg.width=W*d;c.height=bg.height=H*d;ctx.scale(d,d);b.scale(d,d);if(r){fit();draw()}}
+resize();choose(R[0]);new ResizeObserver(resize).observe(c);requestAnimationFrame(frame)
+async function network(){
+ let response=await fetch('https://tkooya-09.github.io/hwaseong-sia-company/data/hwaseong-roads.json.gz'),{points,ways}=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+ roads=new Path2D;for(let [,w] of ways){let first=true;for(let id of w){let [x,y]=points[id];roads[first?'moveTo':'lineTo']((x-127)*8880,(y-37)*11100);first=false}}
+ dirty=true;draw()
+}
+network().catch(()=>$('credit').prepend('배경 도로 미표시 · '))
+}</script></html>
