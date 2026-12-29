@@ -1,4 +1,6 @@
-const ITEMS=window.studioItems;delete window.studioItems;
+const ITEMS=window.studioItems;
+if(!ITEMS.some(it=>it.id==='hwaseong-commute'))ITEMS.unshift({id:'hwaseong-commute',type:'game',mark:'BUS 27',tag:'통근버스 · 모의 운행',title:'화성 통근버스 길잡이',desc:'길잡이 HTML을 열어 출퇴근 버스를 1~100배속으로 따라가세요.',aliases:'단무지 MCP 화성시 버스 시간표 정류장',url:'https://tkooya-09.github.io/commute.html',actionLabel:'노선 살펴보기'});
+delete window.studioItems;
 const labels={council:"의회",all:'전체',platform:'플랫폼',webtoon:'웹툰',video:'영상',music:'음악',kids:'어린이 게임',game:'게임',favorites:'즐겨찾기',press:'언론보도',guestbook:'방명록'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -103,7 +105,7 @@ const platformDefault=current==='platform' && (sortMode==='default' || sortMode=
 if (platformDefault) list.sort((a,b)=>(b.addedOn || '').localeCompare(a.addedOn || ''));
 if(sortMode==='popular' || (sortMode==='default' && !platformDefault))list.sort((a,b)=>(viewCounts[b.id]||0)-(viewCounts[a.id]||0));
 if((current==='kids'||current==='game')&&(sortMode==='default'||!sortMode)){
- const order=['sia-sketch','sia-park','color','sia-blocks','sia-friends','sia-eco','sia-dino','sia-fauna','sia-garden','sia-racing','hwaseong-sia-company','explore','hwaseong-tourism'];
+ const order=['hwaseong-commute','sia-sketch','sia-park','color','sia-blocks','sia-friends','sia-eco','sia-dino','sia-fauna','sia-garden','sia-racing','hwaseong-sia-company','explore','hwaseong-tourism'];
  const rank=id=>order.includes(id)?order.indexOf(id):order.length;
  list.sort((a,b)=>rank(a.id)-rank(b.id));
 }
