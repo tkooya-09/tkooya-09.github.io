@@ -1,9 +1,10 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅴ</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅵ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
-#stage{background-color:#061527;background-image:linear-gradient(180deg,#00091b42,transparent 20%,#0012230d 64%,#010d20a8),var(--lake);background-position:center;background-size:cover;background-repeat:no-repeat}
-#stage canvas{filter:drop-shadow(0 0 7px #9ee5ff31)}
+#stage{background-color:#061527;background-image:linear-gradient(180deg,#0207217d,#0c12395c 20%,#070c2d80 64%,#01071bb8),var(--lake);background-position:center;background-size:cover;background-repeat:no-repeat}
+#stage:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#05091d,#0a1b3d 48%,#130d26);opacity:var(--haze,0);pointer-events:none}
+#stage canvas{position:relative;filter:drop-shadow(0 0 7px #9ee5ff31)}
 header,footer{text-shadow:0 1px 6px #000}
 @media(min-aspect-ratio:16/9){#stage{background-size:100% 100%,auto 100%}}
 @media(max-height:520px){header{top:8px}footer{bottom:7px}#msg{display:none}button{min-height:36px}strong{font-size:16px}}
@@ -12,7 +13,7 @@ header,footer{text-shadow:0 1px 6px #000}
 @media(max-width:460px){footer{gap:5px}button,select{padding:0 8px;font-size:12px}#msg{font-size:11px}}
 @media(max-width:390px){small{letter-spacing:1px}strong{letter-spacing:1px}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅴ</small><strong>빛의 춤 · 월하연</strong></div><span id=status>● AUTO</span><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅵ</small><strong>월하연 · 달의 잔영</strong></div><span id=status>● AUTO</span><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -22,11 +23,14 @@ const {sin,cos,PI,abs}=Math,vec=(...a)=>new T.Vector3(...a),scene=new T.Scene(),
 let renderer
 try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch(e){msg.textContent='WebGL 2를 지원하는 Chrome에서 열어 주세요.';throw e}
 stage.append(renderer.domElement)
-let closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(4.85,2.14/camera.aspect));if(closeView){camera.position.set(0,1.73,Math.max(.93,.48/camera.aspect))}camera.lookAt(0,closeView?1.76:1.10,0);camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight)}
+let opening=true,closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(4.85,2.14/camera.aspect));if(closeView){camera.position.set(0,1.73,Math.max(.93,.48/camera.aspect))}camera.lookAt(0,closeView?1.76:1.10,0);camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight)}
 onresize=size;size()
-$('#zoom').onclick=()=>{closeView=!closeView;$('#zoom').textContent=closeView?'전체 보기':'가까이';size()}
-function light(c,x,y,z,i){let a=new T.DirectionalLight(c,i);a.position.set(x,y,z);scene.add(a)}
-light(0xfff0e5,-2,3,4,1.61);light(0x9ad9ff,2,2,-2,2.1);scene.add(new T.HemisphereLight(0xebfbff,0xc19992,1.43))
+$('#zoom').textContent='전체 보기';$('#zoom').onclick=()=>{closeView=opening?false:!closeView;opening=false;stage.style.setProperty('--haze','0');$('#zoom').textContent=closeView?'전체 보기':'가까이';size()}
+function light(c,x,y,z,i){let a=new T.DirectionalLight(c,i);a.position.set(x,y,z);scene.add(a);return a}
+const keyLight=light(0xffe6e5,-3,3,2,.95),rimLight=light(0x82e4ff,2,1,-2,4.9)
+light(0xb4acff,-3,1,-2,3.7)
+scene.add(new T.HemisphereLight(0xd8deff,0x59538f,.82))
+light(0xffdeee,1,0,4,.51)
 const world=new T.Group();scene.add(world)
 const palettes=[['#234582','#67d3d8','#ffe2b9','달빛'],['#732cff','#ff53b0','#ffebbc','보랏빛'],['#d6370b','#ffab33','#fffad2','금빛']]
 let pal=0,t=0,model,paused=false,yaw=0,drag,live=false,pose=null,seen=-1e5
@@ -39,7 +43,7 @@ function orb(p,x,y,z,w,h,d){let o=new T.Mesh(new T.SphereGeometry(1,28,24),metal
 function spirit(){
  const root=group(world),body=group(root),head=group(body,0,1.788),joints=[]
  const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
- const skin=mat(0xffcfb8),hair=mat(0x201723,.52),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x073b5a,.29,.37),gold=mat(0xffce86,.36,.23),jade=new T.MeshBasicMaterial({color:0x8dfff5})
+ const skin=mat(0xffcfb8),hair=mat(0x171832,.42),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x141c44,.32,.34),gold=mat(0xfbe3b7,.31,.24),jade=new T.MeshBasicMaterial({color:0x8dfff5})
  function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;return o}
  function curve(p,m,r,...points){const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(x=>vec(...x))),14,r,6,false),o=new T.Mesh(g,m);p.add(o);return o}
  // Smooth cross sections along each segment, with independent depth and forward offsets.
@@ -132,7 +136,7 @@ function spirit(){
  surface(head,hair,120,44,(u,v)=>cap(2*PI*u,v))
  surface(head,hair,120,4,(u,v)=>{let [x,y,z]=cap(2*PI*u,0);return [x*(.77+.23*v),y+.006*(v-1),z*(.77+.23*v)]})
  // A swept fringe built from tapered curved locks. Each follows its own path.
- const thread=mat(0x493441,.54),chestnut=mat(0x2e1f2b,.51)
+ const thread=mat(0x7789af,.39),chestnut=mat(0x333858,.42)
  const locks=[]
  function lock(path,width,m,drift=0){
   const line=new T.CatmullRomCurve3(path.map(p=>vec(...p)))
@@ -150,7 +154,7 @@ function spirit(){
   const q=j*PI/22
   curve(head,j%4?chestnut:thread,.00042,...Array.from({length:12},(_,k)=>cap(q,.01+k*.081,.004)))
  }
- bead(head,hair,0,.092,-.125,.069,.071,.069)
+ bead(head,hair,0,.044,-.084,.086,.094,.086)
  for(let s of [-1,1]){
   for(let i=0;i<7;i++){
    const k=i/6
@@ -181,7 +185,7 @@ function spirit(){
   surface(eye,crease,64,2,(u,v)=>[u,v,0])
   surface(eye,rim,64,2,(u,v)=>[u,v,0])
   surface(eye,lash,64,2,(u,v)=>[u,v,0])
-  const brown=new T.Color(0x73412a),pupil=new T.Color(0x241727),cream=new T.Color(0xf3dfd6)
+  const brown=new T.Color(0x4b93a9),pupil=new T.Color(0x241727),cream=new T.Color(0xf3dfd6)
   const eyeTint=new T.Color(),sparkle=new T.Color(0xfffaf0)
   if(s<0)for(const child of eye.children){const a=child.geometry.index.array;for(let i=0;i<a.length;i+=3)[a[i],a[i+1]]=[a[i+1],a[i]]}
   eyes.push((open,gaze)=>{
@@ -220,8 +224,41 @@ function spirit(){
   curve(head,gold,.001,[s*.099,-.050,-.009],[s*.102,-.071,-.009],[s*.104,-.089,-.009])
   bead(head,jade,s*.104,-.09,-.009,.004,.006,.004)
  }
+ // Silver strands anchored at the nape and swept behind the shoulders.
+ const ice=mat(0xb0d3ef,.33,.22),indigo=mat(0x283255,.52)
+ const star=new T.MeshBasicMaterial({color:0xffedbf}),mist=new T.MeshBasicMaterial({color:0xb2f6ff})
+ for(let s of [-1,1]){
+  for(let j=0;j<11;j++){
+   const k=j/10
+   lock([[s*.047,.073,-.072],[s*(.051+.041*k),-.016,-.086],
+    [s*(.044+.076*k),-.14,-.135],[s*(.062+.088*k),-.27,-.175],
+    [s*(.045+.18*k),-.43-.07*sin(j*2),-.237],[s*(.15+.15*k),-.59-.12*cos(j),-.34]],
+    j%4===3?.002:.023,j%4===3?ice:j%2?hair:indigo,s*(3.5+3*k))
+  }
+  for(let j=0;j<4;j++){
+   let q=.15+j*.115
+   lock([[s*.079,.06,.08],[s*(.098+j*.003),-.016,.041],
+    [s*(.109+j*.004),-.129,.027],[s*(.134+j*.013),-.183-.014*j,.045],
+    [s*(.11+j*.017),-.246-.015*sin(j*5),.096]],
+    j===2?.0011:.004,j===2?ice:thread,s*(1+q*2))
+  }
+  // A silver fillet ending in a falling star at the brow.
+  curve(head,ice,.0011,[0,.039,front(0,.039)+.003],[s*.036,.054,.105],[s*.071,.069,.09],[s*.098,.075,.061])
+  for(let j=0;j<6;j++){
+   const x=s*(.044+.005*j),y=-.021+.00042*j*j
+   bead(head,j%2?mist:star,x,y,front(x,y)+.001,.0009,.0009,.0009)
+  }
+  for(let j=0;j<3;j++){
+   let x=s*(.107+j*.007),y=.034-.014*j
+   curve(head,ice,.00063,[s*.09,.077,.07],[x,.05,.065],[x,y-.075,.04])
+   bead(head,j%2?star:mist,x,y-.075,.04,.0019,.005,.0019)
+  }
+ }
+ bead(head,star,0,.036,front(0,.036)+.004,.0022,.011,.002)
+ bead(head,star,0,.036,front(0,.036)+.004,.007,.0017,.002)
+ bead(head,mist,0,.022,front(0,.022)+.002,.0015,.0015,.0015)
  // Pearl and shell lotus hairpin at one temple.
- const shell=mat(0xffdce0,.36,.05),pearl=mat(0xfff7e9,.31,.12)
+ const shell=mat(0xbbe5ff,.36,.05),pearl=mat(0xfff7e9,.31,.12)
  function pin(x,y,z,r){
   const pin=group(head,x,y,z);pin.rotation.y=.53
   for(let i=0;i<6;i++){
@@ -241,7 +278,7 @@ function spirit(){
  form(body,jade,[[1.204,.13,.096],[1.21,.13,.097]])
  // Opaque pleated underskirt, anchored to the waist underneath the light veils.
  const satin=mat(0xffffff,.42,.17);satin.vertexColors=true;satin.side=T.DoubleSide
- const lining=group(body,0,1.184,0),deep=new T.Color(0x102447),teal=new T.Color(0x13848c),trim=new T.Color(0xecc28c)
+ const lining=group(body,0,1.184,0),deep=new T.Color(0x171339),teal=new T.Color(0x396897),trim=new T.Color(0xecc28c)
  function pleat(u,v,phase,flare){
   let a=-2*PI*u+.27*v+.12*v*sin(phase),fold=cos(20*a+v*.9)
   let r=.136+.12* Math.sin(v*PI*.85)+(.22+.12*flare)*v**1.6+.029*fold*v
@@ -284,12 +321,12 @@ function spirit(){
  const look=(o,g)=>{
   eyes.forEach(update=>update(o,g))
   for(const [lock,d] of locks)lock.rotation.z=d*.021*sin(t*1.7+d)
-  const smile=.5+.5*sin(t*.68),breath=.5+.5*cos(t*1.53)
+  const smile=.18+.18*sin(t*.68),breath=.5+.5*cos(t*1.53)
   for(const [i,x,y,z,corner,lip] of animated){
    points.setXYZ(i,x*(1+.028*corner*smile),y+.0022*corner*smile-.00075*lip*breath,z+.00048*lip*breath)
   }
   points.needsUpdate=true
- };look(.9,0)
+ };look(.02,0)
  return {root,body,head,joints,look,flow,dispose(){root.traverse(o=>{o.geometry?.dispose();if(o.material&&o.material!==metal)o.material.dispose()});root.removeFromParent()}}
 }
 model=spirit();pick.hidden=true
@@ -302,7 +339,7 @@ const hands=[[],[]],lines=[]
 for(let side=0;side<2;side++)for(let j=0;j<10;j++){
  const g=new T.BufferGeometry(),a=new Float32Array(96*3)
  g.setAttribute('position',new T.BufferAttribute(a,3))
- let line=new T.Line(g,new T.LineBasicMaterial({transparent:true,opacity:j===0?.83:.22,depthWrite:false,blending:T.AdditiveBlending}))
+ let line=new T.Line(g,new T.LineBasicMaterial({transparent:true,opacity:j===0?.48:.106,depthWrite:false,blending:T.AdditiveBlending}))
  line.frustumCulled=false;world.add(line);lines.push({side,j,g,line})
 }
 function trails(){
@@ -386,7 +423,7 @@ function blend(o,k,d,r){let a=d-o[k];o[k]+=Math.atan2(sin(a),cos(a))*r}
 let freezeAngle=0,last=0
 // Four eight-second phrases. Quintic turn easing keeps velocity continuous at the seams.
 const smooth=x=>{x=T.MathUtils.clamp(x,0,1);return x*x*x*(10+x*(-15+6*x))}
-const phases=['숨결','너울','회전','여운']
+const phases=['달맞이','물안개','월식','잔영']
 function score(t){
  const q=t%32,b=q*PI/4,turn=smooth((q-16)/3.8)+smooth((q-21)/2.8)
  const fan=smooth((q-5)/4)-smooth((q-13)/3),spin=smooth((q-14)/3)-smooth((q-23)/2)
@@ -439,7 +476,7 @@ function blossom(){
   dummy.rotation.set(a,1.4*a,p.phase+age)
   dummy.scale.setScalar(p.w*smooth(age/.15)*(1-smooth((f-.64)/.36))*smooth(dummy.position.y/.14))
   dummy.updateMatrix();petals.setMatrixAt(count,dummy.matrix)
-  petals.setColorAt(count++,new T.Color(p.phase<3.6?0xffa7bd:0xffdec6).lerp(uni.c.value,.18))
+  petals.setColorAt(count++,new T.Color(p.phase<3.6?0xb2caff:0xffdeba).lerp(uni.c.value,.18))
  }
  petals.count=count;petals.instanceMatrix.needsUpdate=true
  if(petals.instanceColor)petals.instanceColor.needsUpdate=true
@@ -447,6 +484,61 @@ function blossom(){
   let age=t-(ring.userData.start??-10)
   ring.visible=age>=0&&age<2.55
   if(ring.visible){ring.scale.setScalar(.06+.85*age);ring.material.color.copy(uni.c.value);ring.material.opacity=.76*(1-age/2.55)**2}
+ }
+}
+
+// Procedural lunar corona, sampled once in linear light.
+function eclipse(){
+ const n=640,data=new Uint8Array(n*n*4)
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=(x/n-.5)*3.4,v=(y/n-.5)*3.4,r=Math.hypot(u,v),a=Math.atan2(v,u)
+  const d=abs(r-1),cut=Math.hypot(u-.084,v+.052)
+  const edge=clamp((1.008-r)*142)*clamp((cut-1.015)*80)
+  const halo=Math.exp(-d*5)*(.078+.043*sin(3*a))+.15*Math.exp(-d*21)
+  const filament=Math.exp(-abs(r-1.061)*290)*.17+Math.exp(-d*165)*.39
+  const ray=Math.max(0,sin(61*a+sin(a*9)*3)*sin(119*a))**4*Math.exp(-d*8)*.085
+  const gold=(.86*edge+filament)*(.58-.39*cos(a-.38)),blue=(halo+ray)*clamp(3.5*(1.67-r))
+  const i=4*(y*n+x)
+  data[i]=255*clamp(gold+.18*blue)
+  data[i+1]=255*clamp(.63*gold+.55*blue)
+  data[i+2]=255*clamp(.25*gold+blue)
+  data[i+3]=255
+ }
+ const tex=new T.DataTexture(data,n,n)
+ tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true
+ const disc=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex,blending:T.AdditiveBlending,depthWrite:false,transparent:true}))
+ scene.add(disc)
+ return disc
+}
+const halo=eclipse()
+const pearls=new T.InstancedMesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({color:0xffebc2,transparent:true,depthWrite:false,blending:T.AdditiveBlending}),96)
+pearls.frustumCulled=false;scene.add(pearls)
+function moonlight(m,c){
+ const center=m.head.getWorldPosition(vec()),breath=.5+.5*cos(t*PI/4)
+ const scale=.237+.044*breath+.07*c.spin
+ halo.position.copy(center);halo.position.z-=.31;halo.position.y+=.012
+ halo.scale.setScalar(3.4*scale)
+ halo.rotation.z=.36*sin(t*.55)+.13*t
+ halo.material.opacity=.32+.36*breath-.21*c.spin
+ pearls.material.opacity=.35+.54*breath
+ for(let i=0;i<pearls.count;i++){
+  const a=i*2.39996+t*(.072+.033*cos(i)),d=scale*(1.06+.13*sin(i*37)+.05*sin(a*4))
+  dummy.position.copy(halo.position);dummy.position.x+=d*cos(a);dummy.position.y+=d*sin(a)
+  dummy.position.z+=.047*sin(i)
+  dummy.rotation.set(0,0,a*.26)
+  const w=.00036+.0015*(.5+.5*cos(t*2.5+i*91))**4
+  dummy.scale.set(w,w*(i%6?1:3.7),w);dummy.updateMatrix();pearls.setMatrixAt(i,dummy.matrix)
+ }
+ pearls.instanceMatrix.needsUpdate=true
+ keyLight.intensity=.86+.37*(1-breath)
+ rimLight.intensity=3.1+2.3*breath+2*c.spin
+ if(opening){
+  const k=smooth((t-1.4)/6.3)
+  stage.style.setProperty("--haze",String(.84*(1-k)))
+  camera.position.set(0,T.MathUtils.lerp(1.73,1.05,k),T.MathUtils.lerp(Math.max(1.06,.59/camera.aspect),Math.max(4.85,2.14/camera.aspect),k))
+  camera.lookAt(0,T.MathUtils.lerp(1.76,1.10,k),0)
+  if(k>=1){opening=false;$('#zoom').textContent='가까이'}
  }
 }
 
@@ -462,13 +554,13 @@ function frame(now){
  m.body.position.y=0
  const lean=p?Math.atan((p[11].y-p[12].y)/(p[11].x-p[12].x||.001))*.65:c.tilt
  blend(m.body.rotation,'z',lean,r)
- m.head.rotation.y=.29*sin(b+.25)+.12*fan-.24*spin*sin(2*b)
+ m.head.rotation.y=-.32*cos(b*.5)+.22*sin(b+.25)+.12*fan-.24*spin*sin(2*b)
  m.head.rotation.z=.055*cos(b)-m.body.rotation.z*.62
- m.head.rotation.x=.05+.08*cos(b)+.21*end
+ m.head.rotation.x=.07+.076*cos(b)+.21*end
  m.flow(2*b,spin)
  const blinkTime=t%13.6
  const blink=Math.max(...[2.7,6.25,6.64,11.58].map(at=>Math.exp(-Math.pow((blinkTime-at)/(blinkTime<at?.063:.116),2))))
- m.look((1-blink)*(1-end)*(.81+.13*sin(b)),.0024*reach-.0015*cos(2*b))
+ m.look((1-blink)*(1-end)*(.04+.66*smooth((1-cos(b))*.5)),.0024*reach-.0015*cos(2*b))
  for(let {s,arm,elbow,leg,knee,wrist,foot} of m.joints){
   const i=(s===1)!==Boolean(p&&p[11].x<p[12].x)?11:12
   const a=angle(p,i,i+2,s*c.arm(s)),fore=angle(p,i+2,i+4,a+s*c.bend(s))
@@ -496,7 +588,7 @@ function frame(now){
   for(let v of veils)if(v.s===s)drape(s,v.l,v.g,w,Math.max(.72,w.y),dt)
  }
  blossom()
- trails();skirt(t);
+ moonlight(m,c);trails();skirt(t);
  for(let i=0;i<N;i++){let j=i*4,u=seed[j],v=seed[j+1],w=seed[j+2],h=seed[j+3],a=u*PI*2+t*(.32+.18*h),x,y,z
  if(i<1500){x=(u-.5)*10;y=((v+t*.024)%1)*5-1;z=-w*4}
  else if(i<2800){let rad=.31+w**3*1.25;x=rad*cos(a);z=rad*sin(a)-.2;y=1.14+.41*sin(2*a+t)+.14*cos(4*a)+.3*(v-.5)+.24*rad}
