@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅳ</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅴ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
@@ -12,7 +12,7 @@ header,footer{text-shadow:0 1px 6px #000}
 @media(max-width:460px){footer{gap:5px}button,select{padding:0 8px;font-size:12px}#msg{font-size:11px}}
 @media(max-width:390px){small{letter-spacing:1px}strong{letter-spacing:1px}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅳ</small><strong>빛의 춤 · 월하연</strong></div><span id=status>● AUTO</span><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅴ</small><strong>빛의 춤 · 월하연</strong></div><span id=status>● AUTO</span><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -37,9 +37,9 @@ const metal=new T.ShaderMaterial({uniforms:uni,vertexShader:'varying vec3 n;void
 function group(parent,x=0,y=0,z=0){let o=new T.Group;parent.add(o);o.position.set(x,y,z);return o}
 function orb(p,x,y,z,w,h,d){let o=new T.Mesh(new T.SphereGeometry(1,28,24),metal);o.position.set(x,y,z);o.scale.set(w,h,d);p.add(o);return o}
 function spirit(){
- const root=group(world),body=group(root),head=group(body,0,1.794),joints=[]
+ const root=group(world),body=group(root),head=group(body,0,1.788),joints=[]
  const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
- const skin=mat(0xf5bfa6),hair=mat(0x171326,.49),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x073b5a,.29,.37),gold=mat(0xffce86,.36,.23),jade=new T.MeshBasicMaterial({color:0x8dfff5})
+ const skin=mat(0xffcfb8),hair=mat(0x201723,.52),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x073b5a,.29,.37),gold=mat(0xffce86,.36,.23),jade=new T.MeshBasicMaterial({color:0x8dfff5})
  function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;return o}
  function curve(p,m,r,...points){const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(x=>vec(...x))),14,r,6,false),o=new T.Mesh(g,m);p.add(o);return o}
  // Smooth cross sections along each segment, with independent depth and forward offsets.
@@ -55,19 +55,19 @@ function spirit(){
  const o=new T.Mesh(g,m);p.add(o);return o
  }
  // Continuous porcelain portrait. Local coordinates use metres.
- head.scale.setScalar(.984)
+ head.scale.set(.99,.946,.98)
  const eyes=[]
  const G=(x,y,w,h)=>Math.exp(-((x/w)**2+(y/h)**2))
  function profile(y){
-  const r=Math.sqrt(Math.max(0,1-(y/.135)**2)),jaw=1-.10/(1+Math.exp((y+.091)*62))
+  const r=Math.sqrt(Math.max(0,1-(y/.135)**2)),jaw=1-.165/(1+Math.exp((y+.077)*59))
   return [.093*r*jaw,.112*r,.085/(1+Math.exp((y+.112)*45))-.005]
  }
  function relief(x,y){
   const u=abs(x)
-  return .014*G(x,y+.021,.013,.041)+.016*G(x,y+.047,.012,.009)
-  +.0085*G(u-.014,y+.05,.007,.006)-.002*G(u-.010,y+.053,.004,.003)
-  -.005*G(u-.038,y+.004,.025,.017)+.003*G(u-.039,y-.014,.028,.012)
-  +.005*G(u-.050,y+.028,.032,.026)+.0055*G(x,y+.078,.033,.019)+.009*G(x,y+.11,.032,.021)
+  return .011*G(x,y+.021,.013,.041)+.012*G(x,y+.044,.012,.009)
+  +.006*G(u-.012,y+.047,.007,.006)-.002*G(u-.010,y+.053,.004,.003)
+  -.0022*G(u-.038,y+.004,.025,.017)+.003*G(u-.039,y-.014,.028,.012)
+  +.0064*G(u-.050,y+.028,.032,.026)+.0055*G(x,y+.078,.033,.019)+.009*G(x,y+.11,.032,.021)
   +.001*G(u-.004,y+.064,.003,.009)+.003*G(x,y+.085,.018,.005)+.0026*G(u-.006,y+.075,.013,.005)-.0018*G(x,y+.094,.02,.005)
  }
  function front(x,y){let [a,b,z]=profile(y);return z+b*Math.sqrt(Math.max(0,1-(x/a)**2))+relief(x,y)}
@@ -105,15 +105,17 @@ function spirit(){
   }
   for(let i=0;i<points.count;i++){
    const x=points.getX(i),y=points.getY(i),z=points.getZ(i)
-   const X=388+x*3170,Y=294-y*3800+Math.max(0,-y-.085)*-1140
+   const X=388+x*3170,Y=294-y*4040+Math.max(0,-y-.079)*-1650+15*G(abs(x)-.028,y+.073,.012,.012)
    let fade=T.MathUtils.smoothstep(z,.025,.068)*(1-T.MathUtils.smoothstep(abs(X-388),222,274))*(1-T.MathUtils.smoothstep(Y,695,740))*T.MathUtils.smoothstep(Y,34,110)
    if(!fade)continue
    c.copy(read(X,Y))
    // Preserve the brow and cheeks while leaving the articulated eyes unobstructed.
    let d=abs(X-387),cover=T.MathUtils.smoothstep(d,56,77)*(1-T.MathUtils.smoothstep(d,191,221))*T.MathUtils.smoothstep(Y,262,283)*(1-T.MathUtils.smoothstep(Y,332,353))
    if(cover>0)c.lerp(read(X,265+.22*(Y-286)),cover)
-   const weight=.69+.18*G(x,y+.079,.036,.014)+.16*G(x,y+.052,.022,.009)
-   c.multiplyScalar(1.13).lerp(skin.color,1-Math.min(1,weight)*fade)
+   const weight=.51+.45*G(x,y+.074,.036,.014)+.06*G(x,y+.049,.022,.009)+.26*G(abs(x)-.038,y-.017,.039,.009)
+   c.multiplyScalar(1.16).lerp(skin.color,1-Math.min(1,weight)*fade)
+   c.lerp(new T.Color(0xff978d),.24*G(abs(x)-.052,y+.03,.027,.017)*fade)
+   c.lerp(new T.Color(0xb22e47),.31*G(x,y+.075,.023,.007)*fade)
    colors.setXYZ(i,c.r,c.g,c.b)
   }
   colors.needsUpdate=true
@@ -129,14 +131,45 @@ function spirit(){
  }
  surface(head,hair,120,44,(u,v)=>cap(2*PI*u,v))
  surface(head,hair,120,4,(u,v)=>{let [x,y,z]=cap(2*PI*u,0);return [x*(.77+.23*v),y+.006*(v-1),z*(.77+.23*v)]})
- function crown(q){return cap(q-.16,.245,.035)}
- curve(head,gold,.003,...Array.from({length:19},(_,j)=>crown((j-9)*.135)))
- const thread=mat(0x39314c,.44,.2)
- for(let j=0;j<32;j++){
-  const q=j*PI/16
-  curve(head,j%8===3?gold:thread,j%8===3?.0011:.00065,...Array.from({length:10},(_,k)=>cap(q,.015+k*.085,.006)))
+ // A swept fringe built from tapered curved locks. Each follows its own path.
+ const thread=mat(0x493441,.54),chestnut=mat(0x2e1f2b,.51)
+ const locks=[]
+ function lock(path,width,m,drift=0){
+  const line=new T.CatmullRomCurve3(path.map(p=>vec(...p)))
+  const holder=group(head)
+  surface(holder,m,10,32,(u,v)=>{
+   const p=line.getPoint(v),d=line.getTangent(v),a=u*PI*2
+   const r=width*(.76+.36*sin(PI*v))*Math.pow(1-v,.55)+.00004
+   const w=vec(-d.y,d.x,0).normalize(),n=vec().crossVectors(w,d)
+   p.addScaledVector(w,r*cos(a)).addScaledVector(n,r*.54*sin(a))
+   return [p.x,p.y,p.z]
+  })
+  if(drift)locks.push([holder,drift])
  }
- bead(head,hair,0,.124,-.101,.081,.078,.082)
+ for(let j=0;j<44;j++){
+  const q=j*PI/22
+  curve(head,j%4?chestnut:thread,.00042,...Array.from({length:12},(_,k)=>cap(q,.01+k*.081,.004)))
+ }
+ bead(head,hair,0,.092,-.125,.069,.071,.069)
+ for(let s of [-1,1]){
+  for(let i=0;i<7;i++){
+   const k=i/6
+   lock([[-.014+s*k*.038,.124,.059],[s*(.029+.038*k),.094,.099-.017*k],
+    [s*(.058+.032*k),.058-.007*k,.09-.032*k],[s*(.083+.017*k),.016,.059-.038*k],
+    [s*(.091+.012*k),-.006-.015*k,.038-.027*k],[s*(.086+.014*k+.005*cos(2*i)),-.04-.027*k+.009*sin(4*i),.036-.051*k+.004*sin(2*i)]],
+    .0115,i%3?hair:chestnut,s*(1-k))
+  }
+  for(let i=0;i<6;i++){
+   let k=i/5
+   lock([[-.013,.114,.079],[s*(.016+.035*k),.086,.105],[s*(.046+.029*k),.055,.099-.024*k],
+    [s*(.061+.026*k),.034-.029*k,.086-.029*k],[s*(.067+.019*k),.018-.052*k,.076-.022*k]],
+    .00042,i%2?thread:chestnut,s)
+  }
+ }
+ for(let j=0;j<8;j++){
+  const f=j/7
+  lock([[-.011,.112,.082],[-.029-.016*f,.078,.106],[-.046-.017*f,.058,.102-.01*f],[-.066-.014*f,.037+.016*f,.081-.01*f],[-.075-.008*f,.01+.01*cos(j*2),.064-.008*f]],.001+f*.002,j%3?hair:chestnut)
+ }
  for(let s of [-1,1]){
   // Almond-shaped eyelids and a cornea sharing the underlying facial relief.
   const eye=group(head),sclera=mat(0xffffff,.39)
@@ -148,7 +181,7 @@ function spirit(){
   surface(eye,crease,64,2,(u,v)=>[u,v,0])
   surface(eye,rim,64,2,(u,v)=>[u,v,0])
   surface(eye,lash,64,2,(u,v)=>[u,v,0])
-  const brown=new T.Color(0x6e4028),pupil=new T.Color(0x241727),cream=new T.Color(0xf3dfd6)
+  const brown=new T.Color(0x73412a),pupil=new T.Color(0x241727),cream=new T.Color(0xf3dfd6)
   const eyeTint=new T.Color(),sparkle=new T.Color(0xfffaf0)
   if(s<0)for(const child of eye.children){const a=child.geometry.index.array;for(let i=0;i<a.length;i+=3)[a[i],a[i+1]]=[a[i+1],a[i]]}
   eyes.push((open,gaze)=>{
@@ -156,21 +189,21 @@ function spirit(){
     const pos=g.attributes.position,col=g.attributes.color
     for(let k=0;k<pos.count;k++){
      const u=k%65/64,v=Math.floor(k/65)/(lid?2:20)
-     const x=s*(.020+.038*u),arch=sin(PI*u)**.8
-     const seam=-.009+.006*u-.003*sin(PI*u)
-     const upper=seam+.012*arch*open
+     const x=s*(.017+.043*u),arch=sin(PI*u)**.8
+     const seam=-.011+.004*u-.003*sin(PI*u)
+     const upper=seam+.015*arch*open
      const y=lid===1?upper+.0024*arch*(v-.4)
       :lid===2?upper+arch*(.0036+.00066*v)*(.32+.68*open)
       :lid===3?seam+(.0011*v-.002)*arch*open
       :lid===4?upper+arch*v*(.0014+.0021*u)*(.5+.5*cos(PI*32*u))**4*open
-      :seam+(.013*v-.001)*arch*open
+      :seam+(.016*v-.001)*arch*open
      const xx=x+(lid===4?s*.0024*v*arch:0)
      pos.setXYZ(k,xx,y,front(xx,y)+(lid?.00125:.0009)+.0014*arch+(lid===4?.001*v:0))
      if(!lid){
-      let dx=x-s*.038-gaze,dy=y+.004,d=Math.hypot(dx,dy)
-      let c=eyeTint.copy(cream).lerp(brown,T.MathUtils.smoothstep(.0087-d,0,.002))
-      if(d<.0087)c.lerp(pupil,Math.max(.15,T.MathUtils.smoothstep(.0043-d,0,.002),T.MathUtils.smoothstep(d,.006,.008)))
-      c.multiplyScalar((.94-.52*v**4)*(.72+.28*arch)).lerp(sparkle,G(dx+.0028,dy-.002,.00165,.00165))
+      let dx=x-s*.038-gaze,dy=y+.005,d=Math.hypot(dx,dy)
+      let c=eyeTint.copy(cream).lerp(brown,T.MathUtils.smoothstep(.010-d,0,.002))
+      if(d<.010)c.lerp(pupil,Math.max(.15,T.MathUtils.smoothstep(.0043-d,0,.002),T.MathUtils.smoothstep(d,.007,.0098)))
+      c.multiplyScalar((.94-.52*v**4)*(.72+.28*arch)).lerp(sparkle,G(dx+.0032,dy-.003,.0022,.0022))
       col.setXYZ(k,c.r,c.g,c.b)
      }
     }
@@ -183,23 +216,25 @@ function spirit(){
   bead(ear,mat(0xcc8776),0,.002,.006,.007,.014,.0025)
   curve(ear,skin,.0021,[-s*.005,-.007,.008],[s*.003,.003,.009],[0,.011,.008])
   curve(ear,skin,.0023,[-s*.009,.005,.006],[-s*.004,.019,.005],[s*.008,.016,.004],[s*.011,.003,.004],[s*.006,-.013,.004])
-  bead(head,gold,s*.099,-.050,-.009,.007,.007,.007)
+  bead(head,gold,s*.099,-.050,-.009,.004,.004,.004)
   curve(head,gold,.001,[s*.099,-.050,-.009],[s*.102,-.071,-.009],[s*.104,-.089,-.009])
-  bead(head,jade,s*.104,-.091,-.009,.005,.013,.005)
-  curve(head,gold,.0019,...Array.from({length:11},(_,j)=>cap(s*j*.145,.026,.015)))
+  bead(head,jade,s*.104,-.09,-.009,.004,.006,.004)
  }
- // Lotus diadem, alternating enamel and gold leaves.
- for(let j=-4;j<=4;j++){
-  const q=j*.30,p=group(head,...crown(q))
-  p.rotation.z=-q*.82;p.rotation.x=-.11
-  const h=.039+.021*cos(q*2)**2
-  for(let k=0;k<2;k++)form(p,k?j%2?ribbon:jade:gold,Array.from({length:17},(_,i)=>{
-   const u=i/16,w=(k?.011:.014)*sin(PI*u)**.86
-   return [h*(k?.08+u*.82:u),w,.48*w,.013*sin(PI*u)+(k?.003:0)]
-  }),16)
+ // Pearl and shell lotus hairpin at one temple.
+ const shell=mat(0xffdce0,.36,.05),pearl=mat(0xfff7e9,.31,.12)
+ function pin(x,y,z,r){
+  const pin=group(head,x,y,z);pin.rotation.y=.53
+  for(let i=0;i<6;i++){
+   let a=i*PI/3+.2
+   bead(pin,i%2?shell:pearl,r*.55*sin(a),r*.55*cos(a),0,r*.30,r*.53,r*.16).rotation.z=-a
+  }
+  bead(pin,gold,0,0,.18*r,.28*r,.28*r,.22*r)
  }
- bead(head,gold,0,.068,front(0,.068),.008,.014,.005)
- bead(head,jade,0,.068,front(0,.068)+.004,.005,.01,.003)
+ pin(.089,.078,.085,.023);pin(.066,.099,.091,.013);pin(.107,.056,.06,.011)
+ for(let j=0;j<9;j++){
+  const q=.12+.103*j
+  bead(head,pearl,...cap(q,.25,.058),.0024,.0024,.0024)
+ }
  form(body,skin,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.058,.053],[1.64,.051,.05],[1.724,.058,.056]])
  form(body,dress,[[.889,.001,.001],[.917,.131,.089],[.981,.177,.129],[1.045,.18,.13],[1.12,.155,.111],[1.194,.127,.092],[1.24,.128,.099],[1.33,.16,.115,.009],[1.395,.182,.135,.012],[1.45,.187,.116],[1.493,.192,.109],[1.54,.148,.091],[1.579,.067,.066]])
  form(body,gold,[[1.175,.135,.101],[1.187,.134,.099],[1.195,.132,.098]])
@@ -248,9 +283,10 @@ function spirit(){
  joints.push({arm,elbow,wrist,leg,knee,foot,s})}
  const look=(o,g)=>{
   eyes.forEach(update=>update(o,g))
+  for(const [lock,d] of locks)lock.rotation.z=d*.021*sin(t*1.7+d)
   const smile=.5+.5*sin(t*.68),breath=.5+.5*cos(t*1.53)
   for(const [i,x,y,z,corner,lip] of animated){
-   points.setXYZ(i,x*(1+.028*corner*smile),y+.00155*corner*smile-.00075*lip*breath,z+.00048*lip*breath)
+   points.setXYZ(i,x*(1+.028*corner*smile),y+.0022*corner*smile-.00075*lip*breath,z+.00048*lip*breath)
   }
   points.needsUpdate=true
  };look(.9,0)
