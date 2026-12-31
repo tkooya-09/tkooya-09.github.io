@@ -1,10 +1,10 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅷ</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅸ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
 #stage{background-color:#061527;background-image:linear-gradient(180deg,#0207217d,#0c12395c 20%,#070c2d80 64%,#01071bb8),var(--lake);background-position:center;background-size:cover;background-repeat:no-repeat}
 #stage:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#05091d,#0a1b3d 48%,#130d26);opacity:var(--haze,0);pointer-events:none}
-#stage canvas{position:relative;filter:drop-shadow(0 0 7px #9ee5ff31)}
+#stage canvas{position:relative;isolation:isolate}
 header,footer{text-shadow:0 1px 6px #000}
 @media(min-aspect-ratio:16/9){#stage{background-size:100% 100%,auto 100%}}
 @media(max-height:520px){header{top:8px}footer{bottom:7px}#msg{display:none}button{min-height:36px}strong{font-size:16px}}
@@ -12,8 +12,11 @@ header,footer{text-shadow:0 1px 6px #000}
 #msg{margin-bottom:5px}footer{padding-bottom:env(safe-area-inset-bottom)}#status{margin-left:auto;font:11px monospace;color:#99fbea;letter-spacing:1px} @media(max-width:600px){footer{gap:6px;left:1%;right:1%}button,select{padding:0 10px;font-size:12px}strong{font-size:18px}small{font-size:9px}#status{font-size:9px}}
 @media(max-width:460px){footer{gap:5px}button,select{padding:0 8px;font-size:12px}#msg{font-size:11px}}
 @media(max-width:390px){small{letter-spacing:1px}strong{letter-spacing:1px}}
+#speed{min-width:80px;padding:4px 10px;line-height:1.3;font-size:12px}#fps{display:block;color:#a1f8eb;font:11px monospace}
+@media(max-width:540px){header{left:2%;right:2%;gap:5px}#speed{min-width:64px;padding:4px}header strong{letter-spacing:0;font-size:15px}header small{letter-spacing:0;font-size:8px}#status{max-width:54px}}
+@media(max-width:350px){#status{display:none}#speed{margin-left:auto}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅷ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅸ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -23,7 +26,38 @@ const {sin,cos,PI,abs}=Math,vec=(...a)=>new T.Vector3(...a),scene=new T.Scene(),
 let renderer
 try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch(e){msg.textContent='WebGL 2를 지원하는 Chrome에서 열어 주세요.';throw e}
 stage.append(renderer.domElement)
-let opening=true,closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(4.85,2.14/camera.aspect));if(closeView){camera.position.set(0,1.73,Math.max(.93,.48/camera.aspect))}camera.lookAt(0,closeView?1.76:1.10,0);camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight)}
+const meter=$('#speed'),reading=$('#fps'),qualityNames=['자동','부드럽게','고화질']
+let paused=false,quality=0,level=2,startSample=0,samples=0,slow=0,fast=0,holdResize=0
+function resolution(){
+ const cap=quality===2?1.6:quality===1?1:[.8,1,1.25,1.5][level]
+ const pixels=quality===2?4200000:quality===1?1250000:2100000
+ renderer.setPixelRatio(Math.min(devicePixelRatio,cap,Math.sqrt(pixels/(innerWidth*innerHeight))))
+ renderer.setSize(innerWidth,innerHeight);if(paused){model.detail();renderer.render(scene,camera)}
+}
+function resetMeter(){
+ startSample=0;samples=slow=fast=0
+ reading.textContent='— FPS'
+}
+meter.onclick=()=>{
+ quality=(quality+1)%3;level=2
+ $('#mode').textContent=qualityNames[quality]
+ resolution();resetMeter()
+}
+function measure(now){
+ if(!startSample||now-startSample>2500){startSample=now;samples=0;return}
+ samples++
+ const span=now-startSample
+ if(span<1000)return
+ const fps=samples*1000/span
+ reading.textContent=Math.round(fps)+' FPS'
+ startSample=now;samples=0
+ if(quality!==0||now<holdResize)return
+ slow=fps<52?slow+1:0;fast=fps>=58?fast+1:0
+ const next=slow>=2?Math.max(0,level-1):fast>=6?Math.min(3,level+1):level
+ if(next!==level){level=next;resolution();holdResize=now+4000;slow=fast=0}
+}
+
+let opening=true,closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(4.85,2.14/camera.aspect));if(closeView){camera.position.set(0,1.73,Math.max(.93,.48/camera.aspect))}camera.lookAt(0,closeView?1.76:1.10,0);camera.updateProjectionMatrix();resolution()}
 onresize=size;size()
 $('#zoom').textContent='전체 보기';$('#zoom').onclick=()=>{closeView=opening?false:!closeView;opening=false;stage.style.setProperty('--haze','0');$('#zoom').textContent=closeView?'전체 보기':'가까이';size()}
 function light(c,x,y,z,i){let a=new T.DirectionalLight(c,i);a.position.set(x,y,z);scene.add(a);return a}
@@ -33,19 +67,64 @@ scene.add(new T.HemisphereLight(0xd8deff,0x59538f,.82))
 light(0xffede8,1,1,4,1.05)
 const world=new T.Group();scene.add(world)
 const palettes=[['#234582','#67d3d8','#ffe2b9','달빛'],['#732cff','#ff53b0','#ffebbc','보랏빛'],['#d6370b','#ffab33','#fffad2','금빛']]
-let pal=0,t=0,model,paused=false,yaw=0,drag,live=false,pose=null,seen=-1e5
+let pal=0,t=0,model,yaw=0,drag,live=false,pose=null,seen=-1e5
 const uni={time:{value:0},a:{value:new T.Color()},b:{value:new T.Color()},c:{value:new T.Color()}}
 function palette(){let p=palettes[pal];['a','b','c'].forEach((k,i)=>uni[k].value.set(p[i]));$('#color').textContent=p[3]}
-palette();$('#color').onclick=()=>{pal=(pal+1)%3;palette()}
+palette();$('#color').onclick=()=>{pal=(pal+1)%3;palette();if(paused){model.detail();renderer.render(scene,camera)}}
 const metal=new T.ShaderMaterial({uniforms:uni,vertexShader:'varying vec3 n;void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 n;uniform vec3 a,b,c;void main(){vec3 v=normalize(n);float f=pow(1.-abs(v.z),2.);float h=pow(max(0.,dot(v,normalize(vec3(-.45,.68,.61)))),12.);gl_FragColor=vec4(a*(.09+.13*abs(v.y))+b*(f+.12*pow(.5+.5*sin(v.y*13.),7.))+c*smoothstep(.55,.68,v.y)+vec3(h*2.+.035+.45*pow(max(0.,-v.x),13.)),1.);}`})
 function group(parent,x=0,y=0,z=0){let o=new T.Group;parent.add(o);o.position.set(x,y,z);return o}
-function orb(p,x,y,z,w,h,d){let o=new T.Mesh(new T.SphereGeometry(1,28,24),metal);o.position.set(x,y,z);o.scale.set(w,h,d);p.add(o);return o}
+function orb(p,x,y,z,w,h,d){let o=new T.Mesh(new T.SphereGeometry(1,w<.01?10:20,w<.01?8:16),metal);o.position.set(x,y,z);o.scale.set(w,h,d);p.add(o);return o}
+// Estimate each surface normal from the four nearest grid samples.
+// PlaneGeometry uses the opposite winding to the parametric meshes.
+function gridNormals(g,width,sign=1){
+ const p=g.attributes.position.array,N=g.attributes.normal,n=N.array,stride=width*3
+ for(let row=0;row<p.length;row+=stride){
+  const up=row?stride:0,down=row+stride<p.length?stride:0
+  for(let i=row;i<row+stride;i+=3){
+   const a=i===row?i:i-3,b=i+3===row+stride?i:i+3,c=i-up,d=i+down
+   const x=p[b]-p[a],y=p[b+1]-p[a+1],z=p[b+2]-p[a+2]
+   const X=p[d]-p[c],Y=p[d+1]-p[c+1],Z=p[d+2]-p[c+2]
+   const nx=y*Z-z*Y,ny=z*X-x*Z,nz=x*Y-y*X
+   const f=sign/Math.sqrt(nx*nx+ny*ny+nz*nz+1e-28)
+   n[i]=nx*f;n[i+1]=ny*f;n[i+2]=nz*f
+  }
+ }
+ N.needsUpdate=true
+}
+// Batch only rigid decorations. Moving locks, pendants and joints stay independent.
+function batchOrnaments(parent){
+ parent.updateWorldMatrix(true,true)
+ const base=parent.matrixWorld.clone().invert(),buckets=new Map()
+ parent.traverse(o=>{
+  if(!o.isMesh||!o.userData.fixed)return
+  for(let a=o.parent;a!==parent;a=a.parent)if(a.userData.moving)return
+  if(!buckets.has(o.material))buckets.set(o.material,[])
+  buckets.get(o.material).push(o)
+ })
+ for(const [mat,parts] of buckets){
+  if(parts.length<2)continue
+  const xyz=[],norm=[],idx=[]
+  for(const part of parts){
+   const g=part.geometry,offset=xyz.length/3
+   g.applyMatrix4(new T.Matrix4().multiplyMatrices(base,part.matrixWorld))
+   for(const a of g.attributes.position.array)xyz.push(a)
+   for(const a of g.attributes.normal.array)norm.push(a)
+   for(const a of g.index.array)idx.push(a+offset)
+   part.removeFromParent();g.dispose()
+  }
+  const combined=new T.BufferGeometry()
+  combined.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+  combined.setAttribute('normal',new T.Float32BufferAttribute(norm,3))
+  combined.setIndex(idx);parent.add(new T.Mesh(combined,mat))
+ }
+}
+
 function spirit(){
  const root=group(world),body=group(root),head=group(body,0,1.763),joints=[]
  const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
  const skin=mat(0xf3cabc),hair=mat(0x171832,.42),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x233669,.32,.34),gold=mat(0xfbe3b7,.31,.24),jade=new T.MeshBasicMaterial({color:0x8dfff5})
- function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;return o}
- function curve(p,m,r,...points){const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(x=>vec(...x))),14,r,6,false),o=new T.Mesh(g,m);p.add(o);return o}
+ function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;o.userData.fixed=true;return o}
+ function curve(p,m,r,...points){const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(x=>vec(...x))),14,r,6,false),o=new T.Mesh(g,m);o.userData.fixed=true;p.add(o);return o}
  // Smooth cross sections along each segment, with independent depth and forward offsets.
  function form(p,m,rows,detail=36){
  const g=new T.BufferGeometry(),pts=[],idx=[]
@@ -56,7 +135,7 @@ function spirit(){
  if(i){let u=(i-1)*detail+j,v=(i-1)*detail+(j+1)%detail;idx.push(u,v,u+detail,v,v+detail,u+detail)}
  }}
  g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(idx);g.computeVertexNormals()
- const o=new T.Mesh(g,m);p.add(o);return o
+ const o=new T.Mesh(g,m);o.userData.fixed=true;p.add(o);return o
  }
  // Continuous porcelain portrait. Local coordinates use metres.
  head.scale.set(.99,.941,.98)
@@ -99,6 +178,18 @@ function spirit(){
     animated.push([i,x,y,z,G(abs(x)-.026,y+.079,.012,.012),G(x,y+.085,.019,.007)])
  }
  const paintedLids=[]
+ // Preserve the full portrait mesh for close views, reuse a sparser
+ // index for distant views. The same attributes drive both meshes.
+ const portraitIndex=geometry.index,sparse=[]
+ for(let v=0;v<226;v+=2)for(let u=0;u<360;u+=2){
+  const i=361*v+u
+  sparse.push(i,i+2,i+722,i+722,i+2,i+724)
+ }
+ const distantIndex=new T.Uint32BufferAttribute(sparse,1)
+ function detail(){
+  const ix=quality===2||camera.position.z<2.65?portraitIndex:distantIndex
+  if(geometry.index!==ix)geometry.setIndex(ix)
+ }
  const portrait=new Image()
  portrait.onload=()=>{
   const canvas=document.createElement('canvas');canvas.width=canvas.height=768
@@ -155,7 +246,7 @@ function spirit(){
       col.setXYZ(i,tint.r,tint.g,tint.b)
      }
     }
-    pos.needsUpdate=true;if(col)col.needsUpdate=true;g.computeVertexNormals();mesh.frustumCulled=false
+    pos.needsUpdate=true;if(col)col.needsUpdate=true;gridNormals(g,65,s);mesh.frustumCulled=false
    }
   })
  }
@@ -238,7 +329,7 @@ function spirit(){
   }
   for(let j=0;j<3;j++){
    let x=s*(.107+j*.007),y=.034-.014*j
-   const pendant=group(head,s*.092,.068,.072);tassels.push([pendant,s,j])
+   const pendant=group(head,s*.092,.068,.072);pendant.userData.moving=true;tassels.push([pendant,s,j])
    const dx=x-s*.092,h=y-.143
    curve(pendant,gold,.00054,[0,0,0],[dx,-.033,.003],[dx,h,-.008])
    bead(pendant,j===1?star:mist,dx,h,-.008,.003,.006,.003)
@@ -308,7 +399,7 @@ function spirit(){
     pos.setXYZ(j*241+i,r*(p[0]*co+p[1]*si)+.064*v*sp,y,r*.81*(p[1]*co-p[0]*si))
    }
   }
-  pos.needsUpdate=true;cloth.computeVertexNormals()
+  pos.needsUpdate=true;gridNormals(cloth,241)
   for(let i=0;i<2;i++){
    pendants[i].rotation.z=.13*sin(phase-.4*i)+flare*.26
    pendants[i].rotation.x=-.1-.13*flare-.05*cos(phase)
@@ -380,7 +471,7 @@ function spirit(){
    const sag=h*(.059+.012*sin(time*1.35+s+z*13))
    pos.setXYZ(n,x+(work.x-x)*w+sag*down.x,y+(work.y-y)*w+sag*down.y,z+(work.z-z)*w+sag*down.z)
   }
-  pos.needsUpdate=true;g.computeVertexNormals()
+  pos.needsUpdate=true;gridNormals(g,U+1)
  }
  // Inner cuff, palm, and four individually curved fingers with an opposed thumb.
  form(elbow,skin,[[-.307,.021,.017],[-.278,.024,.019],[-.19,.032,.028],[-.121,.040,.038]])
@@ -422,13 +513,14 @@ function spirit(){
     const z=tail*(.035*cos(phase+.12*d)-abs(wind)*.35)
     for(let k=j*11;k<(j+1)*11;k++)p.setXYZ(k,rest[k*3]+x,rest[k*3+1]+y,rest[k*3+2]+z)
    }
-   p.needsUpdate=true;g.computeVertexNormals()
+   p.needsUpdate=true;gridNormals(g,11)
   }
   for(const [pivot,s,j] of tassels){
    pivot.rotation.z=.065*sin(2*t+.32*j+s)+wind*1.3
    pivot.rotation.x=.11*cos(t*1.6+.4*j)+.6*wind
   }
  }
+ let previousLid
  const look=(dt=0)=>{
   breeze(dt)
   const q=t%32,step=T.MathUtils.smoothstep
@@ -436,25 +528,34 @@ function spirit(){
   const blink=Math.max(...[5.7,10.1,24.55].map(a=>G(q-a,0,.093,1)))
   const open=wake*(1-blink)*(.82+.06*cos(t*1.28))
   for(const eye of eyes)eye(open,.0019*sin(t*.94)-.002*head.rotation.y)
-  for(const [i,dark,bare,weight] of paintedLids){
+  if(previousLid!==open)for(const [i,dark,bare,weight] of paintedLids){
    const k=weight*step(open,0,.6)
    colors.setXYZ(i,dark.r+(bare.r-dark.r)*k,dark.g+(bare.g-dark.g)*k,dark.b+(bare.b-dark.b)*k)
   }
-  if(paintedLids.length)colors.needsUpdate=true
+  if(paintedLids.length&&previousLid!==open){
+   if(previousLid!==undefined){
+    colors.clearUpdateRanges()
+    colors.addUpdateRange(3*paintedLids[0][0],3*(paintedLids[paintedLids.length-1][0]-paintedLids[0][0]+1))
+   }
+   previousLid=open;colors.needsUpdate=true
+  }
   const smile=.14+.36*wake+.12*sin(t*.68),breath=.5+.5*cos(t*1.53)
   for(const [i,x,y,z,corner,lip] of animated){
    points.setXYZ(i,x*(1+.028*corner*smile),y+.0022*corner*smile-.00075*lip*breath,z+.00048*lip*breath)
   }
+  points.clearUpdateRanges()
+  points.addUpdateRange(3*animated[0][0],3*(animated[animated.length-1][0]-animated[0][0]+1))
   points.needsUpdate=true
  };look()
- return {root,body,head,joints,look,flow,dispose(){root.traverse(o=>{o.geometry?.dispose();if(o.material&&o.material!==metal)o.material.dispose()});root.removeFromParent()}}
+ return {root,body,head,joints,look,flow,detail,dispose(){root.traverse(o=>{o.geometry?.dispose();if(o.material&&o.material!==metal)o.material.dispose()});root.removeFromParent()}}
 }
-model=spirit();pick.hidden=true
+model=spirit();batchOrnaments(model.head);pick.hidden=true
 const silk=new T.ShaderMaterial({uniforms:uni,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`varying vec2 q;varying vec3 n;void main(){q=uv;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 q;varying vec3 n;uniform vec3 a,b,c;uniform float time;
 void main(){float u=q.x,v=q.y,r=pow(1.-abs(normalize(n).z),2.);float k=sin(31.*u+4.*sin(v*5.+time)+time);float f=.5+.46*sin(u*7.+v*3.+time*.65+k*.31);float line=pow(.5+.5*sin(330.*u+k*3.+v*8.),16.);float edge=smoothstep(.984,1.,v)+1.-smoothstep(0.,.012,v);float ripple=.5+.5*sin(13.*v+3.*sin(7.*u+time)+k*.7-time);
 vec3 col=mix(a,b,smoothstep(.1,.95,f*.76+ripple*.24))+c*(r*.52+edge*.8+line*.21+pow(ripple,9.)*.09);gl_FragColor=vec4(col,(.069+.16*r+.038*k+.075*edge)*(1.-.59*v)*smoothstep(0.,.12,u));}`})
+silk.forceSinglePass=true
 const veils=[]
-for(let s of [-1,1])for(let l=0;l<4;l++){let g=new T.PlaneGeometry(1,1,64,24),o=new T.Mesh(g,silk);world.add(o);o.frustumCulled=false;veils.push({s,l,g})}
+for(let s of [-1,1])for(let l=0;l<4;l++){let g=new T.PlaneGeometry(1,1,48,18),o=new T.Mesh(g,silk);world.add(o);o.frustumCulled=false;veils.push({s,l,g})}
 const hands=[[],[]],lines=[]
 for(let side=0;side<2;side++)for(let j=0;j<10;j++){
  const g=new T.BufferGeometry(),a=new Float32Array(96*3)
@@ -478,13 +579,13 @@ function drape(s,l,g,w,h,dt){
  const pos=g.attributes.position,A=pos.array,first=!g.userData.velocity
  const vel=g.userData.velocity??=new Float32Array(A.length)
  const steps=Math.ceil(dt/.014)||1,ds=dt/steps,decay=Math.exp(-7*ds)
- for(let i=0;i<=64;i++){
- const u=i/64,phi=t*1.57-u*5+l*.92+s*.55
+ for(let i=0;i<=48;i++){
+ const u=i/48,phi=t*1.57-u*5+l*.92+s*.55
  const x=.075+u*(Math.abs(w.x)+.23+.081*l),y=1.48+(h-1.48)*u+.115*sin(PI*u)*sin(phi),z=w.z*u-.29+.064*l
- for(let j=0;j<=24;j++){
- const v=j/24,k=3*(j*65+i),q=phi+v*3.2,fold=sin(u*32+v*3+sin(u*15+t)+l)
+ for(let j=0;j<=18;j++){
+ const v=j/18,k=3*(j*49+i),q=phi+v*3.2,fold=sin(u*32+v*3+sin(u*15+t)+l)
  const X=s*(x+v*(.07+u*(.34+.26*sin(q)+.078*fold))),Y=Math.max(.012,y-v*(.96-.093*l+.21*sin(q+u*6)+.046*fold)+.04*sin(15*v+phi)*v),Z=z+.085*sin(phi+u*14)+v*(.29*cos(q)+.174*fold)-.12*(1-u)
- if(first||!j){pos.setXYZ(j*65+i,X,Y,Z);continue}
+ if(first||!j){pos.setXYZ(j*49+i,X,Y,Z);continue}
  const stiff=110-81*v
  for(let n=0;n<steps;n++){
  vel[k]=(vel[k]+ds*stiff*(X-A[k]))*decay
@@ -492,11 +593,11 @@ function drape(s,l,g,w,h,dt){
  vel[k+2]=(vel[k+2]+ds*stiff*(Z-A[k+2]))*decay
  for(let m=k;m<k+3;m++)A[m]+=vel[m]*ds
  }
- let dx=A[k]-A[k-195],dy=A[k+1]-A[k-194],dz=A[k+2]-A[k-193],d=Math.sqrt(dx*dx+dy*dy+dz*dz)
- if(d>.087){let f=.087/d;A[k]=A[k-195]+f*dx;A[k+1]=A[k-194]+f*dy;A[k+2]=A[k-193]+f*dz}
+ let dx=A[k]-A[k-147],dy=A[k+1]-A[k-146],dz=A[k+2]-A[k-145],d=Math.sqrt(dx*dx+dy*dy+dz*dz)
+ if(d>.116){let f=.116/d;A[k]=A[k-147]+f*dx;A[k+1]=A[k-146]+f*dy;A[k+2]=A[k-145]+f*dz}
  A[k+1]=Math.max(.012,A[k+1])
  }}
- pos.needsUpdate=true;g.computeVertexNormals()
+ pos.needsUpdate=true;gridNormals(g,49,-1)
 }
 const N=5100,geo=new T.BufferGeometry(),arr=new Float32Array(N*3),seed=Float32Array.from({length:N*4},()=>Math.random())
 geo.setAttribute('position',new T.BufferAttribute(arr,3))
@@ -511,7 +612,7 @@ function skirt(t){
  for(let j=0;j<=12;j++){
  let v=j/12,b=a+v*.62+.34*sin(t),radius=.14+v**1.5*(.46+.13*wave+.08*fold+.09*l)
  p.setXYZ(i+j*97,radius*cos(b)+waist.x*(1-v),waist.y-v*(.72-.14*l+.14*wave+.045*fold),radius*sin(b)*.76)
- }}p.needsUpdate=true;g.computeVertexNormals()}}
+ }}p.needsUpdate=true;gridNormals(g,97,-1)}}
 let glow=new T.Mesh(new T.PlaneGeometry(5,5),new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform vec3 a,b;void main(){float d=length(q-.5);gl_FragColor=vec4(mix(b,a,min(1.,d*5.)),.29*exp(-d*11.));}'}));glow.rotation.x=-PI/2;world.add(glow)
 let engine,stream,busy=false,token=0,lastFrame=-1
 async function boot(){
@@ -537,7 +638,7 @@ async function track(id,detector){
  if(p&&p[11].visibility>.45&&p[12].visibility>.45){seen=performance.now();pose=p.map(v=>({x:(.5-v.x)*video.videoWidth/video.videoHeight,y:-v.y,v:v.visibility}))}
  let ok=pose&&now-seen<500;msg.textContent=ok?'동작 인식 중 · 거울 모드 · 영상 저장 및 전송 없음':'어깨와 양손이 보이게 서 주세요 · 자동 춤으로 대기 중';statusEl.textContent=ok?'● LIVE':'○ READY'}
  setTimeout(()=>track(id,detector),55)}catch(e){console.error(e);stop('추적 중단 · 자동 공연 중')}}
-onpagehide=()=>stop();document.addEventListener('visibilitychange',()=>{if(document.hidden&&(live||busy))stop()})
+onpagehide=()=>stop();document.addEventListener('visibilitychange',()=>{resetMeter();last=0;if(document.hidden&&(live||busy))stop()})
 function angle(p,i,j,f){return p&&p[i].v>.34&&p[j].v>.34?Math.atan2(p[j].x-p[i].x,p[i].y-p[j].y):f}
 function blend(o,k,d,r){let a=d-o[k];o[k]+=Math.atan2(sin(a),cos(a))*r}
 let freezeAngle=0,last=0
@@ -556,7 +657,7 @@ function score(t){
   dip:.075+.19*(1-lift)+.29*end}
 }
 // Curled petals are instanced once. The pool has a fixed memory and draw-call cost.
-const poolSize=150,petalShape=new T.PlaneGeometry(1,1,8,12),pp=petalShape.attributes.position
+const petalTint=new T.Color(),poolSize=150,petalShape=new T.PlaneGeometry(1,1,8,12),pp=petalShape.attributes.position
 for(let i=0;i<pp.count;i++){
  const u=pp.getX(i)*2,v=pp.getY(i)+.5
  pp.setXYZ(i,u*.36*sin(PI*v)**.64*(.68+.56*v),v-.5-.048*Gtip(u,v),.16*u*u*sin(PI*v)+.22*v*v)
@@ -596,7 +697,7 @@ function blossom(){
   dummy.rotation.set(a,1.4*a,p.phase+age)
   dummy.scale.setScalar(p.w*smooth(age/.15)*(1-smooth((f-.64)/.36))*smooth(dummy.position.y/.14))
   dummy.updateMatrix();petals.setMatrixAt(count,dummy.matrix)
-  petals.setColorAt(count++,new T.Color(p.phase<3.6?0xb2caff:0xffdeba).lerp(uni.c.value,.18))
+  petals.setColorAt(count++,petalTint.set(p.phase<3.6?0xb2caff:0xffdeba).lerp(uni.c.value,.18))
  }
  petals.count=count;petals.instanceMatrix.needsUpdate=true
  if(petals.instanceColor)petals.instanceColor.needsUpdate=true
@@ -665,10 +766,10 @@ function moonlight(m,c){
 function frame(now){
  requestAnimationFrame(frame)
  let dt=Math.min(.08,Math.max(0,(now-last)*.001));last=now
- if(paused){if(world.rotation.y!==yaw+freezeAngle){world.rotation.y=yaw+freezeAngle}renderer.render(scene,camera);return}
- uni.time.value=t+=dt;let p=live&&now-seen<500?pose:null,r=1-Math.exp(-dt*13),m=model
+ if(paused){if(world.rotation.y!==yaw+freezeAngle){world.rotation.y=yaw+freezeAngle;renderer.render(scene,camera)}return}
+ measure(now);uni.time.value=t+=dt;let p=live&&now-seen<500?pose:null,r=1-Math.exp(-dt*13),m=model
  const c=score(t),{q,b,spin,turn,fan,end,reach,lift}=c
- if(!live&&!busy)statusEl.textContent='● '+phases[Math.floor(q/8)]
+ if(!live&&!busy){const label='● '+phases[Math.floor(q/8)];if(statusEl.textContent!==label)statusEl.textContent=label}
  const desired=p?0:.26*reach+turn*2*PI
  blend(world.rotation,'y',yaw+desired,1-Math.exp(-dt*17));world.rotation.x=.095
  m.body.position.y=0
@@ -715,15 +816,15 @@ function frame(now){
   for(let v of veils)if(v.s===s)drape(s,v.l,v.g,w,Math.max(.72,w.y),dt)
  }
  blossom()
- moonlight(m,c);trails();skirt(t);
+ moonlight(m,c);m.detail();trails();skirt(t);
  for(let i=0;i<N;i++){let j=i*4,u=seed[j],v=seed[j+1],w=seed[j+2],h=seed[j+3],a=u*PI*2+t*(.32+.18*h),x,y,z
  if(i<1500){x=(u-.5)*10;y=((v+t*.024)%1)*5-1;z=-w*4}
  else if(i<2800){let rad=.31+w**3*1.25;x=rad*cos(a);z=rad*sin(a)-.2;y=1.14+.41*sin(2*a+t)+.14*cos(4*a)+.3*(v-.5)+.24*rad}
- else{let g=veils[i%8].g.attributes.position.array,d=3*(Math.floor(u*64)+65*Math.floor(v*25));x=g[d];y=g[d+1]+w**4*.53;z=g[d+2]+h*.22}
+ else{let g=veils[i%8].g.attributes.position.array,d=3*(Math.floor(u*48)+49*Math.floor(v*19));x=g[d];y=g[d+1]+w**4*.53;z=g[d+2]+h*.22}
  if(y>1.5&&abs(x)<.38)z=-abs(z)-.28;arr[3*i]=x;arr[3*i+1]=y;arr[3*i+2]=z}
  geo.attributes.position.needsUpdate=true;renderer.render(scene,camera)}
 requestAnimationFrame(frame)
-$('#pause').onclick=e=>{freezeAngle=world.rotation.y-yaw;paused=!paused;e.target.textContent=paused?'재생':'정지'}
+$('#pause').onclick=e=>{freezeAngle=world.rotation.y-yaw;paused=!paused;resetMeter();e.target.textContent=paused?'재생':'정지'}
 stage.onpointerdown=e=>{drag=[e.clientX,yaw,e.clientY];stage.setPointerCapture(e.pointerId)}
 stage.onpointermove=e=>{if(drag)yaw=drag[1]+(e.clientX-drag[0])*.009}
 stage.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[2])<6)document.body.classList.toggle('clean');drag=null}
