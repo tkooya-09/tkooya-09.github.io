@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅺ</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅻ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
@@ -16,7 +16,7 @@ header,footer{text-shadow:0 1px 6px #000}
 @media(max-width:540px){header{left:2%;right:2%;gap:5px}#speed{min-width:64px;padding:4px}header strong{letter-spacing:0;font-size:15px}header small{letter-spacing:0;font-size:8px}#status{max-width:54px}}
 @media(max-width:350px){#status{display:none}#speed{margin-left:auto}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅺ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅻ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -120,7 +120,7 @@ function batchOrnaments(parent){
 }
 
 function spirit(){
- const root=group(world),body=group(root),head=group(body,0,1.763,.012),joints=[]
+ const root=group(world),body=group(root),head=group(body,0,1.763,.004),joints=[]
  const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
  const skin=mat(0xf3cabc),hair=mat(0x171832,.42),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x233669,.32,.34),gold=mat(0xfbe3b7,.31,.24),jade=new T.MeshBasicMaterial({color:0x8dfff5})
  function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;o.userData.fixed=true;return o}
@@ -141,22 +141,37 @@ function spirit(){
  head.scale.set(.99,.941,.98)
  
  const G=(x,y,w,h)=>Math.exp(-((x/w)**2+(y/h)**2))
+ // Depth of the midface in millimetres, from the chin to the hairline.
+ // Interpolate with monotone slopes so that the profile has no overshoot.
+ const sections=[[-135,51],[-133,62],[-129,73],[-122,83],[-115,86],[-109,87],[-98,88.5],[-87,92],[-78,94],[-66,98],[-56,100],[-51,100.5],[-32,100],[-15,101],[-6,101],[9,105],[23,106],[42,102],[70,91],[97,71],[122,43],[135,-5]]
+ function depthAt(y){
+  const a=sections,h=T.MathUtils.clamp(y*1000,-135,135)
+  let i=0
+  while(i<a.length-2&&h>a[i+1][0])i++
+  const delta=k=>(a[k+1][1]-a[k][1])/(a[k+1][0]-a[k][0])
+  const slope=k=>{
+   if(!k)return delta(0)
+   if(k===a.length-1)return delta(k-1)
+   const l=delta(k-1),r=delta(k)
+   return l*r<=0?0:2*l*r/(l+r)
+  }
+  const span=a[i+1][0]-a[i][0],u=(h-a[i][0])/span
+  return .001*(a[i][1]+(a[i+1][1]-a[i][1])*u*u*(3-2*u)+span*u*(1-u)*((1-u)*slope(i)-u*slope(i+1)))
+ }
  function profile(y){
-  const r=Math.sqrt(Math.max(0,1-(y/.135)**2)),jaw=1-.192/(1+Math.exp((y+.074)*51))
-  // Lift the underside of the mandible toward the ear.
-  const lower=T.MathUtils.smoothstep(-y,.056,.135)
-  const frontZ=.112*r+.085/(1+Math.exp((y+.112)*45))-.005
-  const backZ=-.112*r-.005+.085/(1+Math.exp((y+.112)*45))+.026*lower*r-.007*lower
-  const contour=frontZ-.005*G(y+.006,0,.018,1)-.006*G(y+.094,0,.028,1)-.006*lower
-  return [.093*r*jaw*(1-.036*lower),Math.max(0,.5*(contour-backZ))*Math.min(1,100*r),.5*(contour+backZ)]
+  const r=Math.sqrt(Math.max(0,1-(y/.135)**2)),jaw=1-.19/(1+Math.exp((y+.075)*48))
+  const lower=T.MathUtils.smoothstep(-y,.051,.135)
+  const backZ=-.108*r-.005+.056*lower+.038*lower*r
+  const contour=depthAt(y)
+  return [.092*r*jaw,.5*(contour-backZ),.5*(contour+backZ)]
  }
  function relief(x,y){
   const u=abs(x)
-  return .011*G(x,y+.025,.014,.033)+.0095*G(x,y+.043,.012,.013)
-  +.006*G(u-.012,y+.047,.007,.006)-.0022*G(u-.009,y+.052,.004,.0025)
-  -.0022*G(u-.038,y+.004,.025,.017)+.003*G(u-.039,y-.014,.028,.012)
-  +.004*G(u-.050,y+.028,.032,.026)+.005*G(x,y+.077,.031,.019)+.006*G(x,y+.11,.026,.014)
-  +.001*G(u-.004,y+.064,.003,.009)+.003*G(x,y+.085,.018,.005)+.0044*G(u-.005,y+.074,.014,.004)-.0018*G(x,y+.094,.02,.005)
+  const bridge=.007*G(x,y+.024,.013,.031)+.008*G(x,y+.041,.0125,.0125)
+  const wing=.004*G(u-.012,y+.046,.008,.007)-.0016*G(u-.009,y+.052,.004,.0024)
+  const cheek=-.004*G(u-.038,y+.004,.024,.015)+.002*G(u-.038,y-.013,.026,.011)+.006*G(u-.049,y+.029,.028,.023)
+  const mouth=.0012*G(u-.004,y+.061,.0035,.008)+.006*G(x,y+.082,.018,.005)+.0056*G(u-.004,y+.073,.016,.005)-.0012*G(x,y+.077,.019,.002)
+  return bridge+wing+cheek+mouth+.0026*G(x,y+.11,.023,.013)
  }
  function front(x,y){let [a,b,z]=profile(y);return z+b*Math.sqrt(Math.max(0,1-(x/a)**2))+relief(x,y)}
  function surface(parent,material,U,V,fn){
@@ -175,7 +190,7 @@ function spirit(){
  surface(face,complexion,360,226,(u,v)=>{
   const y=-.135+.27*v,q=2*PI*(u-.5)-.84*sin(2*PI*(u-.5)),[a,b,z]=profile(y),x=a*sin(q)
   const under=T.MathUtils.smoothstep(-y,.071,.135)
-  const lift=.028*under*(1-cos(q))*.5*Math.sqrt(Math.max(0,1-(y/.135)**2))
+  const lift=.012*under+.034*under*(1-cos(q))*.5*Math.sqrt(Math.max(0,1-(y/.135)**2))
   return [x,y+lift,z+b*cos(q)+T.MathUtils.smoothstep(cos(q),0,.42)*relief(x,y),skin.color]
  })
  const geometry=face.children[0].geometry,points=geometry.attributes.position,colors=geometry.attributes.color
@@ -208,7 +223,7 @@ function spirit(){
   }
   for(let i=0;i<points.count;i++){
    const x=points.getX(i),y=points.getY(i),z=points.getZ(i)
-   const X=384+x*3100,Y=304-3640*y+10*G(abs(x)-.039,y-.018,.033,.012)-10*G(x,y+.079,.034,.02)+Math.max(0,-y-.079)*-840
+   const X=384+x*3130,Y=304-3640*(y-.012*T.MathUtils.smoothstep(-y,.069,.125))+10*G(abs(x)-.039,y-.018,.033,.012)-10*G(x,y+.079,.034,.02)+Math.max(0,-y-.079)*-840
    const fade=T.MathUtils.smoothstep(z,.025,.063)*(1-T.MathUtils.smoothstep(abs(X-384),221,266))*(1-T.MathUtils.smoothstep(Y,670,733))*T.MathUtils.smoothstep(Y,76,146)
    if(!fade)continue
    c.copy(read(X,Y)).lerp(skin.color,1-fade)
@@ -216,7 +231,12 @@ function spirit(){
    c.r+=.072*fade+.084*flush;c.g+=.043*fade;c.b+=.051*fade+.026*flush
    const rouge=G(x,y+.076,.021,.006)*fade
    c.r+=.115*rouge;c.g*=1-.19*rouge;c.b+=.028*rouge
-   c.lerp(skin.color,.055*fade)
+   c.lerp(skin.color,.032*fade)
+   const shade=G(abs(x)-.009,y+.051,.004,.0019)*fade
+   const lipline=G(x,y+.077,.018,.0011)*fade
+   c.multiplyScalar(1-.38*shade-.31*lipline)
+   const gloss=G(x,y+.082,.011,.0019)*fade
+   c.r+=.055*gloss;c.g+=.027*gloss;c.b+=.028*gloss
    colors.setXYZ(i,c.r,c.g,c.b)
    if(Y>295&&Y<374&&abs(X-384)>58&&abs(X-384)<243){
     const a=abs(X-384),weight=T.MathUtils.smoothstep(Y,295,324)*(1-T.MathUtils.smoothstep(Y,351,374))*T.MathUtils.smoothstep(a,58,78)*(1-T.MathUtils.smoothstep(a,185,243))
@@ -230,7 +250,7 @@ function spirit(){
  const ribbon=mat(0x166681,.38,.24)
  // The painted eyelid stays visible at rest. At the opening cue the
  // cornea and tapered lash line follow the cheek surface independently.
- const opal=new T.Color(0x4499ad),eyes=[],lashInk=mat(0x361622,.71),eyeBase=mat(0xffffff,.31)
+ const opal=new T.Color(0x896449),eyes=[],lashInk=mat(0x361622,.71),eyeBase=mat(0xffffff,.31)
  eyeBase.vertexColors=true;eyeBase.side=lashInk.side=T.DoubleSide
  for(const s of [-1,1]){
   const socket=group(head),tint=new T.Color(),ivory=new T.Color(0xe7cecd),limbus=new T.Color(0x20142b),iris=new T.Color(0x815142),glint=new T.Color(0xfffbee)
@@ -248,8 +268,8 @@ function spirit(){
     for(let i=0;i<pos.count;i++){
      const u=i%65/64,v=Math.floor(i/65)/(layer?2:16),arch=sin(PI*u)**.8
      const wing=layer?T.MathUtils.smoothstep(u,.79,1):0
-     const x=s*(.018+.0455*u+.004*wing),line=-.0093+.003*u-.0039*arch+.0024*wing
-     const y=line+open*arch*(layer?.0175+.0037*(v-.5)*(.57+1.04*u):.019*v-.0016)
+     const x=s*(.019+.042*u+.004*wing),line=-.0093+.003*u-.0039*arch+.0024*wing
+     const y=line+open*arch*(layer?.016+.0034*(v-.5)*(.57+1.04*u):.0176*v-.0016)
      pos.setXYZ(i,x,y,front(x,y)+.00075+.0018*arch*open+(layer?.00035:0))
      if(col){
       const dx=x-s*.041-gaze,dy=y+.0056,d=Math.hypot(dx,dy)
@@ -275,7 +295,7 @@ function spirit(){
  surface(head,hair,120,4,(u,v)=>{let [x,y,z]=cap(2*PI*u,0);return [x*(.77+.23*v),y+.006*(v-1),z*(.77+.23*v)]})
  // A swept fringe built from tapered curved locks. Each follows its own path.
  const thread=mat(0x7789af,.39),chestnut=mat(0x333858,.42)
- const locks=[],tassels=[]
+ const locks=[],tassels=[],fibres=[],threadXYZ=[],threadRGB=[],threadIndex=[]
  function lock(path,width,m,drift=0){
   const line=new T.CatmullRomCurve3(path.map(p=>vec(...p)))
   const holder=group(head)
@@ -286,11 +306,32 @@ function spirit(){
    p.addScaledVector(w,r*cos(a)).addScaledVector(n,r*.54*sin(a))
    return [p.x,p.y,p.z]
   })
+  if(width>.009&&abs(drift)>1.1){
+   const offset=threadXYZ.length/3
+   for(let j=0;j<=32;j++){
+    const v=j/32,p=line.getPoint(v),d=line.getTangent(v)
+    const w=vec(-d.y,d.x,0).normalize(),n=vec().crossVectors(w,d)
+    for(let k=0;k<10;k++){
+     const a=k*PI*.2+.32*sin(5*v+k+drift),loose=k%3===0
+     const spread=width*(.76+.36*sin(PI*v))*Math.pow(1-v,.55)+.0004+(loose?.004:.001)*sin(v*PI)
+     const mid=p.clone().addScaledVector(w,spread*cos(a)).addScaledVector(n,spread*.54*sin(a))
+     const half=(loose?.00038:.00024)*(1-.88*v)
+     const color=new T.Color(k===3?0x7482a8:k%3?0x323756:0x4f597f)
+     const at=threadXYZ.length/3
+     for(let sign of [-1,1]){
+      const point=mid.clone().addScaledVector(w,-sign*half*sin(a)).addScaledVector(n,sign*half*cos(a))
+      threadXYZ.push(point.x,point.y,point.z);threadRGB.push(color.r,color.g,color.b)
+     }
+     if(j)threadIndex.push(at-20,at-19,at,at,at-19,at+1)
+    }
+   }
+   fibres.push(offset)
+  }else if(drift&&abs(drift)>1.1)fibres.push(-1)
   if(drift)locks.push([holder,drift,abs(drift)>1.1?holder.children[0].geometry.attributes.position.array.slice():null])
  }
  for(let j=0;j<44;j++){
   const q=j*PI/22
-  curve(head,j%4?chestnut:thread,.00042,...Array.from({length:12},(_,k)=>cap(q,.01+k*.081,.004)))
+  curve(head,j%4?chestnut:thread,.00024,...Array.from({length:12},(_,k)=>cap(q,.01+k*.081,.004)))
  }
  bead(head,hair,0,.044,-.078,.086,.094,.077)
  for(let j=-5;j<=5;j++){
@@ -329,6 +370,14 @@ function spirit(){
   curve(head,gold,.001,[s*.099,-.050,-.009],[s*.102,-.071,-.009],[s*.104,-.089,-.009])
   bead(head,jade,s*.104,-.09,-.009,.004,.006,.004)
  }
+ // Tapered side sections turn behind the ear and follow the nape.
+ for(let s of [-1,1])for(let i=0;i<7;i++){
+  const k=i/6
+  lock([[s*.055,.112,.018],[s*(.096+.009*k),.056,.022-.083*k],
+   [s*(.106-.011*k),-.006,-.026-.071*k],[s*(.096-.018*k),-.071,-.047-.085*k],
+   [s*(.083+.023*k),-.137,-.076-.067*k],[s*(.088+.049*k),-.23,-.102-.094*k],
+   [s*(.11+.06*k),-.39-.07*sin(i),-.19-.053*k]],.015,i%3?hair:chestnut,s*(3.1+k))
+ }
  // Silver strands anchored at the nape and swept behind the shoulders.
  const ice=mat(0xb0d3ef,.33,.22),indigo=mat(0x283255,.52)
  const star=new T.MeshBasicMaterial({color:0xffedbf}),mist=new T.MeshBasicMaterial({color:0xb2f6ff})
@@ -337,8 +386,8 @@ function spirit(){
    const k=j/14
    lock([[s*.047,.073,-.072],[s*(.051+.041*k),-.016,-.086],
     [s*(.044+.076*k),-.14,-.135],[s*(.062+.088*k),-.27,-.175],
-    [s*(.045+.18*k),-.43-.07*sin(j*2),-.237],[s*(.11+.21*k+.036*sin(j)),-.71-.16*cos(j),-.37]],
-    j%5===3?.0012:.024,j%5===3?ice:j%2?hair:indigo,s*(3.5+3*k))
+    [s*(.045+.18*k),-.43-.07*sin(j*2),-.206-.063*k+.032*sin(j)],[s*(.11+.21*k+.036*sin(j)),-.71-.16*cos(j),-.268-.091*k+.06*cos(j)]],
+    j%5===3?.00058:.024,j%5===3?ice:j%2?hair:indigo,s*(3.5+3*k))
   }
   for(let j=0;j<4;j++){
    let q=.15+j*.115
@@ -397,7 +446,16 @@ function spirit(){
   bead(comb,gilt,0,0,.015,.007,.007,.004)
   bead(comb,mist,0,0,.019,.004,.005,.002)
  }
- form(body,skin,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.056,.052],[1.64,.045,.046,.001],[1.724,.052,.052,.004]])
+ const throat=mat(0xffffff,.63);throat.vertexColors=true
+ const neck=form(body,throat,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.055,.051,-.007],[1.627,.046,.042,-.006],[1.656,.045,.043,-.002],[1.691,.049,.051,.001],[1.724,.052,.055,.004]])
+ const neckG=neck.geometry,tones=[]
+ for(let i=0;i<neckG.attributes.position.count;i++){
+  const y=neckG.attributes.position.getY(i),z=neckG.attributes.position.getZ(i)
+  const shadow=.09+.49*T.MathUtils.smoothstep(y,1.596,1.69)+.085*T.MathUtils.smoothstep(-z,.013,.04)
+  const c=skin.color.clone().multiplyScalar(1-shadow)
+  tones.push(c.r,c.g,c.b)
+ }
+ neckG.setAttribute('color',new T.Float32BufferAttribute(tones,3))
  form(body,dress,[[.889,.001,.001],[.917,.131,.089],[.981,.177,.129],[1.045,.18,.13],[1.12,.155,.111],[1.194,.127,.092],[1.24,.128,.099],[1.33,.16,.115,.009],[1.395,.182,.135,.012],[1.45,.187,.116],[1.493,.192,.109],[1.54,.148,.091],[1.579,.067,.066]])
  form(body,gold,[[1.175,.135,.101],[1.187,.134,.099],[1.195,.132,.098]])
  form(body,jade,[[1.204,.13,.096],[1.21,.13,.097]])
@@ -636,6 +694,13 @@ function spirit(){
  form(knee,gold,[[-.425,.034,.038],[-.415,.034,.038]])
  bead(foot,dress,0,-.027,.029,.045,.046,.079);bead(foot,dress,0,-.049,.099,.045,.024,.086)
  joints.push({drapeSleeve,gesture,fingerEnd,arm,elbow,wrist,leg,knee,foot,s})}
+ const fibreGeo=new T.BufferGeometry(),threadPos=new T.Float32BufferAttribute(threadXYZ,3)
+ fibreGeo.setIndex(threadIndex);fibreGeo.setAttribute('position',threadPos)
+ fibreGeo.setAttribute('color',new T.Float32BufferAttribute(threadRGB,3))
+ fibreGeo.computeVertexNormals()
+ const fineHair=new T.Mesh(fibreGeo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
+ fineHair.frustumCulled=false;head.add(fineHair)
+ const drag=new Float32Array(33),lag=new Float32Array(33),flutter=new Float32Array(10)
  // A damped angular response at the roots propagates down each lock.
  let previousAngle=0,wind=0,velocity=0
  function breeze(dt){
@@ -645,19 +710,32 @@ function spirit(){
   const target=T.MathUtils.clamp(twist/Math.max(.016,dt),-3,3)*.05
   velocity+=(target-wind)*dt*27
   velocity*=Math.exp(-6*dt);wind+=velocity*dt
+  drag[0]=wind
+  for(let j=1;j<=32;j++){
+   drag[j]+=(drag[j-1]-drag[j])*(1-Math.exp(-dt*54))
+   lag[j]+=(drag[j]-lag[j])*(1-Math.exp(-dt*10))
+  }
+  let slot=0
+  for(let k=0;k<10;k++)flutter[k]=.0048*sin(2.1*t+.64*k)
   for(const [holder,d,rest] of locks){
    if(!rest){holder.rotation.z=d*.009*sin(t*1.7+d);continue}
-   const g=holder.children[0].geometry,p=g.attributes.position
+   const g=holder.children[0].geometry,p=g.attributes.position,offset=fibres[slot++]
    for(let j=1;j<=32;j++){
     const u=j/32,phase=t*1.62-u*4+.18*d,tail=u*u
     const length=abs(d)<3?.16:1
-    const x=length*tail*(.046*sin(phase)+wind*(.58+.46*u)+.01*d*sin(.65*phase)+.015*sin(phase*2.4+d))
-    const y=length*tail*(abs(wind)*.38+.01*sin(phase+d))
-    const z=length*tail*(.035*cos(phase+.12*d)-abs(wind)*.35)
+    const x=length*tail*(.046*sin(phase)+drag[j]*(.58+.46*u)+.01*d*sin(.65*phase)+.015*sin(phase*2.4+d))
+    const y=length*tail*(abs(drag[j])*.38+.01*sin(phase+d))
+    const z=length*tail*(.035*cos(phase+.12*d)-abs(drag[j])*.35)
+    if(offset>=0)for(let k=0;k<10;k++){
+     const a=offset+j*20+k*2
+     const dx=x+tail*(flutter[k]+(lag[j]-drag[j])*(k%3)*.13)
+     for(let i=a;i<a+2;i++)threadPos.setXYZ(i,threadXYZ[i*3]+dx,threadXYZ[i*3+1]+y,threadXYZ[i*3+2]+z+flutter[9-k]*tail)
+    }
     for(let k=j*11;k<(j+1)*11;k++)p.setXYZ(k,rest[k*3]+x,rest[k*3+1]+y,rest[k*3+2]+z)
    }
    p.needsUpdate=true;gridNormals(g,11)
   }
+  threadPos.needsUpdate=true
   for(const [pivot,s,j] of tassels){
    pivot.rotation.z=.065*sin(2*t+.32*j+s)+wind*1.3
    pivot.rotation.x=.11*cos(t*1.6+.4*j)+.6*wind
@@ -788,16 +866,45 @@ let freezeAngle=0,last=0
 // Four eight-second phrases. Quintic turn easing keeps velocity continuous at the seams.
 const smooth=x=>{x=T.MathUtils.clamp(x,0,1);return x*x*x*(10+x*(-15+6*x))}
 const phases=['달맞이','물안개','월식','잔영']
+// Time, left and right upper arm, elbow flexion, inclination, knee, head.
+const poses=[
+ [0,.65,1.16,.58,.44,0,.13,-.18],
+ [2.4,1.58,.89,.37,.71,.09,.06,-.36],
+ [4.7,1.83,1.26,.54,.29,.035,.025,-.19],
+ [6.9,.97,1.84,.51,.38,-.12,.24,.31],
+ [9,1.43,1.58,.29,.33,-.03,.07,.2],
+ [11.7,1.72,.63,.58,1.02,.16,.29,-.35],
+ [14,1.12,1.91,.82,.46,-.1,.08,.32],
+ [16,1.95,1.52,.59,.37,.02,.17,.12],
+ [17.8,1.24,1.5,.44,.48,-.06,.045,-.32],
+ [19.9,.74,1.85,.76,.36,-.12,.24,.42],
+ [21.1,1.27,1.28,.66,.65,0,.14,.09],
+ [22.4,1.88,1.87,.56,.52,.02,.028,-.24],
+ [24.2,1.6,.86,.25,.75,.12,.18,.38],
+ [26.9,.47,.53,1.38,1.35,.01,.42,0],
+ [29.3,1.53,1.42,.35,.42,-.035,.11,.21],
+ [32,.65,1.16,.58,.44,0,.13,-.18]]
+function phraseAt(q,k){
+ q=(q+32)%32
+ let i=0
+ while(i<poses.length-2&&poses[i+1][0]<q)i++
+ const a=poses[i],b=poses[i+1],span=b[0]-a[0],u=(q-a[0])/span
+ const tangent=j=>{
+  const n=poses.length-1,p=poses[(j+n-1)%n],m=poses[j],r=poses[(j+1)%n]
+  const x=(m[k]-p[k])/(m[0]-p[0]+(j===0?32:0)),y=(r[k]-m[k])/(r[0]-m[0]+(j===n?32:0))
+  return x*y<=0?0:2*x*y/(x+y)
+ }
+ return a[k]+(b[k]-a[k])*u*u*(3-2*u)+span*u*(1-u)*((1-u)*tangent(i)-u*tangent(i+1))
+}
 function score(t){
  const q=t%32,b=q*PI/4,turn=smooth((q-16)/3.8)+smooth((q-21)/2.8)
  const fan=smooth((q-5)/4)-smooth((q-13)/3),spin=smooth((q-14)/3)-smooth((q-23)/2)
  const end=smooth((q-24)/3)-smooth((q-29)/3)
  const reach=sin(b),lift=.5-.5*cos(b)
  return {q,b,spin,turn,fan,end,reach,lift,
-  tilt:.085*reach+.12*fan*sin(b*2)-.09*end,
-  arm:s=>.81+.72*lift+.48*s*sin(b+.75)+fan*(.18+.19*s*cos(2*b))+spin*(.1+.18*s)-end*.27,
-  bend:s=>.52+.23*cos(b+s-.4)+.16*fan+.22*spin+.51*end,
-  dip:.075+.19*(1-lift)+.29*end}
+  tilt:phraseAt(q,5),gaze:phraseAt(q+.24,7),
+  arm:s=>phraseAt(q,s<0?1:2),bend:s=>phraseAt(q-.21,s<0?3:4),
+  dip:phraseAt(q+.18,6)}
 }
 // Curled petals are instanced once. The pool has a fixed memory and draw-call cost.
 const petalTint=new T.Color(),poolSize=150,petalShape=new T.PlaneGeometry(1,1,8,12),pp=petalShape.attributes.position
@@ -918,7 +1025,7 @@ function frame(now){
  m.body.position.y=0
  const lean=p?Math.atan((p[11].y-p[12].y)/(p[11].x-p[12].x||.001))*.65:c.tilt
  blend(m.body.rotation,'z',lean,r)
- m.head.rotation.y=-.235*cos(b*.5)+.22*sin(b+.25)+.12*fan-.24*spin*sin(2*b)
+ m.head.rotation.y=c.gaze+.048*sin(b)-.14*spin*sin(2*b)
  m.head.rotation.z=.055*cos(b)-m.body.rotation.z*.62
  m.head.rotation.x=.012+.065*cos(b)+.16*end-.032*lift
  m.flow(2*b,spin)
@@ -927,13 +1034,14 @@ function frame(now){
   const i=(s===1)!==Boolean(p&&p[11].x<p[12].x)?11:12
   const a=angle(p,i,i+2,s*c.arm(s)),fore=angle(p,i+2,i+4,a+s*c.bend(s))
   blend(arm.rotation,'z',a-m.body.rotation.z,r);blend(elbow.rotation,'z',T.MathUtils.clamp(Math.atan2(sin(fore-a),cos(fore-a)),-1.88,1.88),r)
-  blend(arm.rotation,'x',p?0:-.26+.24*sin(b+s)+.15*spin-.43*end,r)
+  blend(arm.rotation,'x',p?0:-.21+.18*sin(b+s)+.14*spin-.34*end-.16*s*c.gaze,r)
+  blend(elbow.rotation,'y',p?0:s*(.19*sin(b-.3*s)-.54*end),r)
   const l=angle(p,i+12,i+14,s*(.115+.11*fan)+.15*reach),k=angle(p,i+14,i+16,l+.055*cos(b+s))
   blend(leg.rotation,'z',l-m.body.rotation.z,r);blend(knee.rotation,'z',k-l,r)
   const bend=c.dip+.66*Math.max(0,s*reach)**2*(.46+.54*spin)
   blend(leg.rotation,'x',p?0:-bend*.46,r);blend(knee.rotation,'x',p?0:bend,r)
   // A delayed wrist turn follows the elbow through lift, opening and release.
-  const phrase=b+.71*s-.48
+  const phrase=b+.71*s-.48+.65*(c.arm(s)-1.25)
   const unfurl=.5-.5*cos(phrase)
   blend(wrist.rotation,'z',s*(.32*sin(phrase-.45)+.11*sin(2*phrase)+.13*fan-.18*end),1-Math.exp(-dt*7))
   blend(wrist.rotation,'y',s*(.08+.98*unfurl+.25*fan-.31*end+.16*spin),1-Math.exp(-dt*6))
@@ -946,7 +1054,7 @@ function frame(now){
  m.body.position.y=-floor
  for(const [side,{s,wrist,drapeSleeve,gesture,fingerEnd}] of m.joints.entries()){
   drapeSleeve(t)
-  gesture(b,fan,spin,end)
+  gesture(b+.48*(c.arm(s)-1.25),fan,spin,end)
   const w=world.worldToLocal(wrist.localToWorld(fingerEnd.clone())),hist=hands[side]
   const speed=hist.length?Math.min(3,w.distanceTo(hist[0])/Math.max(dt,.001)):0
   credits[side]+=dt*speed*18
