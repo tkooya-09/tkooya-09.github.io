@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅸ</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅹ</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
@@ -16,7 +16,7 @@ header,footer{text-shadow:0 1px 6px #000}
 @media(max-width:540px){header{left:2%;right:2%;gap:5px}#speed{min-width:64px;padding:4px}header strong{letter-spacing:0;font-size:15px}header small{letter-spacing:0;font-size:8px}#status{max-width:54px}}
 @media(max-width:350px){#status{display:none}#speed{margin-left:auto}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅸ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅹ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -142,7 +142,7 @@ function spirit(){
  
  const G=(x,y,w,h)=>Math.exp(-((x/w)**2+(y/h)**2))
  function profile(y){
-  const r=Math.sqrt(Math.max(0,1-(y/.135)**2)),jaw=1-.125/(1+Math.exp((y+.074)*51))
+  const r=Math.sqrt(Math.max(0,1-(y/.135)**2)),jaw=1-.169/(1+Math.exp((y+.074)*51))
   return [.093*r*jaw,.112*r,.085/(1+Math.exp((y+.112)*45))-.005]
  }
  function relief(x,y){
@@ -205,6 +205,8 @@ function spirit(){
    const fade=T.MathUtils.smoothstep(z,.025,.063)*(1-T.MathUtils.smoothstep(abs(X-384),221,266))*(1-T.MathUtils.smoothstep(Y,670,733))*T.MathUtils.smoothstep(Y,76,146)
    if(!fade)continue
    c.copy(read(X,Y)).lerp(skin.color,1-fade)
+   const flush=G(abs(x)-.052,y+.036,.024,.015)*fade
+   c.r+=.072*fade+.084*flush;c.g+=.043*fade;c.b+=.051*fade+.026*flush
    colors.setXYZ(i,c.r,c.g,c.b)
    if(Y>295&&Y<374&&abs(X-384)>58&&abs(X-384)<243){
     const a=abs(X-384),weight=T.MathUtils.smoothstep(Y,295,324)*(1-T.MathUtils.smoothstep(Y,351,374))*T.MathUtils.smoothstep(a,58,78)*(1-T.MathUtils.smoothstep(a,185,243))
@@ -235,14 +237,15 @@ function spirit(){
     const g=mesh.geometry,pos=g.attributes.position,col=g.attributes.color
     for(let i=0;i<pos.count;i++){
      const u=i%65/64,v=Math.floor(i/65)/(layer?2:16),arch=sin(PI*u)**.8
-     const x=s*(.0205+.044*u),line=-.0093+.0036*u-.0037*arch
-     const y=line+open*arch*(layer?.0144+.0034*(v-.5):.016*v-.0016)
+     const wing=layer?T.MathUtils.smoothstep(u,.79,1):0
+     const x=s*(.0195+.044*u+.004*wing),line=-.0093+.0038*u-.0031*arch+.0024*wing
+     const y=line+open*arch*(layer?.014+.004*(v-.5)*(.65+.95*u):.0156*v-.0016)
      pos.setXYZ(i,x,y,front(x,y)+.00075+.0018*arch*open+(layer?.00035:0))
      if(col){
-      const dx=x-s*.041-gaze,dy=y+.0061,d=Math.hypot(dx,dy)
+      const dx=x-s*.041-gaze,dy=y+.0073,d=Math.hypot(dx,dy)
       tint.copy(ivory).lerp(limbus,T.MathUtils.smoothstep(.0104-d,0,.0012))
       tint.lerp(iris,T.MathUtils.smoothstep(.0087-d,0,.0016)*T.MathUtils.smoothstep(d,.0035,.005))
-      tint.multiplyScalar((.55+.33*arch)*(1-.61*v**4)).lerp(glint,.92*G(dx+.0027,dy-.002,.00165,.0012))
+      tint.multiplyScalar((.55+.33*arch)*(1-.61*v**4)).lerp(glint,.92*G(dx+.0027,dy-.002,.0019,.00145))
       col.setXYZ(i,tint.r,tint.g,tint.b)
      }
     }
@@ -474,26 +477,117 @@ function spirit(){
   pos.needsUpdate=true;gridNormals(g,U+1)
  }
  // Inner cuff, palm, and four individually curved fingers with an opposed thumb.
- form(elbow,skin,[[-.307,.021,.017],[-.278,.024,.019],[-.19,.032,.028],[-.121,.040,.038]])
- form(elbow,gold,[[-.272,.026,.023],[-.261,.028,.023]])
- form(wrist,skin,[[-.089,.021,.009],[-.076,.035,.014],[-.046,.036,.018],[-.018,.026,.017],[.008,.022,.018]])
- const digits=[]
- for(let i=0;i<4;i++){
-  const length=[.065,.073,.069,.054][i],f=group(wrist,s*(i-1.5)*.016,-.073+.004*abs(i-1),0)
-  f.rotation.z=s*(i-1.4)*.105
-  form(f,skin,[[-length*.55,.007,.0065,.002],[-.013,.008,.007],[.006,.008,.007]],12)
-  const tip=group(f,0,-length*.55,.002)
-  form(tip,skin,[[-length*.45,.001,.001,.007],[-length*.45+.004,.0054,.0054,.006],[-.009,.0066,.0066,.002],[.002,.007,.0065]],12)
-  f.userData.tip=tip
-  digits.push(f)
+ form(elbow,skin,[[-.294,.012,.009],[-.278,.021,.016],[-.19,.032,.028],[-.121,.040,.038]])
+ form(elbow,gold,[[-.285,.025,.021],[-.282,.026,.022],[-.266,.026,.022],[-.264,.025,.021]])
+ // Closed, continuous dorsal and palmar surfaces. The bases of all five
+ // digits reuse the boundary vertices of the palm, including the thumb web.
+ const digits=group(wrist),handM=mat(0xffffff,.55)
+ handM.vertexColors=true
+ const coords=[],tints=[],indices=[],sheet=[[],[]],rings=[],tips=[]
+ const blush=new T.Color(0xea958d),nail=mat(0xffc6bf,.3)
+ function point(x,y,z,amount=0){
+  const c=skin.color.clone().lerp(blush,amount)
+  tints.push(c.r,c.g,c.b);coords.push(x,y,z);return coords.length/3-1
  }
- const thumb=group(wrist,-s*.021,-.032,.009);thumb.rotation.z=-s*.59
- form(thumb,skin,[[-.061,.002,.002,.019],[-.056,.007,.007,.018],[-.027,.010,.010,.009],[.001,.011,.009]],14)
+ function quad(a,b,c,d){indices.push(a,c,b,b,c,d)}
+ const ends=[.072,.078,.078,.072,.061]
+ for(let side=0;side<2;side++)for(let j=0;j<=16;j++){
+  const row=sheet[side][j]=[],u=j/16
+  for(let i=0;i<=32;i++){
+   const n=Math.min(3,i>>3),v=(i-8*n)/8,q=i/16-1
+   if(side&&((i===0||i===32)||(j===16&&i%8===0))){row.push(sheet[0][j][i]);continue}
+   const width=.022+.012*T.MathUtils.smoothstep(u,.04,.74)
+   const x=q*width-.003*(1-q)*sin(PI*u)
+   const y=.013-u*(.013+ends[n]*(1-v)+ends[n+1]*v+.002*sin(PI*v))
+   const height=(.018-.007*u)*Math.sqrt(1-q*q)
+   const thickness=T.MathUtils.lerp(height,.0083*sin(PI*v),T.MathUtils.smoothstep(u,.71,1))
+   const z=(side?-1:1)*thickness-.003*q*q*u-(side?.004*G(q+.53,u-.49,.33,.26):0)
+   row.push(point(x,y,z,.06+.14*u**4))
+  }
+  if(j)for(let i=0;i<32;i++){
+   if(i<1&&j>4&&j<=10)continue
+   const prev=sheet[side][j-1]
+   if(side)quad(prev[i+1],prev[i],row[i+1],row[i]);else quad(prev[i],prev[i+1],row[i],row[i+1])
+  }
+ }
+ const thumbEdge=[sheet[0][4][0],...sheet[0].slice(4,11).map(r=>r[1]),sheet[0][10][0],...sheet[1].slice(4,11).reverse().map(r=>r[1])]
+ for(let i=0;i<5;i++){
+  let prev=i===4?thumbEdge:[...sheet[0][16].slice(i*8,i*8+8),...sheet[1][16].slice(i*8+1,i*8+9).reverse()]
+  const list=[]
+  for(let j=1;j<=16;j++){
+   let row=[]
+   for(let k=0;k<16;k++)row.push(point(0,0,0,.12+.23*(j/16)**3))
+   for(let k=0;k<16;k++)quad(prev[k],prev[(k+1)%16],row[k],row[(k+1)%16])
+   list.push(row);prev=row
+  }
+  rings.push(list)
+  const pad=group(digits)
+  bead(pad,nail,0,0,0,i===4?.005:.004,.006,.001)
+  tips.push(pad)
+ }
+ if(s<0)for(let i=0;i<indices.length;i+=3)[indices[i],indices[i+1]]=[indices[i+1],indices[i]]
+ const meshG=new T.BufferGeometry(),xyz=new T.Float32BufferAttribute(coords,3)
+ meshG.setAttribute('position',xyz);meshG.setAttribute('color',new T.Float32BufferAttribute(tints,3));meshG.setIndex(indices)
+ for(let i=0;i<xyz.count;i++)xyz.setX(i,s*xyz.getX(i))
+ const hand=new T.Mesh(meshG,handM);hand.frustumCulled=false;digits.add(hand)
+ const fingerEnd=vec(),axis=vec(),across=vec(),dorsal=vec(),center=vec(),basis=new T.Matrix4()
+ const lengths=[.071,.079,.073,.059,.058],radii=[.0082,.0083,.0077,.0068,.0104]
+ // Relax the transition from thenar mound to thumb using adjacent vertices.
+ const web=[...thumbEdge,...rings[4].slice(0,4).flat()]
+ const neighbors=new Map(web.map(i=>[i,new Set()]))
+ for(let i=0;i<indices.length;i+=3)for(let k=0;k<3;k++){
+  const adj=neighbors.get(indices[i+k])
+  if(adj)adj.add(indices[i+(k+1)%3]).add(indices[i+(k+2)%3])
+ }
+ const base=xyz.array.slice(),relaxed=new Float32Array(web.length*3)
+ function gesture(phase){
+  for(const i of thumbEdge)for(let c=0;c<3;c++)xyz.array[3*i+c]=base[3*i+c]
+  const wave=.5+.5*sin(phase+s*.94),hold=.5+.5*cos(phase*1.5-s)
+  for(let i=0;i<5;i++){
+   const thumb=i===4,L=lengths[i],radius=radii[i]
+   const arc=thumb?.35+.28*wave:[.14,.28,.52,.62][i]*(.44+.76*hold)+.06*sin(phase+i)
+   const spread=thumb?-.70+.19*hold:[-.062,-.009,.045,.136][i]*(.76+.38*wave)
+   if(thumb)center.set(-.032,-.025,-.002)
+   else center.set((i-1.5)*.017,-.5*(ends[i]+ends[i+1])-.001,-.001)
+   for(let j=1;j<=16;j++){
+    const u=j/16,angle=spread+(thumb?-.60*(1-u)**3+.16*u:0)
+    const bend=arc*(.27+.49*T.MathUtils.smoothstep(u,.34,.55)+.24*T.MathUtils.smoothstep(u,.65,.82))+(thumb?.29*(1-u):-.035)
+    axis.set(sin(angle)*cos(bend),-cos(angle)*cos(bend),-sin(bend))
+    across.set(cos(angle),sin(angle),0)
+    dorsal.crossVectors(axis,across)
+    center.addScaledVector(axis,L/16)
+    const tip=Math.max(0,(u-.88)/.12)
+    const width=radius*(1-.245*u+.046*cos(5*PI*u)+ (thumb?.34*(1-u)**4:0))*Math.sqrt(Math.max(.0001,1-tip*tip))
+    for(let k=0;k<16;k++){
+     const a=PI*k/8,x=-width*cos(a),z=width*.91*sin(a)
+     xyz.setXYZ(rings[i][j-1][k],s*(center.x+x*across.x+z*dorsal.x),center.y+x*across.y+z*dorsal.y,center.z+z*dorsal.z)
+    }
+    if(j===14){
+     const pad=tips[i];pad.position.copy(center).addScaledVector(dorsal,width*.86);pad.position.x*=s
+     basis.makeBasis(vec(across.x,s*across.y,0),vec(-s*axis.x,-axis.y,-axis.z),vec(s*dorsal.x,dorsal.y,dorsal.z))
+     pad.quaternion.setFromRotationMatrix(basis)
+    }
+   }
+   if(i===1)fingerEnd.set(s*center.x,center.y,center.z)
+  }
+  for(let step=0;step<5;step++){
+   let offset=0
+   for(const [i,adj] of neighbors)for(let c=0;c<3;c++){
+    let sum=0
+    for(const j of adj)sum+=xyz.array[3*j+c]
+    relaxed[offset++]=.4*xyz.array[3*i+c]+.6*sum/adj.size
+   }
+   offset=0
+   for(const i of web)for(let c=0;c<3;c++)xyz.array[3*i+c]=relaxed[offset++]
+  }
+  xyz.needsUpdate=true;meshG.computeVertexNormals()
+ }
+ gesture(0)
  form(leg,dress,[[-.51,.003,.003],[-.474,.047,.05],[-.426,.054,.058],[-.31,.069,.077],[-.166,.087,.104],[-.073,.092,.106],[.014,.082,.088],[.067,.02,.021]])
  form(knee,dress,[[-.48,.023,.024],[-.437,.031,.032],[-.365,.032,.037],[-.23,.054,.062,-.011],[-.16,.062,.069,-.015],[-.098,.058,.061,-.006],[-.03,.047,.051],[.013,.046,.046],[.039,.012,.012]])
  form(knee,gold,[[-.425,.034,.038],[-.415,.034,.038]])
  bead(foot,dress,0,-.027,.029,.045,.046,.079);bead(foot,dress,0,-.049,.099,.045,.024,.086)
- joints.push({drapeSleeve,digits,arm,elbow,wrist,leg,knee,foot,s})}
+ joints.push({drapeSleeve,gesture,fingerEnd,arm,elbow,wrist,leg,knee,foot,s})}
  // A damped angular response at the roots propagates down each lock.
  let previousAngle=0,wind=0,velocity=0
  function breeze(dt){
@@ -526,7 +620,7 @@ function spirit(){
   const q=t%32,step=T.MathUtils.smoothstep
   const wake=step(q,1.12,2.76)*(1-step(q,13.4,15.8))+step(q,21.8,23.7)*(1-step(q,26,29))
   const blink=Math.max(...[5.7,10.1,24.55].map(a=>G(q-a,0,.093,1)))
-  const open=wake*(1-blink)*(.82+.06*cos(t*1.28))
+  const open=wake*(1-blink)*(.857+.069*cos(t*1.28))
   for(const eye of eyes)eye(open,.0019*sin(t*.94)-.002*head.rotation.y)
   if(previousLid!==open)for(const [i,dark,bare,weight] of paintedLids){
    const k=weight*step(open,0,.6)
@@ -789,23 +883,18 @@ function frame(now){
   blend(leg.rotation,'z',l-m.body.rotation.z,r);blend(knee.rotation,'z',k-l,r)
   const bend=c.dip+.66*Math.max(0,s*reach)**2*(.46+.54*spin)
   blend(leg.rotation,'x',p?0:-bend*.46,r);blend(knee.rotation,'x',p?0:bend,r)
-  wrist.rotation.z=s*(.24*sin(b*2+s-.59)+.07);wrist.rotation.y=.35*sin(b+s)
-  wrist.rotation.x=-.12+.15*cos(b+s)
+  wrist.rotation.z=s*(.18*sin(b*2+s-.59)+.035);wrist.rotation.y=s*(.41+.56*sin(b+s))
+  wrist.rotation.x=.06+.13*cos(b+s)
   arm.position.y=1.482+.018*Math.max(0,-cos(arm.rotation.z))
   foot.rotation.z=-k;foot.rotation.x=-knee.rotation.x-leg.rotation.x;foot.rotation.y=s*.19
  }
  const feet=m.joints.map(j=>world.worldToLocal(j.foot.localToWorld(vec(0,-.073,.07))))
  const floor=Math.min(...feet.map(v=>v.y))
  m.body.position.y=-floor
- for(const [side,{s,wrist,drapeSleeve,digits}] of m.joints.entries()){
+ for(const [side,{s,wrist,drapeSleeve,gesture,fingerEnd}] of m.joints.entries()){
   drapeSleeve(t)
-  digits.forEach((f,i)=>{
-   const relax=.5+.5*sin(b+s+.55*i)
-   f.rotation.x=-.028-.037*i-(.09+.075*i)*relax
-   f.userData.tip.rotation.x=-.04-(.07+.065*i)*relax
-   f.rotation.z=s*(i-1.4)*(.057+.05*(1-relax))
-  })
-  const w=world.worldToLocal(digits[1].userData.tip.localToWorld(vec(0,-.073*.45,.007))),hist=hands[side]
+  gesture(b)
+  const w=world.worldToLocal(wrist.localToWorld(fingerEnd.clone())),hist=hands[side]
   const speed=hist.length?Math.min(3,w.distanceTo(hist[0])/Math.max(dt,.001)):0
   credits[side]+=dt*speed*18
   while(credits[side]>=1){scatter(w,s,speed);credits[side]--}
