@@ -961,6 +961,23 @@ function spirit(){
   facing(chalk,seam,v=>seam(v)+sign*.014,layer+.002)
   facing(piping,v=>seam(v)+sign*.03,v=>seam(v)+sign*.032,layer+.002)
  }
+ // Fold the dongjeong continuously around the nape.
+ for(const sign of [-1,1]){
+  function fold(material,start,end,raise){
+   material.side=T.DoubleSide
+   surface(torso,material,8,52,(u,v)=>{
+    const a=v*PI*.5, q=start+(end-start)*u
+    const r=.061+.021*q+.002*sin(PI*q)+raise
+    const x=sign*((.036+.032*q)*cos(a)+r*sin(a))*cos(a)
+    const z=(.065-.029*q)*cos(a)-(.077+.019*q)*sin(a)
+    const lift=1-Math.exp(-11*v)
+    return [x,1.576-.009*q+(.039-.027*q)*lift+raise,z]
+   })
+  }
+  fold(chalk,0,.42,.001)
+  fold(iceBlue,.42,1,0)
+  fold(piping,.89,.95,.0006)
+ }
  // Clavicle patch rounds into the swept neck at its top and ends inside the crossed collar.
  const bib=group(torso)
  const porcelainSkin=mat(0xffffff,.68,0);porcelainSkin.vertexColors=true
