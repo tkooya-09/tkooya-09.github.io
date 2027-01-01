@@ -581,7 +581,7 @@ function spirit(){
  }
  // Fine baby hairs follow the two swept locks. The long ends are free to
  // catch the breeze independently of the rigid coiled bun at the nape.
- const filamentMat=mat(0xffffff,.68,0);filamentMat.transparent=true;filamentMat.opacity=.52;filamentMat.depthWrite=false
+ const filamentMat=mat(0xffffff,.68,0);filamentMat.transparent=true;filamentMat.opacity=.27;filamentMat.depthWrite=false
  filamentMat.side=T.DoubleSide;filamentMat.vertexColors=true
  const filamentPositions=[],filamentColors=[],filamentIndex=[],flyaways=[]
  for(const side of [-1,1]){
@@ -593,10 +593,10 @@ function spirit(){
     vec(-.008+side*.011*v,.122,.075+.006*v),
     vec(side*(.018+.007*v),.095+.012*v,.101+.004*v),
     vec(side*(.048+.012*v),.071+.017*v+curl,.098-.012*v),
-    vec(side*(.072+.016*v),.039+.018*v+curl,.076-.012*v),
-    vec(side*(.083+.011*v),.008+.006*v,.058-.026*v),
-    vec(side*(.089+.008*v),-.014-.01*v,.044-.033*v),
-    loose?vec(side*(.09+.007*v),-.073-.034*v,.043-.022*v):vec(side*.09,-.041-.026*v,.014-.046*v)
+    vec(side*(.072+.016*v),.047+.018*v+curl,.073-.012*v),
+    vec(side*(.084+.011*v),.023+.009*v,.052-.025*v),
+    vec(side*(.088+.007*v),.005-.009*v,.017-.033*v),
+    loose?vec(side*(.088+.007*v),-.055-.022*v,-.041-.022*v):vec(side*.085,-.022-.016*v,-.049-.031*v)
    ])
    const start=filamentPositions.length/3
    for(let k=0;k<=36;k++){
@@ -1990,7 +1990,7 @@ function eclipse(){
  }
  const tex=new T.DataTexture(data,n,n)
  tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true
- const disc=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex,blending:T.AdditiveBlending,depthWrite:false,transparent:true}))
+ const disc=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,depthWrite:false,transparent:true}))
  scene.add(disc)
  return disc
 }
