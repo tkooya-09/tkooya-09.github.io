@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 XIII</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 XV</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
@@ -16,7 +16,7 @@ header,footer{text-shadow:0 1px 6px #000}
 @media(max-width:540px){header{left:2%;right:2%;gap:5px}#speed{min-width:64px;padding:4px}header strong{letter-spacing:0;font-size:15px}header small{letter-spacing:0;font-size:8px}#status{max-width:54px}}
 @media(max-width:350px){#status{display:none}#speed{margin-left:auto}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 XIII</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 XV</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -57,7 +57,7 @@ function measure(now){
  if(next!==level){level=next;resolution();holdResize=now+4000;slow=fast=0}
 }
 
-let opening=true,closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(4.85,2.14/camera.aspect));if(closeView){camera.position.set(0,1.73,Math.max(.93,.48/camera.aspect))}camera.lookAt(0,closeView?1.76:1.10,0);camera.updateProjectionMatrix();resolution()}
+let opening=true,closeView=false;function size(){camera.aspect=innerWidth/innerHeight;camera.position.set(0,1.05,Math.max(4.85,2.14/camera.aspect));if(closeView){camera.position.set(0,1.746,Math.max(.93,.48/camera.aspect))}camera.lookAt(0,closeView?1.76:1.10,0);camera.updateProjectionMatrix();resolution()}
 onresize=size;size()
 $('#zoom').textContent='전체 보기';$('#zoom').onclick=()=>{closeView=opening?false:!closeView;opening=false;stage.style.setProperty('--haze','0');$('#zoom').textContent=closeView?'전체 보기':'가까이';size()}
 function light(c,x,y,z,i){let a=new T.DirectionalLight(c,i);a.position.set(x,y,z);scene.add(a);return a}
@@ -120,9 +120,9 @@ function batchOrnaments(parent){
 }
 
 function spirit(){
- const root=group(world),body=group(root),head=group(body,0,1.748,.004),joints=[]
+ const root=group(world),body=group(root),head=group(body,0,1.703,.004),joints=[]
  const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
- const skin=mat(0xf3cabc),hair=mat(0x171832,.42),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x233669,.32,.34),gold=mat(0xfbe3b7,.31,.24),jade=new T.MeshBasicMaterial({color:0x8dfff5})
+ const skin=mat(0xf3cabc),hair=mat(0x171832,.42),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0xfffaf1,.53,.055),gold=mat(0xfbe3b7,.31,.24),jade=new T.MeshBasicMaterial({color:0x8dfff5})
  function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;o.userData.fixed=true;return o}
  function curve(p,m,r,...points){const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(x=>vec(...x))),14,r,6,false),o=new T.Mesh(g,m);o.userData.fixed=true;p.add(o);return o}
  // Smooth cross sections along each segment, with independent depth and forward offsets.
@@ -140,8 +140,10 @@ function spirit(){
  // Continuous porcelain portrait. Local coordinates use metres.
  // Keep head rotation and limb lengths independent of the narrower costume.
  const torso=group(body),width=.87,depth=.89
- torso.scale.set(width,1,depth)
- head.scale.set(.99,.941,.98).multiplyScalar(.87)
+ const legRatio=1.065
+ torso.scale.set(width,.945,depth)
+ torso.position.y=.055
+ head.scale.set(.99,.941,.98).multiplyScalar(.82)
  
  const G=(x,y,w,h)=>Math.exp(-((x/w)**2+(y/h)**2))
  // Depth of the midface in millimetres, from the chin to the hairline.
@@ -292,13 +294,13 @@ function spirit(){
   let start=-.215+.855*cos(q)-.04*cos(2*q)+.035*sin(3*q+.3)
   let a=start+(PI/2-start)*v,h=q+.58*v
   let r=cos(a)*(1+puff+.014*sin(30*q+3*v)*sin(PI*v))
-  return [.116*r*sin(h),.152*sin(a)+.004,-.012+.137*r*cos(h)]
+  return [.116*r*sin(h),.152*sin(a)+.004+.0299*Math.max(0,sin(a))**3,-.012+.137*r*cos(h)]
  }
  surface(head,hair,120,44,(u,v)=>cap(2*PI*u,v))
  surface(head,hair,120,4,(u,v)=>{let [x,y,z]=cap(2*PI*u,0);return [x*(.77+.23*v),y+.006*(v-1),z*(.77+.23*v)]})
  // A swept fringe built from tapered curved locks. Each follows its own path.
  const thread=mat(0x7789af,.39),chestnut=mat(0x333858,.42)
- const locks=[],tassels=[],fibres=[],threadXYZ=[],threadRGB=[],threadIndex=[]
+ const locks=[],tassels=[]
  function lock(path,width,m,drift=0){
   const line=new T.CatmullRomCurve3(path.map(p=>vec(...p)))
   const holder=group(head)
@@ -309,39 +311,16 @@ function spirit(){
    p.addScaledVector(w,r*cos(a)).addScaledVector(n,r*.54*sin(a))
    return [p.x,p.y,p.z]
   })
-  if(width>.009&&abs(drift)>1.1){
-   const offset=threadXYZ.length/3
-   for(let j=0;j<=32;j++){
-    const v=j/32,p=line.getPoint(v),d=line.getTangent(v)
-    const w=vec(-d.y,d.x,0).normalize(),n=vec().crossVectors(w,d)
-    for(let k=0;k<10;k++){
-     const a=k*PI*.2+.32*sin(5*v+k+drift),loose=k%3===0
-     const spread=width*(.76+.36*sin(PI*v))*Math.pow(1-v,.55)+.0004+(loose?.004:.001)*sin(v*PI)
-     const mid=p.clone().addScaledVector(w,spread*cos(a)).addScaledVector(n,spread*.54*sin(a))
-     const half=(loose?.00038:.00024)*(1-.88*v)
-     const color=new T.Color(k===3?0x7482a8:k%3?0x323756:0x4f597f)
-     const at=threadXYZ.length/3
-     for(let sign of [-1,1]){
-      const point=mid.clone().addScaledVector(w,-sign*half*sin(a)).addScaledVector(n,sign*half*cos(a))
-      threadXYZ.push(point.x,point.y,point.z);threadRGB.push(color.r,color.g,color.b)
-     }
-     if(j)threadIndex.push(at-20,at-19,at,at,at-19,at+1)
-    }
-   }
-   fibres.push(offset)
-  }else if(drift&&abs(drift)>1.1)fibres.push(-1)
-  if(drift)locks.push([holder,drift,abs(drift)>1.1?holder.children[0].geometry.attributes.position.array.slice():null])
+  if(drift)locks.push([holder,drift])
  }
  for(let j=0;j<44;j++){
   const q=j*PI/22
   curve(head,j%4?chestnut:thread,.00024,...Array.from({length:12},(_,k)=>cap(q,.01+k*.081,.004)))
  }
- bead(head,hair,0,.044,-.078,.086,.094,.077)
- for(let j=-5;j<=5;j++){
-  const f=j/5
-  lock([[.068*f,.036,-.125+.026*f*f],[.082*f,-.045,-.148+.055*f*f],
-    [.076*f,-.103,-.119+.034*f*f],[.072*f,-.16,-.139+.026*f*f],
-    [.092*f+.013*sin(j),-.31,-.154+.025*cos(j)],[.14*f,-.68+.079*sin(j),-.245+.06*sin(j)]],.021,j%3?hair:chestnut,3.7+f)
+ // Comb lines follow the same surface as the crown, without a second shell.
+ for(let j=0;j<51;j++){
+  const q=1.72+j*.055
+  curve(head,j%6?chestnut:thread,.00022,...Array.from({length:15},(_,k)=>cap(q,.015+k*.061,.006)))
  }
  for(let s of [-1,1]){
   for(let i=0;i<7;i++){
@@ -373,81 +352,60 @@ function spirit(){
   curve(head,gold,.001,[s*.099,-.050,-.009],[s*.102,-.071,-.009],[s*.104,-.089,-.009])
   bead(head,jade,s*.104,-.09,-.009,.004,.006,.004)
  }
- // Tapered side sections turn behind the ear and follow the nape.
- for(let s of [-1,1])for(let i=0;i<7;i++){
+ // Swept hair gathered into a low braided jjok at the nape.
+ for(const side of [-1,1])for(let i=0;i<7;i++){
   const k=i/6
-  lock([[s*.055,.112,.018],[s*(.096+.009*k),.056,.022-.083*k],
-   [s*(.106-.011*k),-.006,-.026-.071*k],[s*(.096-.018*k),-.071,-.047-.085*k],
-   [s*(.083+.023*k),-.137,-.076-.067*k],[s*(.088+.049*k),-.23,-.102-.094*k],
-   [s*(.11+.06*k),-.39-.07*sin(i),-.19-.053*k]],.015,i%3?hair:chestnut,s*(3.1+k))
+  lock([[side*.048,.116,.041],[side*(.092+.013*k),.065,.036-.06*k],
+   [side*(.109-.012*k),.009,-.015-.066*k],[side*.083,-.042,-.079-.039*k],
+   [side*.038,-.078,-.128],[0,-.091,-.15]],.014,i%3?hair:chestnut)
  }
- // Silver strands anchored at the nape and swept behind the shoulders.
- const ice=mat(0xb0d3ef,.33,.22),indigo=mat(0x283255,.52)
- const star=new T.MeshBasicMaterial({color:0xffedbf}),mist=new T.MeshBasicMaterial({color:0xb2f6ff})
- for(let s of [-1,1]){
-  for(let j=0;j<15;j++){
-   const k=j/14
-   lock([[s*.047,.073,-.072],[s*(.051+.041*k),-.016,-.086],
-    [s*(.044+.076*k),-.14,-.135],[s*(.062+.088*k),-.27,-.175],
-    [s*(.045+.18*k),-.43-.07*sin(j*2),-.206-.063*k+.032*sin(j)],[s*(.11+.21*k+.036*sin(j)),-.71-.16*cos(j),-.268-.091*k+.06*cos(j)]],
-    j%5===3?.00058:.024,j%5===3?ice:j%2?hair:indigo,s*(3.5+3*k))
+ const bun=group(head,0,-.085,-.141)
+ bead(bun,hair,0,0,0,.091,.069,.065)
+ const inkBlue=mat(0x242343,.46),gilt=mat(0xfcd294,.31,.36),porcelain=mat(0xffeee4,.31),coral=mat(0xd57081,.4)
+ for(let j=0;j<3;j++){
+  const path=[]
+  for(let k=0;k<=108;k++){
+   const a=k*PI/54,w=8*a+j*2*PI/3
+   path.push(vec((.067+.009*cos(w))*cos(a),(.046+.009*cos(w))*sin(a),-.032-.009*sin(w)))
   }
-  for(let j=0;j<4;j++){
-   let q=.15+j*.115
-   lock([[s*.079,.06,.08],[s*(.098+j*.003),-.016,.041],
-    [s*(.109+j*.004),-.129,.027],[s*(.134+j*.013),-.183-.014*j,.045],
-    [s*(.11+j*.017),-.246-.015*sin(j*5),.096]],
-    j===2?.0011:.004,j===2?ice:thread,s*(1+q*2))
-  }
-  for(let j=0;j<3;j++){
-   let x=s*(.107+j*.007),y=.034-.014*j
-   const pendant=group(head,s*.092,.068,.072);pendant.userData.moving=true;tassels.push([pendant,s,j])
-   const dx=x-s*.092,h=y-.143
-   curve(pendant,gold,.00054,[0,0,0],[dx,-.033,.003],[dx,h,-.008])
-   bead(pendant,j===1?star:mist,dx,h,-.008,.003,.006,.003)
-   bead(pendant,gold,dx,h+.009,-.007,.0026,.0026,.0026)
-  }
+  const braid=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),144,.014,8,true),j===1?inkBlue:hair)
+  braid.userData.fixed=true;bun.add(braid)
  }
- // Two fine, suspended brow chains follow the hairline.
+ // Inner coil of the rolled braid.
+ for(let j=0;j<12;j++){
+  const points=[]
+  for(let k=0;k<28;k++){
+   const f=k/27,a=f*2*PI+j*PI/6,r=.08+.65*f
+   points.push([.091*r*cos(a),.069*r*sin(a),-.065*Math.sqrt(1-r*r)-.00035])
+  }
+  curve(bun,j%4?chestnut:inkBlue,.00082,...points)
+ }
+ const pin=group(bun,0,.019,-.009)
+ pin.rotation.z=.105
+ curve(pin,gilt,.0046,[-.157,0,0],[0,0,0],[.147,0,0])
+ bead(pin,gilt,-.151,0,0,.017,.003,.003)
  for(const side of [-1,1]){
-  for(let j=0;j<2;j++){
-   const path=[]
-   for(let i=0;i<=16;i++){
-    const u=i/16,x=.092*u,y=.049+.024*u-.012*sin(PI*u)+.008*j
-    const z=.102-.045*u*u+.001*j+.011*T.MathUtils.smoothstep(u,.45,.88)
-    path.push([side*x,y,z])
-    if(i%3===2&&!j)bead(head,i===8?mist:star,side*x,y,z,.00155,.00155,.00155)
-   }
-   curve(head,j?ice:star,.00056,...path)
-  }
+  for(let i=0;i<3;i++)bead(pin,i===1?jade:gilt,side*(.112+.006*i),0,0,.003,.007,.007)
  }
- const moonGem=group(head,0,.048,.104)
- for(let i=0;i<8;i++){
-  const a=PI*i/4
-  bead(moonGem,star,.006*sin(a),.007*cos(a),0,.0012,i%2?.003:.005,.0013).rotation.z=-a
+ function plum(p,x,y,z,size){
+  const bloom=group(p,x,y,z)
+  for(let j=0;j<5;j++){
+   const a=j*2*PI/5
+   bead(bloom,porcelain,size*.55*sin(a),size*.55*cos(a),0,size*.385,size*.52,size*.19).rotation.z=-a
+   bead(bloom,gilt,size*.32*sin(a),size*.32*cos(a),-size*.19,size*.06,size*.06,size*.06)
+  }
+  bead(bloom,coral,0,0,0,size*.27,size*.27,size*.31)
  }
- bead(moonGem,mist,0,0,.002,.0037,.005,.0025)
- // Gilded phoenix combs with leaf-shaped enamel vanes and pearl drops.
- const gilt=mat(0xffd899,.31,.24),shell=mat(0xfaf5ff,.32),enamel=mat(0x54889b,.32,.18)
- for(let s of [-1,1]){
-  const comb=group(head,s*.089,.066,.064)
-  comb.rotation.y=.32*s
-  for(let j=0;j<6;j++){
-   const wing=group(comb,s*.004*j,-.003*j,0)
-   wing.rotation.z=-s*(.21+.204*j)
-   const h=.039+.026*sin(.57*j+.46)
-   for(let band=0;band<2;band++)form(wing,band?j%2?enamel:shell:gilt,Array.from({length:25},(_,i)=>{
-    const u=i/24,w=(band?.0042:.0063)*sin(PI*u)**.9*(1.3-u)
-    return [h*(band?.07+.76*u:u),w,.48*w,.015*sin(u*PI)+(band?.0022:0)]
-   }),12)
-   bead(wing,star,0,h,0,.0014,.002,.0014)
-  }
-  for(let j=0;j<7;j++){
-   const q=j*PI*2/7
-   bead(comb,shell,.012*sin(q),.012*cos(q),.01,.005,.011,.003).rotation.z=-q
-  }
-  bead(comb,gilt,0,0,.015,.007,.007,.004)
-  bead(comb,mist,0,0,.019,.004,.005,.002)
+ plum(pin,.149,.008,0,.026)
+ plum(pin,.171,-.011,0,.014)
+ plum(pin,-.132,0,0,.012)
+ plum(head,.095,.028,.061,.016)
+ for(let j=0;j<2;j++){
+  const d=group(pin,.145+.015*j,-.012,0),len=.068-.021*j
+  d.userData.moving=true;tassels.push([d,1,j])
+  curve(d,gilt,.00085,[0,0,0],[0,-len*.5,0],[0,-len,0])
+  for(let k=1;k<4;k++)bead(d,porcelain,0,-k*len/4,0,.0025,.0025,.0025)
+  bead(d,jade,0,-len,0,.004,.008,.004)
  }
  const throat=mat(0xffffff,.63);throat.vertexColors=true
  const neck=form(torso,throat,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.055,.051,-.007],[1.627,.046,.042,-.006],[1.656,.045,.043,-.002],[1.691,.049,.051,.001],[1.724,.052,.055,.004]])
@@ -459,117 +417,213 @@ function spirit(){
   tones.push(c.r,c.g,c.b)
  }
  neckG.setAttribute('color',new T.Float32BufferAttribute(tones,3))
- form(torso,dress,[[.889,.001,.001],[.917,.131,.089],[.981,.177,.129],[1.045,.18,.13],[1.12,.155,.111],[1.194,.127,.092],[1.24,.128,.099],[1.33,.16,.115,.009],[1.395,.182,.135,.012],[1.45,.187,.116],[1.493,.192,.109],[1.54,.148,.091],[1.579,.067,.066]])
- form(torso,gold,[[1.175,.135,.101],[1.187,.134,.099],[1.195,.132,.098]])
- form(torso,jade,[[1.204,.13,.096],[1.21,.13,.097]])
+ // Short jeogori with a rounded front above the high chima band.
+ const jacket=[[1.253,.163,.119],[1.264,.167,.12],[1.31,.167,.124,.004],[1.39,.184,.134,.009],[1.445,.191,.128,.005],[1.495,.195,.11],[1.542,.147,.088],[1.578,.066,.066]]
+ const pearl=mat(0xfffcf5,.54),celadon=mat(0x73acb8,.43,.09),piping=mat(0xe6bd85,.41,.15)
+ form(torso,pearl,jacket,80)
+ form(torso,celadon,[[1.246,.166,.12],[1.259,.168,.123],[1.272,.17,.125]],80)
+ form(torso,piping,[[1.26,.169,.124],[1.264,.171,.126]],80)
  // Opaque pleated underskirt, anchored to the waist underneath the light veils.
- const satin=mat(0xffffff,.42,.17);satin.vertexColors=true;satin.side=T.DoubleSide
- const lining=group(torso,0,1.184,0),deep=new T.Color(0x17193f),teal=new T.Color(0x448aaa),trim=new T.Color(0xecc28c)
+ const satin=mat(0xffffff,.55,.035);satin.vertexColors=true;satin.side=T.DoubleSide
+ const lining=group(torso,0,1.252,0),deep=new T.Color(0xfffcf4),teal=new T.Color(0xc3e2ef),trim=new T.Color(0xeac896)
  function pleat(u,v,phase,flare){
   let a=-2*PI*u+.27*v+.12*v*sin(phase),fold=cos(20*a+v*.9)
-  let r=.136+.12* Math.sin(v*PI*.85)+(.22+.12*flare)*v**1.6+.029*fold*v
-  return [r*sin(a)+.064*v*sin(phase),-v*(.91-.09*flare)+v*v*(.045*sin(4*a+phase)+.038*cos(3*a-phase)),r*.81*cos(a)]
+  let r=.163+.155* Math.sin(v*PI*.85)+(.24+.105*flare)*v**1.6+.023*fold*(.12+.88*v)
+  return [r*sin(a)+.064*v*sin(phase),-v*(1.19-.125*flare)+v*v*(.045*sin(4*a+phase)+.038*cos(3*a-phase)),r*.75*cos(a)]
  }
- const frostTint=new T.Color(0x9df7fa)
+ const frostTint=new T.Color(0xffffff)
  surface(lining,satin,240,80,(u,v)=>{
   const color=deep.clone().lerp(teal,.06+.82*v*v)
   const petal=Math.abs(cos(PI*12*u)),curl=.72+.16*petal**3
   const thread=abs(v-curl)
-  const lotus=abs(sin(PI*10*u)),vein=.28+.37*lotus**1.6
+  const lotus=abs(sin(PI*10*u)),vein=.62+.19*lotus**1.6
   color.lerp(frostTint,.42*petal**6*sin(v*PI)**2)
   color.lerp(frostTint,.23*G(v-vein,0,.06,1))
-  color.lerp(trim,.85*G(v-vein,0,.011,1))
-  color.lerp(trim,.84*G(v-.42+.055*cos(80*PI*u),lotus-.71,.018,.095))
+  color.lerp(trim,.53*G(v-vein,0,.011,1))
+  color.lerp(frostTint,.22*G(v-.77,0,.08,1))
   color.lerp(frostTint,.78*G(v-.675,lotus,.016,.086))
-  if(thread<.009||abs(v-.91+.022*cos(48*PI*u))<.008)color.lerp(trim,.84)
-  if(abs(v-.68+.14*petal)<.012&&petal>.4)color.lerp(frostTint,.6)
+  if(abs(v-.91+.022*cos(48*PI*u))<.008)color.lerp(trim,.84)
+  if(abs(v-.68+.14*petal)<.012&&petal>.4)color.lerp(frostTint,.44)
   if(Math.round(v*80)===79||Math.round(v*80)===76)color.lerp(trim,.9)
   return [...pleat(u,v,0,0),color]
  })
  const cloth=lining.children[0].geometry
+ // Stitched plum blossom sprays. Wrapped UVs keep the stitchwork on the folds.
+ function brocade(sleeve){
+  const canvas=document.createElement('canvas')
+  canvas.width=sleeve?512:2048;canvas.height=sleeve?768:1024
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height)
+  ctx.lineCap='round';ctx.lineJoin='round'
+  function path(d,fill,stroke='#b48749',w=1.6){
+   const p=new Path2D(d)
+   if(fill){ctx.fillStyle=fill;ctx.fill(p)}
+   ctx.lineWidth=w;ctx.strokeStyle=stroke;ctx.stroke(p)
+  }
+  function bloom(x,y,r){
+   ctx.save();ctx.translate(x,y);ctx.scale(r,r)
+   for(let j=0;j<5;j++){
+    ctx.rotate(2*PI/5)
+    const grad=ctx.createLinearGradient(0,0,0,-39)
+    grad.addColorStop(0,'#983656');grad.addColorStop(.64,'#f297a4');grad.addColorStop(1,'#fff3db')
+    path('M0 0 C-26 -12 -20 -46 0 -36 C20 -46 26 -12 0 0Z',grad)
+    for(let i=-2;i<=2;i++)path('M0 -3 Q'+i*6+' -18 '+i*4+' -31',null,'#fce7bc',.85)
+    path('M0 0L-4 -15M0 0L6 -12',null,'#e4ac42',1.5)
+   }
+   ctx.fillStyle='#d09336';ctx.beginPath();ctx.arc(0,0,6,0,PI*2);ctx.fill();ctx.restore()
+  }
+  function butterfly(x,y,r){
+   ctx.save();ctx.translate(x,y);ctx.rotate(.39);ctx.scale(r,r)
+   for(const s of [-1,1]){
+    ctx.save();ctx.scale(s,1)
+    path('M2 1 C12 -39 49 -45 58 -42 C52 -14 47 4 2 5Z','#42849a')
+    path('M2 4 Q54 -4 36 31 Q29 42 22 32 L13 43 Q16 27 2 4Z','#93daca')
+    path('M2 4 Q24 -14 50 -33 M2 5 L40 -7 M3 5 Q26 8 28 28 M3 -6 Q6 -24 14 -27',null,'#c29853',2)
+    path('M17 -13 Q28 -32 47 -34 Q31 -16 17 -13Z','#fdf4da')
+    ctx.restore()
+   }
+   path('M0 -11L0 19',null,'#613f47',5);ctx.restore()
+  }
+  function spray(x,y,scale){
+   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
+   path('M-84 65 Q-15 20 -37 -65 T11 -191 M-29 -31 Q12 -78 66 -72 M-36 -96 Q-78 -102 -84 -150',null,'#9b7745',4)
+   for(const [a,b,c] of [[-38,-39,-1],[-39,-90,1],[-37,-60,-1],[10,-63,1],[-48,27,1],[-38,-137,-1]]){
+    ctx.save();ctx.translate(a,b);ctx.scale(c,1)
+    path('M0 0 Q0 -37 46 -41 Q30 -4 0 0Z','#5d9888')
+    path('M0 0L35 -32',null,'#edd6a4');ctx.restore()
+   }
+   bloom(-38,-97,.89);bloom(51,-73,.72);bloom(3,-183,.63);bloom(-74,-151,.44);bloom(-29,1,.47)
+   butterfly(60,-198,.74)
+   ctx.restore()
+  }
+  if(sleeve){for(let i=0;i<3;i++)spray(85+171*i,195,.7)}
+  else for(let i=0;i<8;i++){
+   const x=128+i*256
+   spray(x,863,i%2?1.05:.82)
+   butterfly(x-60,463+67*cos(i*PI),.64)
+  }
+  const tex=new T.CanvasTexture(canvas)
+  tex.flipY=false;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
+  return tex
+ }
+ function wrap(g,U,V){
+  const uv=[]
+  for(let y=0;y<=V;y++)for(let x=0;x<=U;x++)uv.push(x/U,y/V)
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ }
+ satin.map=brocade(false);wrap(cloth,240,80)
+ const cuffs=brocade(true)
  const pleats=Array.from({length:241},(_,i)=>{
   const a=-2*PI*i/240
   return [sin(a),cos(a),sin(20*a),cos(20*a),sin(4*a),cos(4*a),sin(3*a),cos(3*a)]
  })
- function flow(phase,flare){
+ // Damped twist and radial lift are driven by the measured turn rate.
+ let lastYaw=0,twistLag=0,twistRate=0,billow=0,billowRate=0
+ function flow(phase,spin,dt,yaw){
+  const rate=T.MathUtils.clamp(Math.atan2(sin(yaw-lastYaw),cos(yaw-lastYaw))/Math.max(dt,.001),-4,4)
+  lastYaw=yaw
+  const steps=Math.max(1,Math.ceil(dt/.012)),h=dt/steps
+  for(let n=0;n<steps;n++){
+   twistRate+=h*(29*(-.24*rate-twistLag)-7.2*twistRate)
+   twistLag+=h*twistRate
+   billowRate+=h*(22*(.17*spin+.205*abs(rate)-billow)-6.6*billowRate)
+   billow+=h*billowRate
+  }
+  const flare=T.MathUtils.clamp(billow,0,1)
+  const lean=body.rotation.z,ca=cos(lean),sa=sin(lean)
+
   const pos=cloth.attributes.position
   const sp=sin(phase),cp=cos(phase)
   for(let j=0;j<=80;j++){
-   const v=j/80,twist=.27*v+.12*v*sp,co=cos(twist),si=sin(twist)
-   const a=20*twist+v*.9,fc=cos(a),fs=sin(a)
-   const base=.136+.12*sin(v*PI*.85)+(.22+.12*flare)*v**1.6
+   const v=j/80,twist=.12*v+.105*v*sin(phase-1.1*v)+twistLag*v*v,co=cos(twist),si=sin(twist)
+   const a=20*twist+v*.9+.13*sin(phase-2*v),fc=cos(a),fs=sin(a)
+   const base=.163+.155*sin(v*PI*.85)+(.24+.164*flare)*v**1.6
    for(let i=0;i<=240;i++){
-    const p=pleats[i],r=base+.029*v*(p[3]*fc-p[2]*fs)
-    const y=-v*(.91-.09*flare)+v*v*(.045*(p[4]*cp+p[5]*sp)+.038*(p[7]*cp+p[6]*sp))
-    pos.setXYZ(j*241+i,r*(p[0]*co+p[1]*si)+.064*v*sp,y,r*.81*(p[1]*co-p[0]*si))
+    const p=pleats[i],r=base+.023*(.12+.88*v)*(p[3]*fc-p[2]*fs)
+    const x=r*(p[0]*co+p[1]*si)+.059*v*v*sin(phase-1.3*v)
+    const y=-v*(1.19-.138*flare)+v*v*(.036*(p[4]*cp+p[5]*sp)+.029*(p[7]*cp+p[6]*sp)+.012*twistRate*(p[0]*co+p[1]*si))
+    const floorY=((.025-body.position.y-x*width*sa)/ca-torso.position.y)/torso.scale.y-lining.position.y
+    pos.setXYZ(j*241+i,x,Math.max(y,floorY),r*.75*(p[1]*co-p[0]*si))
    }
   }
   pos.needsUpdate=true;gridNormals(cloth,241)
   for(let i=0;i<2;i++){
-   pendants[i].rotation.z=.13*sin(phase-.4*i)+flare*.26
-   pendants[i].rotation.x=-.1-.13*flare-.05*cos(phase)
+   pendants[i].rotation.z=.063*sin(phase-.4*i)+flare*.16
+   pendants[i].rotation.x=-.06-.1*flare-.031*cos(phase)
   }
  }
- // Curved shoulder mantle. Embroidered petal borders follow its surface.
- const mantle=mat(0xffffff,.44,.18);mantle.side=T.DoubleSide;mantle.vertexColors=true
- const frost=new T.Color(0xc6f3ed),lagoon=new T.Color(0x21426f)
- surface(torso,mantle,256,32,(u,v)=>{
-  const theta=-u*2*PI,flute=cos(theta*14),side=abs(sin(theta))
-  const edge=1.418+.061*side+.016*flute
-  const y=1.597+(edge-1.597)*v
-  const radius=.063+.154*Math.sin(v*1.45)
-  const depth=.062+.093*Math.sin(v*1.45)
-  const c=lagoon.clone().lerp(deep,v*.92)
-  const leaf=Math.pow(abs(cos(theta*7)),4)*Math.pow(sin(v*PI),2)
-  c.lerp(frost,.76*leaf)
-  c.lerp(trim,.92*G(v-.63,flute+.72,.052,.23))
-  c.lerp(frost,.74*G(v-.28-.06*flute,0,.024,1))
-  if(v>.965||Math.abs(v-.84)<.017||v<.049)c.copy(trim)
-  if(v>.18&&v<.79)c.lerp(trim,.83*G(flute-.3-.65*cos(PI*v),0,.19,1))
-  return [sin(theta)*radius,y,cos(theta)*depth+.009*v,c]
- })
- for(let i=0;i<12;i++){
-  const a=i*PI/6
-  bead(torso,i%2?shell:gilt,.026*sin(a),1.46+.026*cos(a),.161,.006,.016,.005).rotation.z=-a
+ // Lay the crossed git, white dongjeong, and goreum over the jacket.
+ function chest(x,y){
+  let j=1
+  while(j<jacket.length-1&&y>jacket[j][0])j++
+  const a=jacket[j-1],b=jacket[j],v=T.MathUtils.clamp((y-a[0])/(b[0]-a[0]),0,1)
+  const mix=i=>T.MathUtils.lerp(a[i]||0,b[i]||0,v)
+  return mix(3)+mix(2)*Math.sqrt(Math.max(.02,1-(x/mix(1))**2))
  }
- bead(torso,gilt,0,1.46,.167,.017,.019,.006)
- bead(torso,ribbon,0,1.46,.172,.012,.015,.006)
- bead(torso,mist,0,1.463,.177,.003,.005,.002)
- // Weighted silk pendants hang from a shared brooch.
+ function facing(m,left,right,offset){
+  m.side=T.DoubleSide
+  surface(torso,m,6,44,(u,v)=>{
+   const x=T.MathUtils.lerp(left(v),right(v),u),y=1.576-.208*v
+   return [x,y,chest(x,y)+offset+.0012*sin(PI*u)]
+  })
+ }
+ const chalk=mat(0xffffff,.68),iceBlue=mat(0xa6cbd5,.56)
+ for(const sign of [-1,1]){
+  const seam=v=>sign*(.05-.116*v**1.25)
+  const layer=sign===1?.004:.011
+  facing(iceBlue,seam,v=>seam(v)+sign*.034,layer)
+  facing(chalk,seam,v=>seam(v)+sign*.014,layer+.002)
+  facing(piping,v=>seam(v)+sign*.03,v=>seam(v)+sign*.032,layer+.002)
+ }
+ // Recess the neckline between the crossed facings.
+ surface(torso,skin,20,20,(u,v)=>{
+  const y=1.588-.116*v,x=(1-2*u)*.05*(1-v**1.25)
+  return [x,y,chest(x,y)+.002-.019*Math.max(0,1-v*8)]
+ })
+ const knot=group(torso,.063,1.371,.165)
+ const tie=mat(0x53899b,.54,.04);tie.side=T.DoubleSide
+ bead(knot,tie,0,0,0,.027,.023,.015)
+ bead(knot,piping,0,0,.026,.012,.012,.005)
+ bead(knot,jade,0,0,.031,.007,.008,.003)
+ surface(knot,tie,8,40,(u,v)=>{
+  const a=2*PI*v
+  return [-.073*(1-cos(a))+.015*(u-.5),.011*sin(a)+.011*(1-cos(a))+(.039+.01*sin(a))* (u-.5),.011+.006*sin(PI*u)+.013*sin(a)]
+ })
  const pendants=[]
- for(const s of [-1,1]){
-  const knot=group(torso,.04*s,1.182,.105)
-  bead(knot,gilt,0,0,0,.014,.014,.009)
-  const strand=group(knot)
-  curve(strand,gold,.002,[0,0,0],[s*.03,-.08,.056],[s*.036,-.157,.093])
-  bead(strand,enamel,s*.036,-.16,.093,.014,.028,.011)
-  for(let j=0;j<7;j++)curve(strand,j%3?ice:gilt,.0015,[s*.036,-.185,.104],[s*(.031+.002*j),-.23,.138],[s*(.019+.006*j),-.29-.012*cos(j),.177])
+ for(let j=0;j<2;j++){
+  const strand=group(knot,0,-.004,-.005*j)
+  const fabric=j?iceBlue:tie
+  surface(strand,fabric,10,48,(u,v)=>{
+   const width=.044+.009*v
+   return [(j?-.137:.038)*v+width*(u-.5)+.011*sin(6*v),-(j?.34:.45)*v+.006*u,.016+(.182-.047*j)*v+.012*sin(7*v)+.004*sin(PI*u)]
+  })
   pendants.push(strand)
  }
  for(let s of [-1,1]){
- const arm=group(body,.174*width*s,1.482),elbow=group(arm,0,-.316),wrist=group(elbow,0,-.277),leg=group(body,.091*width*s,1),knee=group(leg,0,-.468),foot=group(knee,0,-.459)
+ const arm=group(body,.174*width*s,1.4555),elbow=group(arm,0,-.316),wrist=group(elbow,0,-.277),leg=group(body,.091*width*s,1),knee=group(leg,0,-.468*legRatio),foot=group(knee,0,-.459*legRatio)
  // A single skinned sleeve from shoulder cap to cuff. Interpolate the two
  // rigid bone transforms through a narrow blend zone at the elbow.
  const silkM=mat(0xffffff,.41,.16);silkM.vertexColors=true;silkM.side=T.DoubleSide
- const coat=group(arm),U=72,V=60,rest=[],sapphire=new T.Color(0x253061),sea=new T.Color(0x4c9daf),snow=new T.Color(0xf2f9ff)
+ const coat=group(arm),U=72,V=60,rest=[],sapphire=new T.Color(0xfffcf6),sea=new T.Color(0xe3eff8),snow=new T.Color(0xf2f9ff)
  surface(coat,silkM,U,V,(u,v)=>{
   let d=.563-.624*v,q=u*2*PI,k=d/.563
   const cap=Math.sqrt(Math.max(.0001,1-(Math.min(0,d)/.061)**2))
   const hem=T.MathUtils.smoothstep(k,.55,1)
-  const r=cap*(.055-.016*k+.064*hem+.008*hem*cos(9*q+.7*k))
+  const r=cap*(.059+.029*sin(PI*k)+.013*hem+.004*hem*cos(9*q+.7*k))
   const x=r*sin(q),z=r*cos(q)
-  rest.push([x,-d,z,T.MathUtils.smoothstep(d,.237,.389),hem])
+  rest.push([x,-d,z,T.MathUtils.smoothstep(d,.237,.389),Math.max(0,sin(PI*k))**1.3+.22*hem])
   let c=sapphire.clone().lerp(sea,T.MathUtils.smoothstep(k,.04,.7)).lerp(snow,.86*hem)
   const vine=cos(8*q)
   c.lerp(snow,.32*G(k-.56-.12*vine,0,.058,1))
-  c.lerp(gold.color,.83*G(k-.56-.12*vine,0,.017,1))
-  c.lerp(gold.color,.94*G(k-.78-.072*vine,0,.021,1))
+  c.lerp(gold.color,.27*G(k-.56-.12*vine,0,.017,1))
+  c.lerp(gold.color,.48*G(k-.78-.072*vine,0,.021,1))
   if(k>.4&&k<.75)c.lerp(snow,.31*(.5+.5*vine)**5*sin((k-.4)*PI/.35)**2)
   if([0,3,4,46].includes(Math.round(v*V)))c.copy(gold.color)
-  if(Math.round(v*V)===2)c.copy(sapphire)
+  if(Math.round(v*V)===2)c.copy(celadon.color)
   return [x,-d,z,c]
  })
  const sleeve=coat.children[0],g=sleeve.geometry,work=vec(),down=vec(),inv=new T.Quaternion()
+ silkM.map=cuffs;wrap(g,U,V)
  sleeve.frustumCulled=false
  function drapeSleeve(time){
   arm.getWorldQuaternion(inv).invert();down.set(0,-1,0).applyQuaternion(inv)
@@ -577,7 +631,8 @@ function spirit(){
   for(let n=0;n<rest.length;n++){
    const [x,y,z,w,h]=rest[n]
    work.set(x,y+.316,z).applyQuaternion(elbow.quaternion);work.y-=.316
-   const sag=h*(.059+.012*sin(time*1.35+s+z*13))
+   const underside=Math.max(0,(x*down.x+z*down.z)/.091)
+   const sag=h*(.032+.072*underside+.01*sin(time*1.35+s+z*13))
    pos.setXYZ(n,x+(work.x-x)*w+sag*down.x,y+(work.y-y)*w+sag*down.y,z+(work.z-z)*w+sag*down.z)
   }
   pos.needsUpdate=true;gridNormals(g,U+1)
@@ -698,18 +753,11 @@ function spirit(){
  bead(foot,dress,0,-.027,.029,.045,.046,.079);bead(foot,dress,0,-.049,.099,.045,.024,.086)
  // Slim the meshes in bone space so the skeleton keeps its reach.
  for(const bone of [leg,knee,elbow])for(const part of bone.children){
-  if(part.isMesh)part.scale.set(.88,1,.89)
+  if(part.isMesh)part.scale.set(.88,bone===elbow?1:legRatio,.89)
  }
  wrist.scale.setScalar(.91)
  foot.scale.set(.9,1,.96)
  joints.push({drapeSleeve,gesture,fingerEnd,arm,elbow,wrist,leg,knee,foot,s})}
- const fibreGeo=new T.BufferGeometry(),threadPos=new T.Float32BufferAttribute(threadXYZ,3)
- fibreGeo.setIndex(threadIndex);fibreGeo.setAttribute('position',threadPos)
- fibreGeo.setAttribute('color',new T.Float32BufferAttribute(threadRGB,3))
- fibreGeo.computeVertexNormals()
- const fineHair=new T.Mesh(fibreGeo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
- fineHair.frustumCulled=false;head.add(fineHair)
- const drag=new Float32Array(33),lag=new Float32Array(33),flutter=new Float32Array(10)
  // A damped angular response at the roots propagates down each lock.
  let previousAngle=0,wind=0,velocity=0
  function breeze(dt){
@@ -719,32 +767,7 @@ function spirit(){
   const target=T.MathUtils.clamp(twist/Math.max(.016,dt),-3,3)*.05
   velocity+=(target-wind)*dt*27
   velocity*=Math.exp(-6*dt);wind+=velocity*dt
-  drag[0]=wind
-  for(let j=1;j<=32;j++){
-   drag[j]+=(drag[j-1]-drag[j])*(1-Math.exp(-dt*54))
-   lag[j]+=(drag[j]-lag[j])*(1-Math.exp(-dt*10))
-  }
-  let slot=0
-  for(let k=0;k<10;k++)flutter[k]=.0048*sin(2.1*t+.64*k)
-  for(const [holder,d,rest] of locks){
-   if(!rest){holder.rotation.z=d*.009*sin(t*1.7+d);continue}
-   const g=holder.children[0].geometry,p=g.attributes.position,offset=fibres[slot++]
-   for(let j=1;j<=32;j++){
-    const u=j/32,phase=t*1.62-u*4+.18*d,tail=u*u
-    const length=abs(d)<3?.16:1
-    const x=length*tail*(.046*sin(phase)+drag[j]*(.58+.46*u)+.01*d*sin(.65*phase)+.015*sin(phase*2.4+d))
-    const y=length*tail*(abs(drag[j])*.38+.01*sin(phase+d))
-    const z=length*tail*(.035*cos(phase+.12*d)-abs(drag[j])*.35)
-    if(offset>=0)for(let k=0;k<10;k++){
-     const a=offset+j*20+k*2
-     const dx=x+tail*(flutter[k]+(lag[j]-drag[j])*(k%3)*.13)
-     for(let i=a;i<a+2;i++)threadPos.setXYZ(i,threadXYZ[i*3]+dx,threadXYZ[i*3+1]+y,threadXYZ[i*3+2]+z+flutter[9-k]*tail)
-    }
-    for(let k=j*11;k<(j+1)*11;k++)p.setXYZ(k,rest[k*3]+x,rest[k*3+1]+y,rest[k*3+2]+z)
-   }
-   p.needsUpdate=true;gridNormals(g,11)
-  }
-  threadPos.needsUpdate=true
+  for(const [holder,d] of locks)holder.rotation.z=d*.009*sin(t*1.7+d)
   for(const [pivot,s,j] of tassels){
    pivot.rotation.z=.065*sin(2*t+.32*j+s)+wind*1.3
    pivot.rotation.x=.11*cos(t*1.6+.4*j)+.6*wind
@@ -782,7 +805,7 @@ function spirit(){
 model=spirit();batchOrnaments(model.head);pick.hidden=true
 const silk=new T.ShaderMaterial({uniforms:uni,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:`varying vec2 q;varying vec3 n;void main(){q=uv;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 q;varying vec3 n;uniform vec3 a,b,c;uniform float time;
 void main(){float u=q.x,v=q.y,r=pow(1.-abs(normalize(n).z),2.);float k=sin(31.*u+4.*sin(v*5.+time)+time);float f=.5+.46*sin(u*7.+v*3.+time*.65+k*.31);float line=pow(.5+.5*sin(330.*u+k*3.+v*8.),16.);float edge=smoothstep(.984,1.,v)+1.-smoothstep(0.,.012,v);float ripple=.5+.5*sin(13.*v+3.*sin(7.*u+time)+k*.7-time);
-vec3 col=mix(a,b,smoothstep(.1,.95,f*.76+ripple*.24))+c*(r*.52+edge*.8+line*.21+pow(ripple,9.)*.09);gl_FragColor=vec4(col,(.069+.16*r+.038*k+.075*edge)*(1.-.59*v)*smoothstep(0.,.12,u));}`})
+vec3 col=mix(a,b,smoothstep(.1,.95,f*.76+ripple*.24))+c*(r*.52+edge*.8+line*.21+pow(ripple,9.)*.09);gl_FragColor=vec4(mix(col,vec3(.88,.94,1.),.34),(.036+.081*r+.017*k+.051*edge)*(1.-.59*v)*smoothstep(0.,.12,u));}`})
 silk.forceSinglePass=true
 const veils=[]
 for(let s of [-1,1])for(let l=0;l<4;l++){let g=new T.PlaneGeometry(1,1,48,18),o=new T.Mesh(g,silk);world.add(o);o.frustumCulled=false;veils.push({s,l,g})}
@@ -811,7 +834,7 @@ function drape(s,l,g,w,h,dt){
  const steps=Math.ceil(dt/.014)||1,ds=dt/steps,decay=Math.exp(-7*ds)
  for(let i=0;i<=48;i++){
  const u=i/48,phi=t*1.57-u*5+l*.92+s*.55
- const x=.065+u*(Math.abs(w.x)+.23+.081*l),y=1.48+(h-1.48)*u+.115*sin(PI*u)*sin(phi),z=w.z*u-.29+.064*l
+ const x=.065+u*(Math.abs(w.x)+.23+.081*l),y=1.515+(h-1.515)*u+.115*sin(PI*u)*sin(phi),z=w.z*u-.29+.064*l
  for(let j=0;j<=18;j++){
  const v=j/18,k=3*(j*49+i),q=phi+v*3.2,fold=sin(u*32+v*3+sin(u*15+t)+l)
  const X=s*(x+v*(.07+u*(.34+.26*sin(q)+.078*fold))),Y=Math.max(.012,y-v*(.96-.093*l+.21*sin(q+u*6)+.046*fold)+.04*sin(15*v+phi)*v),Z=z+.085*sin(phi+u*14)+v*(.29*cos(q)+.174*fold)-.12*(1-u)
@@ -836,12 +859,12 @@ dots.frustumCulled=false;world.add(dots)
 const skirts=[0,1,2].map(()=>{let mesh=new T.Mesh(new T.PlaneGeometry(1,1,96,12),silk);mesh.frustumCulled=false;world.add(mesh);return mesh.geometry})
 function skirt(t){
  for(let l=0;l<3;l++){
- let waist=world.worldToLocal(model.body.localToWorld(vec(0,1.19,0))),g=skirts[l],p=g.attributes.position
+ let waist=world.worldToLocal(model.body.localToWorld(vec(0,1.238,0))),g=skirts[l],p=g.attributes.position
  for(let i=0;i<=96;i++){
  let a=i*PI/48,fold=sin(13*a+2*t+l),wave=sin(3*a+2*t+.7*l)
  for(let j=0;j<=12;j++){
- let v=j/12,b=a+v*.62+.34*sin(t),radius=.122+v**1.5*(.46+.13*wave+.08*fold+.09*l)
- p.setXYZ(i+j*97,radius*cos(b)+waist.x*(1-v),waist.y-v*(.72-.14*l+.14*wave+.045*fold),radius*sin(b)*.76)
+ let v=j/12,b=a+v*.62+.34*sin(t),radius=.144+v**1.5*(.46+.13*wave+.08*fold+.09*l)
+ p.setXYZ(i+j*97,radius*cos(b)+waist.x*(1-v),waist.y-v*(1.02-.14*l+.14*wave+.045*fold),radius*sin(b)*.76)
  }}p.needsUpdate=true;gridNormals(g,97,-1)}}
 let glow=new T.Mesh(new T.PlaneGeometry(5,5),new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform vec3 a,b;void main(){float d=length(q-.5);gl_FragColor=vec4(mix(b,a,min(1.,d*5.)),.29*exp(-d*11.));}'}));glow.rotation.x=-PI/2;world.add(glow)
 let engine,stream,busy=false,token=0,lastFrame=-1
@@ -1016,8 +1039,8 @@ function moonlight(m,c){
  if(opening){
   const k=smooth((t-2.2)/5.6)
   stage.style.setProperty("--haze",String(.84*(1-k)))
-  camera.position.set(0,T.MathUtils.lerp(1.73,1.05,k),T.MathUtils.lerp(Math.max(1.23,.69/camera.aspect),Math.max(4.85,2.14/camera.aspect),k))
-  camera.lookAt(0,T.MathUtils.lerp(1.73,1.10,k),0)
+  camera.position.set(0,T.MathUtils.lerp(1.746,1.05,k),T.MathUtils.lerp(Math.max(1.23,.69/camera.aspect),Math.max(4.85,2.14/camera.aspect),k))
+  camera.lookAt(0,T.MathUtils.lerp(1.746,1.10,k),0)
   if(k>=1){opening=false;$('#zoom').textContent='가까이'}
  }
 }
@@ -1037,7 +1060,6 @@ function frame(now){
  m.head.rotation.y=c.gaze+.048*sin(b)-.14*spin*sin(2*b)
  m.head.rotation.z=.055*cos(b)-m.body.rotation.z*.62
  m.head.rotation.x=.012+.065*cos(b)+.16*end-.032*lift
- m.flow(2*b,spin)
  m.look(dt)
  for(let {s,arm,elbow,leg,knee,wrist,foot} of m.joints){
   const i=(s===1)!==Boolean(p&&p[11].x<p[12].x)?11:12
@@ -1055,12 +1077,13 @@ function frame(now){
   blend(wrist.rotation,'z',s*(.32*sin(phrase-.45)+.11*sin(2*phrase)+.13*fan-.18*end),1-Math.exp(-dt*7))
   blend(wrist.rotation,'y',s*(.08+.98*unfurl+.25*fan-.31*end+.16*spin),1-Math.exp(-dt*6))
   blend(wrist.rotation,'x',.04+.22*cos(phrase-.34)-.12*fan,1-Math.exp(-dt*8))
-  arm.position.y=1.482+.018*Math.max(0,-cos(arm.rotation.z))
+  arm.position.y=1.4555+.018*Math.max(0,-cos(arm.rotation.z))
   foot.rotation.z=-k;foot.rotation.x=-knee.rotation.x-leg.rotation.x;foot.rotation.y=s*.19
  }
  const feet=m.joints.map(j=>world.worldToLocal(j.foot.localToWorld(vec(0,-.073,.07))))
  const floor=Math.min(...feet.map(v=>v.y))
  m.body.position.y=-floor
+ m.flow(2*b,spin,dt,desired)
  for(const [side,{s,wrist,drapeSleeve,gesture,fingerEnd}] of m.joints.entries()){
   drapeSleeve(t)
   gesture(b+.48*(c.arm(s)-1.25),fan,spin,end)
