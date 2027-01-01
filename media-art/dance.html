@@ -4,6 +4,8 @@
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
 #stage{background-color:#061527;background-image:linear-gradient(180deg,#0207217d,#0c12395c 20%,#070c2d80 64%,#01071bb8),var(--lake);background-position:center;background-size:cover;background-repeat:no-repeat}
 #stage:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#05091d,#0a1b3d 48%,#130d26);opacity:var(--haze,0);pointer-events:none}
+#stage.in-performance{overflow:hidden;background:radial-gradient(ellipse at 46% 49%,#113358 0%,#06182f 42%,#040818 82%)}
+.lake-plane{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity;background:linear-gradient(180deg,#0207217d,#0c12395c 20%,#070c2d80 64%,#01071bb8),var(--lake) center/cover no-repeat}
 #stage canvas{position:relative;isolation:isolate}
 header,footer{text-shadow:0 1px 6px #000}
 @media(min-aspect-ratio:16/9){#stage{background-size:100% 100%,auto 100%}}
@@ -79,7 +81,7 @@ body.gallery :is(header,footer){display:none}
  <form method="dialog"><button class="x" aria-label="닫기">×</button></form>
  <small>月下蓮　 /　 CAMERA</small><h2 id="lensTitle">시점 선택</h2>
  <div class="choices">
- <button data-lens="0">자동 연출<span>안무에 맞춰 전환</span></button>
+ <button data-lens="0">미디어아트<span>수면에서 공중까지</span></button>
  <button data-lens="1">정면 무대<span>전신과 양손 부채</span></button>
  <button data-lens="2">달빛 아래<span>낮은 시점</span></button>
  <button data-lens="3">연꽃 위<span>위에서 내려다보기</span></button>
@@ -163,7 +165,11 @@ async function showCollection(){
 function runPerformance(renderer){
 const T=THREE,$=q=>document.querySelector(q),msg=$('#msg'),cam=$('#cam'),video=$('video'),stage=$('#stage'),pick=$('#pick'),statusEl=$('#status')
 const {sin,cos,PI,abs}=Math,vec=(...a)=>new T.Vector3(...a),scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.02,60)
-stage.append(renderer.domElement)
+const lakePlane=document.createElement('div')
+lakePlane.setAttribute('aria-hidden','true')
+lakePlane.className='lake-plane'
+stage.classList.add('in-performance')
+stage.append(lakePlane,renderer.domElement)
 const meter=$('#speed'),reading=$('#fps'),qualityNames=['자동','부드럽게','고화질']
 let paused=false,quality=0,level=2,startSample=0,samples=0,slow=0,fast=0,holdResize=0
 function resolution(){
@@ -225,51 +231,63 @@ function turnView(dt){
 // A continuous orbit around the actual 3D body. Keys are seconds, azimuth,
 // elevation, roll, distance factor, vertical target and lateral dolly offset.
 // Let the fans pass under the lens at the peak of the first turn.
+// A low skimming run, two reversals and a crane orbit. The last six
+// keys resolve into the opening portrait without a cut at the loop boundary.
 const filmTrack=[
- [0,.055,.04,0,1,1.10,0],
- [1.2,.235,.057,-.012,1,1.10,0],
- [2.78,.97,.042,-.019,1,1.10,0],
- [3.45,.94,.075,-.01,1,1.13,0],
- [5.62,-.094,.125,.043,.90,1.23,-.026],
- [7.37,-.61,-.078,.052,.815,1.15,-.04],
- [8.97,-.09,-.169,.003,.858,1.15,0],
- [10.15,.38,-.056,-.05,.822,1.16,.043],
- [11.8,.434,.052,-.045,.65,1.26,.025],
- [12.71,.34,.078,-.02,.718,1.21,.022],
- [14.27,-.42,.225,.038,.805,1.04,0],
- [15.52,-.57,.52,.10,.792,.94,-.051],
- [17.06,-.19,.99,.12,.832,.66,0],
- [18.43,.57,1.245,.014,.863,.53,0],
- [19.65,1.21,.82,-.071,.849,.87,.036],
- [21.15,.98,.29,-.09,.68,1.15,.072],
- [22.64,.35,.70,-.024,.82,1.05,0],
- [24.28,-.26,.205,.068,.793,1.14,-.026],
- [25.8,-.74,.045,.038,.595,1.29,-.047],
- [26.96,-.48,.19,0,.60,1.23,0],
- [28.36,.24,.067,-.045,.713,1.14,.04],
- [29.87,.61,-.117,-.041,.817,1.16,.049],
- [31.20,.29,-.035,0,.91,1.115,.026],
- [32,.055,.04,0,1,1.10,0]]
+ [0,-.185,.062,.009,1,1.10,0],
+ [1.40,-.615,.11,.032,1,1.16,-.014],
+ [2.76,-.096,.007,-.058,.89,1.295,.017],
+ [3.94,.786,.256,-.122,.71,1.32,.082],
+ [5.62,-.28,.17,.116,.92,1.235,-.054],
+ [7.15,-1.24,.317,.188,.79,1.111,-.11],
+ [8.56,-.38,-.207,.015,.844,1.067,.063],
+ [9.93,.777,.122,-.121,.734,1.26,.126],
+ [10.67,.998,.246,-.114,.68,1.10,.034],
+ [11.87,.49,.04,-.028,.644,.66,-.046],
+ [13.27,-.20,.026,.021,.683,.65,.04],
+ [14.51,-1.444,-.127,.131,.758,1.028,.067],
+ [15.55,-1.966,.514,.214,.774,.97,-.037],
+ [16.73,-1.77,1.18,.298,.748,.674,-.054],
+ [18.04,-1.20,1.487,.077,.764,.575,.052],
+ [19.35,-.641,1.103,-.286,.827,.707,.123],
+ [20.59,-.44,.305,-.174,.715,1.126,.068],
+ [21.79,-.48,-.142,.166,.827,1.08,-.057],
+ [22.91,.408,.469,.105,.76,1.04,-.102],
+ [23.86,.98,.82,-.061,.692,.93,.032],
+ [25.84,-.67,.17,.191,.86,1.28,.113],
+ [27.39,-.52,.343,.082,.781,1.27,.039],
+ [28.81,.54,.14,-.155,.712,1.151,-.031],
+ [29.89,1.06,-.134,-.117,.839,1.203,-.073],
+ [31.16,.227,.018,-.025,.979,1.194,.012],
+ [32,-.185,.062,.009,1,1.10,0]]
 const fixedStage=[0,0,0,1,1.095,0],screenRight=vec(),screenUp=vec(),toEye=vec()
 let modeView=matchMedia('(prefers-reduced-motion: reduce)').matches?1:0
 let pathNow=fixedStage.slice(),glide=null,orbitStart=0
+let heldTime=0,cinemaMix=modeView===0?1:0
 const cut=$('#lensPanel'),lenses=Array.from(cut.querySelectorAll('[data-lens]'))
 function setView(id){
  if(id===modeView&&!glide&&id!==4)return
  modeView=id
  if(id===4)orbitStart=t
- glide={start:pathNow.slice(),age:0,offset:null,r:handLens.r,l:handLens.l,foot:footMix}
+ glide={start:pathNow.slice(),age:0,offset:null,r:handLens.r,l:handLens.l,foot:footMix,cinema:cinemaMix}
 }
 function projectPath(){
  const q=t%32
  let p=fixedStage
- if(modeView===0)p=fixedStage.map((_,i)=>phraseAt(q,i+1,filmTrack))
+ if(modeView===0){
+  p=fixedStage.map((_,i)=>phraseAt(q,i+1,filmTrack))
+  // One unwrapped revolution, phase-locked to the first pair of turns.
+  // Subtract a full circle only when the tracking shot has resolved.
+  p[0]+=2*PI*(smooth((q-14.15)/9.87)+Math.floor(t/32))
+ }
  else if(modeView===2)p=[-.26,-.235,.034,.838,1.14,0]
  else if(modeView===3)p=[.26,1.255,-.075,.844,.5,0]
  else if(modeView===4){
   const a=(t-orbitStart)*PI/10
   p=[a,.225-.257*cos(a*2),.042*sin(a),.784,1.11,.028*sin(a)]
  }else if(modeView===-1)return
+ const automatic=modeView===0?1:0
+ cinemaMix=glide?viewMix(glide.cinema,automatic,smooth(glide.age/1.35)):automatic
  frameHand(q)
  if(glide){
   const u=smooth(glide.age/1.35)
@@ -334,7 +352,12 @@ function frameDancer(){
  else focusPoint.set(0,1.70,.13)
  portraitMix=T.MathUtils.smoothstep(framing,.41,.86)
  const hw=handLens.weight
- const lens=1+.75*portraitMix+.66*hw
+ const q=modeView===-1?heldTime:t%32,film=cinemaMix
+ const lift=film*(1-portraitMix)*(1-hw)*(1-footMix)
+ // Vary focal length independently of the subject's size. A wider lens
+ // pulls the floor forward, the long lens compresses the jade and silk.
+ const push=.148*cos((q-9.6)*PI/4)-.102*cos((q-.55)*PI/2)
+ const lens=1+.75*portraitMix+.66*hw+push*lift
  const narrow=1-T.MathUtils.smoothstep(camera.aspect,.54,1.12)
  const multiplier=factor+(1-factor)*(1-narrow)*.73
  let depth=full*Math.pow(close/full,framing)*lens*(1+(multiplier-1)*(1-framing))
@@ -357,13 +380,14 @@ function frameDancer(){
   const normalYaw=Math.atan2(firstNormal.x,firstNormal.z)
   const tilt=Math.asin(T.MathUtils.clamp(firstNormal.y,-1,1))
   // Respect the paper's plane without letting wrist roll spin the horizon.
-  const orbit=world.rotation.y-yaw+.66*normalYaw+.085*sin(t*PI/4)
+  const pass=left>.5?(q-27.12)*1.08:(q-5.76)*1.21
+  const orbit=world.rotation.y-yaw+.66*normalYaw+.085*sin(t*PI/4)+.375*film*sin(pass)
   let delta=orbit-az
   delta+=2*PI*Math.round(((handLens.delta??0)-delta)/(2*PI))
   handLens.delta=hw>.9999?null:delta
   az+=hw*delta
-  alt=viewMix(alt,.06+.52*tilt,hw)
-  roll=viewMix(roll,.071*sin(t*PI/4)+.051*(2*left-1),hw)
+  alt=viewMix(alt,.06+.52*tilt+.157*film*cos(pass),hw)
+  roll=viewMix(roll,.071*sin(t*PI/4)+.051*(2*left-1)-.094*film*sin(pass),hw)
   targetPoint.lerp(firstHand,hw)
   // Ease the lens out when the viewer switches across the torso.
   const w=.61+.21*spread+1.96*arc,h=.67+.25*spread+.92*arc
@@ -378,11 +402,23 @@ function frameDancer(){
   footCentre.lerp(footLead,.5)
   footCentre.y=.164+.054*(1-T.MathUtils.smoothstep(camera.aspect,.64,1.25))
   targetPoint.lerp(footCentre,footMix)
-  const bearing=.42+.23*sin(t*PI/4-1.3)
+  const sweep=smooth((q-10.76)/3.96)
+  const bearing=viewMix(.42+.23*sin(t*PI/4-1.3),.84-1.58*sweep,film)
   az+=footMix*Math.atan2(sin(bearing-az),cos(bearing-az))
-  alt=viewMix(alt,.048,footMix);roll*=1-footMix
+  alt=viewMix(alt,viewMix(.048,-.048+.198*(2*sweep-1)**2,film),footMix)
+  roll=viewMix(roll,.047*film*sin((sweep-.5)*PI),footMix)
   depth*=Math.pow(Math.max(.61,.82/camera.aspect)*lens/(2*Math.tan(PI/10)*depth),footMix)
  }
+ // Move the peaks and moon more slowly than the stage. As the lens
+ // passes overhead the horizon dissolves into the deep blue pool.
+ const pitch=Math.max(0,alt)
+ const drift=film*(1-.78*portraitMix)
+ const dx=drift*(-3.7*sin(az)+1.17*shift)
+ const dy=drift*(-3.49*sin(alt)-1.11*cos(az))
+ const bank=drift*.13*roll
+ const bgScale=1+drift*.105+abs(bank)*Math.max(camera.aspect,1/camera.aspect)
+ lakePlane.style.transform='translate3d('+dx.toFixed(3)+'%,'+dy.toFixed(3)+'%,0) rotate('+bank.toFixed(4)+'rad) scale('+bgScale.toFixed(4)+')'
+ lakePlane.style.opacity=(1-.957*T.MathUtils.smoothstep(pitch,.41,1.18)).toFixed(3)
  const fov=2*Math.atan(Math.tan(PI/10)/lens)*180/PI
  const near=.02+Math.max(0,depth-.24)*T.MathUtils.smoothstep(framing,.71,.95)*(1-hw)
  if(camera.fov!==fov||camera.near!==near){
@@ -400,6 +436,12 @@ function frameDancer(){
 }
 function moveLens(dt){
  if(glide)glide.age+=dt
+ if(!opening&&modeView===0&&!motion&&!live&&shot===0){
+  const q=t%32
+  const returnToFace=.942*(1-smooth((q-.78)/3.66)+smooth((q-29.26)/2.74))
+  if(dolly)dolly.to=returnToFace
+  else framing=returnToFace
+ }
  if(opening){
   const q=Math.min(1,Math.max(0,(t-.96)/6.83))
   framing=1-smooth(q)
@@ -3078,7 +3120,7 @@ $('#bvhFile').onchange=async e=>{
   yaw=0;busy=false;live=true;paused=false;$('#pause').textContent='정지'
   cam.textContent='동작 종료';cam.className='clip';statusEl.textContent='● BVH'
   msg.textContent='모션캡처 · '+motion.frames+'프레임 · '+motion.duration.toFixed(1)+'초 반복'
-  if(opening||shot!==0)selectShot(0)
+  if(opening||shot!==0||framing>.01||handLens.weight>.01||footMix>.01)selectShot(0)
  }catch(err){if(id===token)stop('관절 구성을 읽을 수 없습니다 · Y축이 위인 전신 BVH 파일을 선택하세요')}
 }
 
@@ -3129,7 +3171,7 @@ async function startInput(file){
   yaw=0;video.hidden=false;live=true;busy=false;cam.className=file?'clip':'on'
   cam.textContent=file?'영상 종료':'카메라 끄기'
   paused=false;$('#pause').textContent='정지';lastFrame=-1
-  if(opening||shot!==0)selectShot(0)
+  if(opening||shot!==0||framing>.01||handLens.weight>.01||footMix>.01)selectShot(0)
   track(id,detector)
  }catch(e){
   if(id===token)stop(e.name==='NotAllowedError'?'재생 또는 카메라 권한이 없습니다':e.name==='NotFoundError'?'카메라를 찾지 못했습니다':'동작 인식을 시작하지 못했습니다 · 연결과 영상 형식을 확인하세요')
@@ -3730,7 +3772,7 @@ stage.onpointermove=e=>{
  if(!drag)return
  const dx=e.clientX-drag[0]
  if(abs(dx)<4&&modeView!==-1)return
- if(modeView!==-1){modeView=-1;glide=null}
+ if(modeView!==-1){heldTime=t%32;modeView=-1;glide=null}
  if(lock||returnView){
   drag[1]=world.rotation.y-dancerTurn.angle
   portraitView(null)
