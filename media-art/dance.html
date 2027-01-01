@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 Ⅻ</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>빛의 춤 · SIA · 월하연 XIII</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#020613;color:#eefaff;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 64%,#05345b 0%,#03162e 33%,#020615 68%,#01030a);touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:10px}header{top:max(22px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap}strong{font-size:22px;font-weight:500;letter-spacing:4px}small{display:block;font:10px monospace;letter-spacing:2.7px;color:#6ce5e2;margin-bottom:6px}button,select{border:1px solid #8dceee42;background:#0a1b30df;color:#def6ff;border-radius:25px;min-height:44px;padding:0 17px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:cyan}#cam{background:#82fbea;color:#021d2c;font-weight:700}#cam.on{background:#ffcfba}#msg{width:100%;text-align:center;font-size:12px;color:#b9d8e9;text-shadow:0 1px 5px black}video{position:fixed;right:4%;top:100px;width:min(24vw,170px);border-radius:14px;transform:scaleX(-1);opacity:.75}body.clean :is(header,footer,video){display:none}body.clean:has(#cam.on)::after{content:"● 카메라 사용 중";position:fixed;right:12px;top:12px;color:#94ffe3;font-size:12px}
 #stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 42%,#01030b80 95%)}
@@ -16,7 +16,7 @@ header,footer{text-shadow:0 1px 6px #000}
 @media(max-width:540px){header{left:2%;right:2%;gap:5px}#speed{min-width:64px;padding:4px}header strong{letter-spacing:0;font-size:15px}header small{letter-spacing:0;font-size:8px}#status{max-width:54px}}
 @media(max-width:350px){#status{display:none}#speed{margin-left:auto}}
 </style><link rel="stylesheet" href="lotus-moon.css">
-<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 Ⅻ</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
+<div id=stage></div><header><div><small>SIA　 /　 MEDIA ART　/　月下蓮 XIII</small><strong>월하연 · 달의 여신</strong></div><span id=status>● AUTO</span><button id=speed title="누르면 자동 · 부드럽게 · 고화질 순서로 전환"><span id=mode>자동</span><span id=fps>— FPS</span></button><button id=full title="전체 화면" aria-label="전체 화면">⛶</button></header>
 <video hidden muted playsinline></video>
 <footer><div id=msg aria-live=polite>좌우로 돌려 보기 · 무대를 탭하면 메뉴 숨기기 / 열기</div><select id=pick aria-label="무용수 선택"><option value="-1">빛의 무용수</option></select><button id=zoom>가까이</button><button id=color>청록빛</button><button id=pause>정지</button><button id=cam>카메라 켜기</button></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
@@ -120,7 +120,7 @@ function batchOrnaments(parent){
 }
 
 function spirit(){
- const root=group(world),body=group(root),head=group(body,0,1.763,.004),joints=[]
+ const root=group(world),body=group(root),head=group(body,0,1.748,.004),joints=[]
  const mat=(color,roughness=.52,metalness=.02)=>new T.MeshStandardMaterial({color,roughness,metalness})
  const skin=mat(0xf3cabc),hair=mat(0x171832,.42),lash=mat(0x301c22),lip=mat(0xa43d53),iris=mat(0x241c29),white=mat(0xffe9d9),dress=mat(0x233669,.32,.34),gold=mat(0xfbe3b7,.31,.24),jade=new T.MeshBasicMaterial({color:0x8dfff5})
  function bead(p,m,x,y,z,a,b,c){const o=orb(p,x,y,z,a,b,c);o.material=m;o.userData.fixed=true;return o}
@@ -138,7 +138,10 @@ function spirit(){
  const o=new T.Mesh(g,m);o.userData.fixed=true;p.add(o);return o
  }
  // Continuous porcelain portrait. Local coordinates use metres.
- head.scale.set(.99,.941,.98)
+ // Keep head rotation and limb lengths independent of the narrower costume.
+ const torso=group(body),width=.87,depth=.89
+ torso.scale.set(width,1,depth)
+ head.scale.set(.99,.941,.98).multiplyScalar(.87)
  
  const G=(x,y,w,h)=>Math.exp(-((x/w)**2+(y/h)**2))
  // Depth of the midface in millimetres, from the chin to the hairline.
@@ -447,7 +450,7 @@ function spirit(){
   bead(comb,mist,0,0,.019,.004,.005,.002)
  }
  const throat=mat(0xffffff,.63);throat.vertexColors=true
- const neck=form(body,throat,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.055,.051,-.007],[1.627,.046,.042,-.006],[1.656,.045,.043,-.002],[1.691,.049,.051,.001],[1.724,.052,.055,.004]])
+ const neck=form(torso,throat,[[1.42,.13,.079],[1.485,.194,.078],[1.51,.183,.074],[1.535,.139,.067],[1.56,.078,.056],[1.59,.055,.051,-.007],[1.627,.046,.042,-.006],[1.656,.045,.043,-.002],[1.691,.049,.051,.001],[1.724,.052,.055,.004]])
  const neckG=neck.geometry,tones=[]
  for(let i=0;i<neckG.attributes.position.count;i++){
   const y=neckG.attributes.position.getY(i),z=neckG.attributes.position.getZ(i)
@@ -456,12 +459,12 @@ function spirit(){
   tones.push(c.r,c.g,c.b)
  }
  neckG.setAttribute('color',new T.Float32BufferAttribute(tones,3))
- form(body,dress,[[.889,.001,.001],[.917,.131,.089],[.981,.177,.129],[1.045,.18,.13],[1.12,.155,.111],[1.194,.127,.092],[1.24,.128,.099],[1.33,.16,.115,.009],[1.395,.182,.135,.012],[1.45,.187,.116],[1.493,.192,.109],[1.54,.148,.091],[1.579,.067,.066]])
- form(body,gold,[[1.175,.135,.101],[1.187,.134,.099],[1.195,.132,.098]])
- form(body,jade,[[1.204,.13,.096],[1.21,.13,.097]])
+ form(torso,dress,[[.889,.001,.001],[.917,.131,.089],[.981,.177,.129],[1.045,.18,.13],[1.12,.155,.111],[1.194,.127,.092],[1.24,.128,.099],[1.33,.16,.115,.009],[1.395,.182,.135,.012],[1.45,.187,.116],[1.493,.192,.109],[1.54,.148,.091],[1.579,.067,.066]])
+ form(torso,gold,[[1.175,.135,.101],[1.187,.134,.099],[1.195,.132,.098]])
+ form(torso,jade,[[1.204,.13,.096],[1.21,.13,.097]])
  // Opaque pleated underskirt, anchored to the waist underneath the light veils.
  const satin=mat(0xffffff,.42,.17);satin.vertexColors=true;satin.side=T.DoubleSide
- const lining=group(body,0,1.184,0),deep=new T.Color(0x17193f),teal=new T.Color(0x448aaa),trim=new T.Color(0xecc28c)
+ const lining=group(torso,0,1.184,0),deep=new T.Color(0x17193f),teal=new T.Color(0x448aaa),trim=new T.Color(0xecc28c)
  function pleat(u,v,phase,flare){
   let a=-2*PI*u+.27*v+.12*v*sin(phase),fold=cos(20*a+v*.9)
   let r=.136+.12* Math.sin(v*PI*.85)+(.22+.12*flare)*v**1.6+.029*fold*v
@@ -510,7 +513,7 @@ function spirit(){
  // Curved shoulder mantle. Embroidered petal borders follow its surface.
  const mantle=mat(0xffffff,.44,.18);mantle.side=T.DoubleSide;mantle.vertexColors=true
  const frost=new T.Color(0xc6f3ed),lagoon=new T.Color(0x21426f)
- surface(body,mantle,256,32,(u,v)=>{
+ surface(torso,mantle,256,32,(u,v)=>{
   const theta=-u*2*PI,flute=cos(theta*14),side=abs(sin(theta))
   const edge=1.418+.061*side+.016*flute
   const y=1.597+(edge-1.597)*v
@@ -527,15 +530,15 @@ function spirit(){
  })
  for(let i=0;i<12;i++){
   const a=i*PI/6
-  bead(body,i%2?shell:gilt,.026*sin(a),1.46+.026*cos(a),.161,.006,.016,.005).rotation.z=-a
+  bead(torso,i%2?shell:gilt,.026*sin(a),1.46+.026*cos(a),.161,.006,.016,.005).rotation.z=-a
  }
- bead(body,gilt,0,1.46,.167,.017,.019,.006)
- bead(body,ribbon,0,1.46,.172,.012,.015,.006)
- bead(body,mist,0,1.463,.177,.003,.005,.002)
+ bead(torso,gilt,0,1.46,.167,.017,.019,.006)
+ bead(torso,ribbon,0,1.46,.172,.012,.015,.006)
+ bead(torso,mist,0,1.463,.177,.003,.005,.002)
  // Weighted silk pendants hang from a shared brooch.
  const pendants=[]
  for(const s of [-1,1]){
-  const knot=group(body,.04*s,1.182,.105)
+  const knot=group(torso,.04*s,1.182,.105)
   bead(knot,gilt,0,0,0,.014,.014,.009)
   const strand=group(knot)
   curve(strand,gold,.002,[0,0,0],[s*.03,-.08,.056],[s*.036,-.157,.093])
@@ -544,7 +547,7 @@ function spirit(){
   pendants.push(strand)
  }
  for(let s of [-1,1]){
- const arm=group(body,.174*s,1.482),elbow=group(arm,0,-.316),wrist=group(elbow,0,-.277),leg=group(body,.091*s,1),knee=group(leg,0,-.468),foot=group(knee,0,-.459)
+ const arm=group(body,.174*width*s,1.482),elbow=group(arm,0,-.316),wrist=group(elbow,0,-.277),leg=group(body,.091*width*s,1),knee=group(leg,0,-.468),foot=group(knee,0,-.459)
  // A single skinned sleeve from shoulder cap to cuff. Interpolate the two
  // rigid bone transforms through a narrow blend zone at the elbow.
  const silkM=mat(0xffffff,.41,.16);silkM.vertexColors=true;silkM.side=T.DoubleSide
@@ -553,7 +556,7 @@ function spirit(){
   let d=.563-.624*v,q=u*2*PI,k=d/.563
   const cap=Math.sqrt(Math.max(.0001,1-(Math.min(0,d)/.061)**2))
   const hem=T.MathUtils.smoothstep(k,.55,1)
-  const r=cap*(.063-.018*k+.065*hem+.009*hem*cos(9*q+.7*k))
+  const r=cap*(.055-.016*k+.064*hem+.008*hem*cos(9*q+.7*k))
   const x=r*sin(q),z=r*cos(q)
   rest.push([x,-d,z,T.MathUtils.smoothstep(d,.237,.389),hem])
   let c=sapphire.clone().lerp(sea,T.MathUtils.smoothstep(k,.04,.7)).lerp(snow,.86*hem)
@@ -693,6 +696,12 @@ function spirit(){
  form(knee,dress,[[-.48,.023,.024],[-.437,.031,.032],[-.365,.032,.037],[-.23,.054,.062,-.011],[-.16,.062,.069,-.015],[-.098,.058,.061,-.006],[-.03,.047,.051],[.013,.046,.046],[.039,.012,.012]])
  form(knee,gold,[[-.425,.034,.038],[-.415,.034,.038]])
  bead(foot,dress,0,-.027,.029,.045,.046,.079);bead(foot,dress,0,-.049,.099,.045,.024,.086)
+ // Slim the meshes in bone space so the skeleton keeps its reach.
+ for(const bone of [leg,knee,elbow])for(const part of bone.children){
+  if(part.isMesh)part.scale.set(.88,1,.89)
+ }
+ wrist.scale.setScalar(.91)
+ foot.scale.set(.9,1,.96)
  joints.push({drapeSleeve,gesture,fingerEnd,arm,elbow,wrist,leg,knee,foot,s})}
  const fibreGeo=new T.BufferGeometry(),threadPos=new T.Float32BufferAttribute(threadXYZ,3)
  fibreGeo.setIndex(threadIndex);fibreGeo.setAttribute('position',threadPos)
@@ -802,7 +811,7 @@ function drape(s,l,g,w,h,dt){
  const steps=Math.ceil(dt/.014)||1,ds=dt/steps,decay=Math.exp(-7*ds)
  for(let i=0;i<=48;i++){
  const u=i/48,phi=t*1.57-u*5+l*.92+s*.55
- const x=.075+u*(Math.abs(w.x)+.23+.081*l),y=1.48+(h-1.48)*u+.115*sin(PI*u)*sin(phi),z=w.z*u-.29+.064*l
+ const x=.065+u*(Math.abs(w.x)+.23+.081*l),y=1.48+(h-1.48)*u+.115*sin(PI*u)*sin(phi),z=w.z*u-.29+.064*l
  for(let j=0;j<=18;j++){
  const v=j/18,k=3*(j*49+i),q=phi+v*3.2,fold=sin(u*32+v*3+sin(u*15+t)+l)
  const X=s*(x+v*(.07+u*(.34+.26*sin(q)+.078*fold))),Y=Math.max(.012,y-v*(.96-.093*l+.21*sin(q+u*6)+.046*fold)+.04*sin(15*v+phi)*v),Z=z+.085*sin(phi+u*14)+v*(.29*cos(q)+.174*fold)-.12*(1-u)
@@ -831,7 +840,7 @@ function skirt(t){
  for(let i=0;i<=96;i++){
  let a=i*PI/48,fold=sin(13*a+2*t+l),wave=sin(3*a+2*t+.7*l)
  for(let j=0;j<=12;j++){
- let v=j/12,b=a+v*.62+.34*sin(t),radius=.14+v**1.5*(.46+.13*wave+.08*fold+.09*l)
+ let v=j/12,b=a+v*.62+.34*sin(t),radius=.122+v**1.5*(.46+.13*wave+.08*fold+.09*l)
  p.setXYZ(i+j*97,radius*cos(b)+waist.x*(1-v),waist.y-v*(.72-.14*l+.14*wave+.045*fold),radius*sin(b)*.76)
  }}p.needsUpdate=true;gridNormals(g,97,-1)}}
 let glow=new T.Mesh(new T.PlaneGeometry(5,5),new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform vec3 a,b;void main(){float d=length(q-.5);gl_FragColor=vec4(mix(b,a,min(1.,d*5.)),.29*exp(-d*11.));}'}));glow.rotation.x=-PI/2;world.add(glow)
@@ -974,7 +983,7 @@ function eclipse(){
   data[i]=255*clamp(gold+.18*blue)
   data[i+1]=255*clamp(.63*gold+.55*blue)
   data[i+2]=255*clamp(.25*gold+blue)
-  data[i+3]=255
+  data[i+3]=Math.round(255*clamp(32*(gold+blue)))
  }
  const tex=new T.DataTexture(data,n,n)
  tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true
