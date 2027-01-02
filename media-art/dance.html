@@ -120,6 +120,26 @@ body.clean #hud32{top:calc(12px + env(safe-area-inset-top))}
 @media(max-height:520px){#hud32{--limit:32vh;--limit:min(32dvh,calc(100dvh - 194px));top:calc(59px + env(safe-area-inset-top));width:134px}}
 @media(max-height:290px){#hud32{--limit:54px}}
 
+/* Camera framing aid: shrink the view only. The detector still sees the
+   full stream. The two touch targets remain usable even on narrow screens. */
+#hud32[data-feed="camera"]{
+ --limit:96px;--limit:clamp(54px,14dvh,120px);
+ width:clamp(86px,21vw,106px);border-radius:13px;
+ background:#07162ac4;box-shadow:0 2px 10px #0003
+}
+#hud32[data-feed="camera"] .bar32{background:#081d31ba}
+#hud32[data-feed="camera"] button{min-height:40px;gap:4px;padding:0 2px}
+#hud32[data-feed="camera"] #close32{flex-basis:40px}
+#hud32[data-feed="camera"] #label32{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%)}
+#hud32[data-feed="camera"] #toggle32 svg,#camAction32{display:none}
+#hud32[data-feed="camera"] #camAction32{display:inline;color:var(--paper)}
+#hud32[data-feed="camera"]:not(.fold32) #toggle32:after{content:"";position:absolute;inset:0 0 40px;cursor:pointer}
+#hud32[data-feed="camera"].fold32{width:98px;border-radius:24px}
+@media(max-height:520px){
+ #hud32[data-feed="camera"]{--limit:56px;--limit:clamp(36px,16dvh,72px)}
+}
+
+
 footer #msg{padding:0;margin:0 auto 1px;letter-spacing:.035em;background:transparent;font-size:12px;color:#d4e3ee;line-height:1.4}
 .timing{display:flex;align-items:center;width:min(90vw,490px);gap:12px;min-height:14px}
 .timing #status{font:500 12px/1.3 system-ui,sans-serif;color:var(--foil);white-space:nowrap;margin:0;display:block;letter-spacing:.075em;max-width:none}
@@ -246,7 +266,7 @@ body .timing time{white-space:nowrap}
  </div>
  <div class="bar32">
   <button type="button" id="toggle32" aria-controls="preview32" aria-expanded="true" aria-describedby="label32">
-   <span id="label32">찾는 중</span>
+   <span id="label32">찾는 중</span><span id="camAction32" aria-hidden="true">숨기기</span>
    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 10 5-5 5 5"/></svg>
   </button>
   <button id="close32" type="button" aria-label="카메라 종료">
@@ -288,7 +308,7 @@ body .timing time{white-space:nowrap}
  <small>月下蓮　/　MOVEMENT</small><h2 id="title20">무용수의 움직임</h2>
  <button id="fromClip">무용 영상 불러오기</button>
  <button id="fromBvh">모션캡처 파일 불러오기 · BVH</button><button id="fromCam">카메라로 따라 하기</button>
- <p id="guide32">한 명이 카메라를 보고 서세요. 양손과 발목까지 보이면 전신을 따라 합니다. 미리보기에서 관절 위치를 확인할 수 있습니다.</p>
+ <p id="guide32">한 명이 카메라를 보고 서세요. 양손과 발목까지 보이면 전신을 따라 합니다. 내 모습은 5초 후 자동으로 숨겨집니다. 다시 보려면 오른쪽 위 ‘내 모습’을 누르세요.</p>
  <button id="autoplay20">자동 공연으로 돌아가기</button>
  <p>한 사람의 전신이 보이는 영상을 선택하세요. 영상은 소리 없이 반복되고 무용수가 동작을 따라 합니다.</p>
  <p>BVH는 Y축이 위인 전신 골격 파일을 사용하세요. 카메라와 영상 인식은 인터넷 연결이 필요합니다. 영상은 이 기기에서 처리하며 서버에 보내지 않습니다.</p>
@@ -519,10 +539,14 @@ function sketch32(raw){
   g.fillStyle=v>=.58?'#d4fff4':'#ffae4a';g.fill();g.stroke()
  }
 }
+let previewTimer32=0
 function foldHud32(fold){
+ clearTimeout(previewTimer32)
+ const isCamera=hud32.dataset.feed==='camera'
+ $('#camAction32').textContent=fold?'내 모습':'숨기기'
  hud32.classList.toggle('fold32',fold)
  toggle32.setAttribute('aria-expanded',String(!fold))
- toggle32.title=fold?'미리보기 열기':'미리보기 접기'
+ toggle32.title=isCamera?(fold?'내 모습 보기':'내 모습 숨기기'):(fold?'미리보기 열기':'미리보기 접기')
  toggle32.setAttribute('aria-label',toggle32.title)
  sketch32(landmarks32)
 }
@@ -541,6 +565,10 @@ function hudStart32(isFile){
  resizeHud32()
  foldHud32(false)
  hudUpdate32(null,'찾는 중',0)
+ // Give the dancer time to check framing once. Manual choices win until stop.
+ if(!isFile)previewTimer32=setTimeout(()=>{
+  if(!hud32.hidden&&!hud32.matches(':focus-within'))foldHud32(true)
+ },5000)
 }
 function hudUpdate32(raw,status,level){
  if(hud32.hidden)return
@@ -551,6 +579,7 @@ function hudUpdate32(raw,status,level){
  if(!hud32.classList.contains('fold32'))sketch32(raw)
 }
 function hudStop32(){
+ clearTimeout(previewTimer32)
  hud32.hidden=true
  landmarks32=null
  shape32=0
